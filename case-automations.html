@@ -115,7 +115,7 @@
     </ul>
 
     <h2><span class="n">03</span>The call</h2>
-    <p>A rebuild was already mandatory. During my onboarding, engineering found that upcoming changes to the app would break the existing automations anyway, which would have been a catastrophe for existing customers. I'd have prioritized other things first, but this had to ship now. The open question was what to rebuild toward, and that's where I made the call: self-service.</p>
+    <p>A rebuild was already mandatory. During my onboarding, engineering found that upcoming changes to the app would break the existing automations anyway, which would have broken Automations for every existing customer. I'd have prioritized other things first, but this had to ship now. The open question was what to rebuild toward, and that's where I made the call: self-service.</p>
     <p>My reasoning went past the feature itself. If we wanted to scale the way the CEO intended, with onboarding and retention numbers that bad, the math didn't work. The core of the product had to be something a real customer could use without us. So I argued a broader point: the company had to move from sales-led to product-led sales, and self-service was the foundation for that, both for how the product gets sold and demoed and for how customers onboard and stay. Automations was where to prove it.</p>
     <p>The argument carried. After Automations, I decided which inboxes we'd keep and which we'd cut, and the ones we kept got a self-service v2, part of it already in development. The CRM was next, still in concept: we built first prototypes and refined with engineering what we could build and how.</p>
 
@@ -123,7 +123,7 @@
     <p>No analytics, no usage data, nothing to point to. So I pieced the picture together from the people with the customer exposure. I ran a lot of internal interviews with everyone customer-facing, especially support, who saw the most customers and knew exactly where they got stuck. That told me what our actual users could and couldn't be trusted to do on their own. I wrote the specs with them, prototyped the flow, validated it back with them, and got clear feedback from them that it matched what they needed.</p>
 
     <h2><span class="n">05</span>The core trade-off: power for usability</h2>
-    <p>Scope was the hardest part, and it took several intense rounds with the CPO. The old tree was genuinely powerful, with nested, interdependent conditionals. The new design was deliberately the opposite. Connect your WhatsApp Business account, connect your PMS, get pre-built WhatsApp template drafts, fill them with your hotel's details, pick when they go out. Done.</p>
+    <p>Scope was the hardest part, and it took several intense rounds with the CPO. The old tree was genuinely powerful, with nested, interdependent conditionals. The new design was deliberately the opposite. Connect your WhatsApp Business account, connect your PMS, get pre-built WhatsApp template drafts, fill them with your hotel's details, pick when they go out.</p>
     <p>We traded theoretical power for a flow our real users could actually finish on their own. The goal: a UX a non-technical hotel employee could run end to end.</p>
     <div class="callout">
       <p><strong>The product bet: map automations onto the guest journey.</strong> That was the big assumption. We designed the feature around a five-step guest journey we defined ourselves, each step tied to a concrete PMS trigger. When the trigger fires, the automated WhatsApp template goes out. Each event holds up to three messages, and each message has a timing (at the trigger, before, or after). So outbound messaging maps onto the guest's phase of the stay, and the marketer can shape content to fit where the guest actually is. That mattered to our ICP: high-end hotels that care a lot about the guest experience.</p>
@@ -142,13 +142,13 @@
     </div>
     <ul>
       <li>The assumption held: users don't need more than three message automations per event at that time.</li>
-      <li>Strong qualitative feedback: customers were grateful for the pre-built templates, which removed the blank-page problem.</li>
+      <li>Qualitative feedback: customers liked the pre-built templates, which removed the blank-page problem.</li>
       <li>Support requests on Automations dropped. Most of the remaining ones were about connecting the WhatsApp Business account, so we added better guidance for that step to the backlog.</li>
     </ul>
     <div class="callout">
       <p><strong>What the 80% actually is, and isn't.</strong> The company had no analytics, and my attempt to get instrumentation in (a full event-tracking plan) didn't ship before I left. The 80%+ above isn't an activation curve, it's CS-observed: across the ~20 onboardings in that window, CS reported 3 to 4 customers that couldn't run Automations on their own, the rest could. Small sample, straight from the people doing the onboardings.</p>
     </div>
-    <p>What this meant for the scale thesis: onboarding a new customer no longer needed hands-on support per account, so support capacity stopped being the ceiling on growth. That was the whole point of the rebuild. I left before we could measure the growth curve itself, so I'll call the thesis addressed, not proven.</p>
+    <p>What this meant for the scale thesis: onboarding a new customer no longer needed hands-on support per account, so support capacity was no longer tied to each new account. That was the goal of the rebuild. I left before we could measure the growth curve itself, so I'll call the thesis addressed, not proven.</p>
 
     <h2><span class="n">08</span>What went wrong, and what I'd do differently</h2>
     <ul>

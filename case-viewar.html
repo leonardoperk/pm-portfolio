@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A stalled rollout, and the question that moved it · Leonardo Perkunic</title>
+<title>A stalled rollout, and going on site · Leonardo Perkunic</title>
 <meta name="description" content="Case study: breaking a stalled enterprise AR rollout by getting first-hand ground truth. Product Manager at ViewAR.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,7 +92,7 @@
 <div class="lead">
   <div class="wrap">
     <p class="eyebrow">Product Manager · Judgment · Cross-functional · Outcome</p>
-    <h1>A stalled rollout, and the question that moved it</h1>
+    <h1>A stalled rollout, and going on site</h1>
     <p class="note">Real work at ViewAR (industrial AR assistant). The enterprise customer is referred to as <b>a global beverage manufacturer</b> for confidentiality. My role: Product Manager, full product responsibility.</p>
   </div>
 </div>
@@ -109,22 +109,19 @@
     <p>They tested on their production floor and kept reporting the same thing: the accuracy wasn't there. Engineering investigated and couldn't reproduce the error on our side. Their read was that the fault sat in the initial scan, the Matterport capture we build the digital twin from, not in our software.</p>
     <p>So it stalled. Sales and CS said engineering had to fix it. Engineering said the other two had to deliver something first. It went back and forth for nearly three months with no resolution. There was a Head of Product at the time, before me and for about a month into it, whose stance was: sales and CS owe us input first, until then we do nothing.</p>
 
-    <h2><span class="n">03</span>A different question</h2>
-    <p>Everyone was arguing the same one: whose fault is this, and who owes what first.</p>
-    <div class="callout">
-      <p><strong>By then the standoff was about the boundary between the teams.</strong> Each side was defending its own edge, with the same line on both sides: not us, them first. As long as that was the question, nobody was going to get to the truth. I stopped asking who owed whom and asked what it would actually take to fix it.</p>
-    </div>
+    <h2><span class="n">03</span>What the discussion was about</h2>
+    <p>The discussion was about who had to act first. Nobody had looked at the problem where it happened.</p>
 
     <h2><span class="n">04</span>Going to see it</h2>
     <p>So I drove to the customer and walked onto the production floor myself. The first thing it settled: the bug was real. That had been heavily disputed internally, and seeing it live ended the argument. Then I could watch how it actually behaved in their space, not in a debugging session back at the office.</p>
 
-    <h2><span class="n">05</span>What it actually was: both sides</h2>
-    <p>Both sides were right, and that is exactly what the standoff had hidden.</p>
+    <h2><span class="n">05</span>What it was: two causes</h2>
+    <p>There were two causes, one on each side.</p>
     <ul>
       <li><strong>The scan was faulty.</strong> Among other things, two adjacent scans had been captured at different height positions and never aligned, so the digital twin itself was off.</li>
       <li><strong>Engineering had a bug too.</strong> If an error hit mid-navigation, the session was interrupted and resumed, and on resume it picked a new location reference. Once you knew where to look, you could provoke it on purpose.</li>
     </ul>
-    <p>Neither team could see this alone, because each had already decided it was the other's problem. The scan fix wasn't enough by itself, and neither was the engineering fix. It took both.</p>
+    <p>Fixing only one of them would not have been enough. It took both.</p>
 
     <h2><span class="n">06</span>Outcome</h2>
     <p>Back at the office I drove it until it worked: the scan corrected so the adjacent captures shared one height reference, the navigation bug fixed. Both fixes had to land, and they did.</p>
