@@ -115,25 +115,23 @@
     </ul>
 
     <h2><span class="n">03</span>The call</h2>
-    <p>A rebuild was already mandatory. During my onboarding, engineering found that upcoming changes to the app would break the existing automations anyway, which would have been a catastrophe for existing customers. I'd have built other things first, but this had to ship now. The open question was what to rebuild toward, and that's where I made the call: self-service.</p>
+    <p>A rebuild was already mandatory. During my onboarding, engineering found that upcoming changes to the app would break the existing automations anyway, which would have been a catastrophe for existing customers. I'd have prioritized other things first, but this had to ship now. The open question was what to rebuild toward, and that's where I made the call: self-service.</p>
     <p>My reasoning went past the feature itself. If we wanted to scale the way the CEO intended, with onboarding and retention numbers that bad, the math didn't work. The core of the product had to be something a real customer could use without us. So I argued a broader point: the company had to move from sales-led to product-led sales, and self-service was the foundation for that, both for how the product gets sold and demoed and for how customers onboard and stay. Automations was where to prove it.</p>
     <p>The argument carried: after Automations, we started rebuilding all inboxes for self-service the same way.</p>
 
     <h2><span class="n">04</span>Working it out without data</h2>
-    <p>No analytics, no usage data, nothing to point to. So I built the picture from the people with the customer exposure. I ran a lot of internal interviews with everyone customer-facing, especially support, who saw the most customers and knew exactly where they got stuck. That told me what our actual users could and couldn't be trusted to do on their own. I wrote the specs with them, built a prototype, validated it back with them, and got clear feedback from them that it matched what they needed.</p>
+    <p>No analytics, no usage data, nothing to point to. So I pieced the picture together from the people with the customer exposure. I ran a lot of internal interviews with everyone customer-facing, especially support, who saw the most customers and knew exactly where they got stuck. That told me what our actual users could and couldn't be trusted to do on their own. I wrote the specs with them, prototyped the flow, validated it back with them, and got clear feedback from them that it matched what they needed.</p>
 
     <h2><span class="n">05</span>The core trade-off: power for usability</h2>
     <p>Scope was the hardest part, and it took several intense rounds with the CPO. The old tree was genuinely powerful, with nested, interdependent conditionals. The new design was deliberately the opposite. Connect your WhatsApp Business account, connect your PMS, get pre-built WhatsApp template drafts, fill them with your hotel's details, pick when they go out. Done.</p>
-    <p>I traded theoretical power for a flow our real users could actually finish on their own. The goal: a UX a non-technical hotel employee could run end to end.</p>
+    <p>We traded theoretical power for a flow our real users could actually finish on their own. The goal: a UX a non-technical hotel employee could run end to end.</p>
     <div class="callout">
-      <p><strong>The product bet: map automations onto the guest journey.</strong> That was the big assumption. I built the feature around a five-step guest journey we defined ourselves, each step tied to a concrete PMS trigger. When the trigger fires, the automated WhatsApp template goes out. Each event holds up to three messages, and each message has a timing (at the trigger, before, or after). So outbound messaging maps onto the guest's phase of the stay, and the marketer can shape content to fit where the guest actually is. That mattered to our ICP: high-end hotels that care a lot about the guest experience.</p>
+      <p><strong>The product bet: map automations onto the guest journey.</strong> That was the big assumption. We designed the feature around a five-step guest journey we defined ourselves, each step tied to a concrete PMS trigger. When the trigger fires, the automated WhatsApp template goes out. Each event holds up to three messages, and each message has a timing (at the trigger, before, or after). So outbound messaging maps onto the guest's phase of the stay, and the marketer can shape content to fit where the guest actually is. That mattered to our ICP: high-end hotels that care a lot about the guest experience.</p>
     </div>
     <p>One limit I'll name: this guest-journey model was validated through the people closest to the customer, not with hoteliers directly. Under the no-analytics constraint that was the fastest reliable signal I had, but it was tested against support's picture of the user, not the user.</p>
 
-    <h2><span class="n">06</span>A decision I lost, and why I committed anyway</h2>
-    <p>Early on I pushed back hard on a webhook-receive feature the CPO wanted: an endpoint customers could send data to and then use in automations, with how the data gets there left to them. To me it was the old mistake again, a feature for a technical user we didn't have.</p>
-    <p>The context: our ICP was high-end hotels, but sales liked to sell to short-term-rental operators and similar. There was a lot of noise from users who were in the base but not ICP, and they were the loudest. The CPO's official reason: customers who had connected their WhatsApp Business account to our software would be locked in if they didn't want to use our new Automations. The CPO decided it was a must, so we built it.</p>
-    <p>I disagreed, committed, and shipped it. Then I checked whether that reason held up in usage: a single customer used it.</p>
+    <h2><span class="n">06</span>A call that went the other way</h2>
+    <p>We also added a webhook-receive feature: an endpoint customers could send their own data to and use in automations. I had concerns, because it assumed a more technical user than our ICP. The reason for it: customers who had connected their WhatsApp Business account to our software shouldn't be locked in if they didn't want to use the new Automations. We built it, and after launch I checked usage: one customer used it.</p>
 
     <h2><span class="n">07</span>Outcome</h2>
     <div class="metrics">
@@ -143,9 +141,9 @@
       </div>
     </div>
     <ul>
-      <li>The assumption held: users don't need more than three message automations per event.</li>
+      <li>The assumption held: users don't need more than three message automations per event at that time.</li>
       <li>Strong qualitative feedback: customers were grateful for the pre-built templates, which removed the blank-page problem.</li>
-      <li><strong>Support load dropped to a residual.</strong> What was left mostly wasn't about the feature at all. The hardest step for most users was connecting the WhatsApp Business account, which is what unlocks Automations, and most of the leftover requests were about that. That connection follows Meta's process, which we can't change, only support, so I logged a backlog item to guide users through that step better.</li>
+      <li>Support requests on Automations dropped. Most of the remaining ones were about connecting the WhatsApp Business account, so we added better guidance for that step to the backlog.</li>
     </ul>
     <div class="callout">
       <p><strong>What the 80% actually is, and isn't.</strong> The company had no analytics, and my attempt to get instrumentation in (a full event-tracking plan) didn't ship before I left. The 80%+ above isn't an activation curve, it's CS-observed: across the ~20 onboardings in that window, CS reported 3 to 4 customers that couldn't run Automations on their own, the rest could. Small sample, straight from the people doing the onboardings.</p>
@@ -154,8 +152,8 @@
 
     <h2><span class="n">08</span>What went wrong, and what I'd do differently</h2>
     <ul>
-      <li>Small timezone bug for the first few days. We hotfixed it.</li>
-      <li>The webhook-receive call I lost is as much an organizational lesson as a product one: loud non-ICP users and a single reference customer can pull scope away from a strategy you've just set.</li>
+      <li>Product stability was an issue overall at the time, and Automations wasn't spared: a timezone bug in the first few days, which we hotfixed.</li>
+      <li>Scope requests from outside the ICP need a clear filter, especially right after a new strategy is set.</li>
       <li>With more runway I'd have put the guest-journey model in front of real hoteliers instead of validating it only through support.</li>
     </ul>
 
