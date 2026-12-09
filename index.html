@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leonardo Perkunic · Product Owner</title>
-<meta name="description" content="Leonardo Perkunic · Product Owner, B2B SaaS. Ich baue Produkte, als wäre die Firma meine.">
+<title>Leonardo Perkunic · Senior Product Manager</title>
+<meta name="description" content="Leonardo Perkunic · Senior Product Manager, B2B AI products. Ich bau Produkte, als wär’s meine Firma.">
 <link rel="canonical" href="https://pm-portfolio-bay-delta.vercel.app/">
 <!-- Open Graph / LinkedIn -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leonardo Perkunic">
-<meta property="og:title" content="Leonardo Perkunic · Product Owner, B2B SaaS">
-<meta property="og:description" content="Cases, ein selbstgebautes Eval und eigene Tools. Ergebnis zuerst, dann das Feature. Product Owner, B2B SaaS.">
+<meta property="og:title" content="Leonardo Perkunic · Senior Product Manager, B2B AI products">
+<meta property="og:description" content="Cases, ein selbstgebautes Eval und eigene Tools. Ergebnis zuerst, dann das Feature. Senior Product Manager, B2B AI products.">
 <meta property="og:url" content="https://pm-portfolio-bay-delta.vercel.app/">
 <meta property="og:image" content="https://pm-portfolio-bay-delta.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Leonardo Perkunic · Product Owner, B2B SaaS. Ich baue Produkte, als wäre die Firma meine.">
+<meta property="og:image:alt" content="Leonardo Perkunic · Senior Product Manager, B2B AI products. Ich bau Produkte, als wär’s meine Firma.">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Leonardo Perkunic · Product Owner, B2B SaaS">
-<meta name="twitter:description" content="Cases, ein selbstgebautes Eval und eigene Tools. Ergebnis zuerst, dann das Feature. Product Owner, B2B SaaS.">
+<meta name="twitter:title" content="Leonardo Perkunic · Senior Product Manager, B2B AI products">
+<meta name="twitter:description" content="Cases, ein selbstgebautes Eval und eigene Tools. Ergebnis zuerst, dann das Feature. Senior Product Manager, B2B AI products.">
 <meta name="twitter:image" content="https://pm-portfolio-bay-delta.vercel.app/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,6 +78,10 @@
     display:flex;align-items:center;justify-content:space-between;gap:16px}
   .mark{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.02em;text-decoration:none}
   .mark .dot{color:var(--accent)}
+  .bar-r{display:flex;align-items:center;gap:12px}
+  .navlink{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--sub);
+    border:1px solid var(--line-strong);border-radius:6px;padding:6px 11px;transition:.15s}
+  .navlink:hover{color:var(--accent);border-color:var(--accent)}
   .langswitch{display:flex;font-family:var(--mono);font-size:12px;border:1px solid var(--line-strong);border-radius:6px;overflow:hidden}
   .langswitch button{
     appearance:none;border:0;background:transparent;color:var(--sub);
@@ -97,6 +101,19 @@
   .lede .ln{display:block} /* jeder Satz eine eigene Zeile */
   h1,h3,.lede{text-wrap:balance}
   .h1-l2{display:inline-block} /* zweite Hero-Zeile balanciert für sich, sonst bleibt am Handy "meine." allein */
+  .hero-grid{display:grid;grid-template-columns:1fr 200px;gap:40px;align-items:center}
+  .hero-photo{width:200px;height:200px;object-fit:cover;border-radius:12px;border:1px solid var(--line-strong);display:block}
+  .proof{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:52px;background:var(--line);
+    border:1px solid var(--line-strong);border-radius:12px;overflow:hidden}
+  .proof>div{background:var(--panel);padding:18px 20px}
+  .pf-n{display:block;font-family:var(--display);font-weight:600;font-size:1.85rem;letter-spacing:-.02em;line-height:1.1}
+  .pf-l{display:block;margin-top:6px;font-size:.88rem;line-height:1.45;color:var(--sub)}
+  .pf-s{display:block;margin-top:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  @media (max-width:760px){
+    .hero-grid{grid-template-columns:1fr;gap:26px}
+    .hero-photo{order:-1;width:112px;height:112px}
+    .proof{grid-template-columns:1fr 1fr;margin-top:40px}
+  }
 
   /* section scaffolding */
   section{padding:66px 0;border-bottom:1px solid var(--line)}
@@ -111,15 +128,84 @@
   .prose .accentline{
     border-left:2px solid var(--accent);padding-left:18px;color:var(--ink)}
 
-  /* arrow chain: causal logic, his thinking style */
-  .prose .chain-lead{margin:0 0 -12px}
-  .chain{margin:24px 0;padding:18px 20px;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel)}
-  .chain-label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:13px}
-  a.chain-label{text-decoration:none;width:fit-content}
-  a.chain-label:hover{text-decoration:underline;text-underline-offset:3px}
-  .chain-flow{display:flex;flex-wrap:wrap;align-items:center;gap:9px 7px}
-  .chain .node{font-family:var(--mono);font-size:12.5px;color:var(--ink);border:1px solid var(--line-strong);border-radius:6px;padding:6px 11px;background:var(--bg)}
-  .chain .arw{font-family:var(--mono);color:var(--accent);font-size:14px;font-weight:600}
+  /* how I work: goal and my way */
+  .gw{margin:30px 0 0;max-width:820px;border-top:1px solid var(--line-strong)}
+  .gw-h,.gw-row{display:grid;grid-template-columns:1fr 1.35fr;gap:28px}
+  .gw-h{padding:12px 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .gw-row{padding:16px 0;border-top:1px solid var(--line)}
+  .prose .gw p{margin:0;max-width:none;font-size:.96rem}
+  .gw-z b{font-weight:600}
+  .gw-link{display:inline-block;margin-left:4px;font-family:var(--mono);font-size:12px;color:var(--accent);text-decoration:none;white-space:nowrap}
+  .gw-link:hover{text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:640px){.gw-h{display:none}.gw-row{grid-template-columns:1fr;gap:8px}
+    .prose .gw p::before{content:attr(data-k);display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}}
+
+
+  /* selected work 01 to 03: tiles, the visual carries what the text used to */
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+  .tile{display:flex;flex-direction:column;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s}
+  a.tile:hover{border-color:var(--accent)}
+  a.tile:hover .t-go{color:var(--accent)}
+  a.tile:hover .t-go .arw{transform:translateX(3px)}
+  .t-vis{height:200px;border-bottom:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;padding:18px;position:relative}
+  .t-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .t-body .idx{font-family:var(--mono);font-size:12px;color:var(--sub)}
+  .t-body h3{font-family:var(--display);font-weight:600;font-size:1.08rem;letter-spacing:-.01em;line-height:1.3;margin:0}
+  .t-body p{margin:0;color:var(--sub);font-size:.93rem;line-height:1.5}
+  .t-go{margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:12.5px;color:var(--sub);display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+  .t-go .arw{transition:transform .15s}
+  .t-links{margin-top:auto;display:flex;gap:18px}
+  .t-links a.t-go:hover{color:var(--accent)}
+  /* 01 terminal */
+  .t-term{width:100%;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);font-family:var(--mono);font-size:11px;overflow:hidden}
+  .t-bar{display:flex;align-items:center;gap:5px;padding:7px 10px;border-bottom:1px solid var(--line);color:var(--sub);font-size:10px}
+  .t-bar i{width:7px;height:7px;border-radius:50%;background:var(--line-strong)}
+  .t-bar span{margin-left:6px}
+  .t-code{display:flex;flex-direction:column;gap:4px;padding:10px 12px;color:var(--ink);white-space:nowrap}
+  .t-code b{color:var(--accent);font-weight:400;margin-right:4px}
+  .t-cur{display:inline-block;width:6px;height:12px;background:var(--accent);margin-left:3px;vertical-align:-2px;animation:tcur 1.1s steps(1) infinite}
+  @keyframes tcur{50%{opacity:0}}
+  .t-count{padding:7px 12px;border-top:1px solid var(--line);color:var(--sub);font-size:10px}
+  /* 02 eval */
+  .t-eval{width:100%;display:flex;flex-direction:column;gap:16px}
+  .t-nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .t-nums b{display:block;font-family:var(--display);font-weight:600;font-size:2rem;letter-spacing:-.02em;line-height:1;color:var(--ink)}
+  .t-nums div:first-child b{color:var(--accent)}
+  .t-nums span{display:block;margin-top:5px;font-family:var(--mono);font-size:10.5px;color:var(--sub)}
+  .t-chain{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--ink)}
+  .t-chain > span{border:1px solid var(--line-strong);border-radius:5px;padding:3px 6px;background:var(--panel)}
+  .t-chain i{font-style:normal;color:var(--accent)}
+  /* 03 tvrd exercise card, rebuilt in page style: steppers plus the rest rail (hourglass) */
+  .t-log{width:100%;border:1px solid var(--line-strong);border-radius:10px;background:var(--panel);padding:10px 10px 10px 12px;font-family:var(--mono)}
+  .lg-h{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--ink);font-family:var(--display);font-weight:600;margin-bottom:6px}
+  .lg-r{font-family:var(--mono);font-weight:400;font-size:10px;color:var(--accent)}
+  .lg-cols{display:grid;grid-template-columns:1fr 1fr 46px;gap:7px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);text-align:center;margin-bottom:4px}
+  .lg-body{display:flex;gap:7px}
+  .lg-rows{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+  .lg-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .lg-st{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:7px;padding:4px 7px;background:var(--bg);transition:border-color .25s}
+  .lg-st i{font-style:normal;color:var(--sub);font-size:12px;border-radius:50%;width:16px;line-height:16px;text-align:center;transition:background .15s,color .15s}
+  .lg-st b{font-family:var(--display);font-weight:600;font-size:13px;color:var(--sub);text-align:center;transition:color .25s}
+  .lg-cur .lg-st b{color:var(--ink)}
+  .t-log.s-chg .lg-chg{border-color:var(--accent)}
+  .t-log.s-chg .lg-v{color:var(--accent)}
+  .t-log.s-tap .lg-tap{background:var(--accent);color:var(--bg)}
+  .lg-rail{flex:0 0 46px;position:relative}
+  .lg-rv{position:absolute;inset:0;overflow:hidden;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--line);color:var(--accent);transition:transform .15s}
+  .lg-idle{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .lg-idle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .lg-idle span{font-size:10px;color:var(--sub)}
+  .lg-run{display:none;position:relative;z-index:1;flex-direction:column;align-items:center;gap:3px}
+  .lg-run b{font-family:var(--display);font-size:17px;font-weight:700;letter-spacing:-.03em;line-height:1}
+  .lg-run span{font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+  .lg-fill{display:none;position:absolute;left:0;right:0;top:0;height:calc((1 - var(--p,1)) * 100%);background:rgba(0,0,0,.28);transition:height .9s linear}
+  .t-log.s-press .lg-rv{transform:scale(.94)}
+  .t-log.s-run .lg-rv{background:var(--accent);border-color:transparent;color:var(--bg)}
+  .t-log.s-run .lg-fill{display:block}
+  .t-log.s-run .lg-idle{display:none}
+  .t-log.s-run .lg-run{display:flex}
+  @media (prefers-reduced-motion:reduce){.t-cur{animation:none}}
+  @media (max-width:860px){.tiles{grid-template-columns:1fr}.t-vis{height:auto;min-height:170px}}
 
   /* work list: bordered rows, engineered feel */
   .work{border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;background:var(--panel)}
@@ -170,20 +256,19 @@
   .dlg-actions .dlg-primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
   .dlg-actions button:hover{border-color:var(--accent);color:var(--accent)}
 
-  /* stations: career context, scannable */
-  .stations{border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;background:var(--panel)}
-  .station{display:grid;grid-template-columns:148px 1fr;gap:22px;padding:24px 26px;border-top:1px solid var(--line)}
-  .station:first-child{border-top:0}
-  .st-date{font-family:var(--mono);font-size:12.5px;color:var(--sub);padding-top:5px;line-height:1.55}
-  .st-place{display:block;opacity:.7}
-  .station h3{font-family:var(--display);font-weight:600;font-size:1.16rem;letter-spacing:-.01em;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
-  .station h3 .st-role{font-family:var(--mono);font-size:11.5px;font-weight:400;letter-spacing:.07em;text-transform:uppercase;color:var(--sub)}
-  .st-type{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--sub);margin:0 0 10px}
-  .st-what{color:var(--ink);font-size:.97rem;margin:0;max-width:62ch}
-  .st-link{display:inline-flex;gap:6px;margin-top:10px;font-family:var(--mono);font-size:12.5px;color:var(--accent);text-decoration:none}
-  .st-link:hover{text-decoration:underline;text-underline-offset:3px}
-  .st-link .arw{transition:transform .15s}
-  .st-link:hover .arw{transform:translateX(3px)}
+  .st-lens{display:grid;grid-template-columns:92px 1fr;gap:9px 16px;margin:0;max-width:64ch}
+  .st-lens dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-top:4px}
+  .st-lens dd{margin:0;font-size:.96rem;color:var(--ink)}
+  @media (max-width:640px){.st-lens{grid-template-columns:1fr;gap:2px}.st-lens dd{margin-bottom:10px}}
+
+  /* learning: collapsed with preview */
+  .lrn-toggle{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;max-width:820px;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line-strong);border-radius:12px;padding:22px 26px;cursor:pointer;transition:border-color .15s}
+  .lrn-toggle:hover{border-color:var(--accent)}
+  .lrn-t{font-family:var(--display);font-size:clamp(1.45rem,3.2vw,2rem);font-weight:600;letter-spacing:-.01em;line-height:1.15}
+  .lrn-i{flex:none;font-family:var(--mono);font-size:22px;color:var(--accent);transition:transform .2s}
+  .lrn-toggle[aria-expanded="true"] .lrn-i{transform:rotate(45deg)}
+  .collapse{display:none;margin-top:28px}
+  .collapse.open{display:block}
 
   /* about / contact */
   .about .prose{margin-bottom:26px}
@@ -203,10 +288,86 @@
     section{padding:50px 0}
     .row{grid-template-columns:34px 1fr;padding:22px 20px}
     .row .go{grid-column:2;padding-top:4px}
-    .station{grid-template-columns:1fr;gap:7px;padding:22px 20px}
-    .st-date{padding-top:0}
-    .st-place{display:inline;opacity:.7}
-    .st-place::before{content:" · "}
+  }
+
+
+  /* competencies + background: click a competency, the background shows the evidence */
+  .fx-wrap{max-width:1240px}
+  .fx{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+  .fx-l{position:sticky;top:72px}
+  .cw-detail:empty{display:none}
+  .fx-side{border:1px solid var(--line);border-radius:12px;background:var(--cw-stage);overflow:hidden;min-height:640px;display:flex;flex-direction:column}
+  .fx-h{flex:none}
+  .bg-st{flex:1 0 auto}
+  .fx-h{padding:18px 20px;border-bottom:1px solid var(--line)}
+  .fx-h h3{font-family:var(--display);font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin:0 0 4px}
+  .fx-h p{margin:0;color:var(--sub);font-size:14px;line-height:1.55}
+  .fx-h .fx-ny{margin-top:8px}
+  .fx-h .fx-ny b{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);font-weight:500;margin-right:6px}
+  .fx-reset{margin-top:10px;background:none;border:0;padding:0;font-family:var(--mono);font-size:12px;color:var(--accent);cursor:pointer}
+  .bg-st{border-top:1px solid var(--line);transition:opacity .25s}
+  .fx-h + .bg-st{border-top:0}
+  .bg-row{display:grid;grid-template-columns:112px 1fr 16px;gap:16px;align-items:baseline;width:100%;padding:15px 20px;text-align:left;font:inherit;color:var(--ink);background:transparent;border:0;cursor:pointer;transition:background .15s,padding .25s}
+  .bg-row:hover{background:var(--accent-soft)}
+  .bg-date{font-family:var(--mono);font-size:11.5px;color:var(--sub)}
+  .bg-main{display:flex;flex-direction:column;gap:3px}
+  .bg-firm{font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:-.01em;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .bg-firm .st-role{font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:.07em;text-transform:uppercase;color:var(--sub)}
+  .bg-type{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--sub);line-height:1.5}
+  .bg-i{font-family:var(--mono);font-size:17px;color:var(--accent);justify-self:end;transition:transform .2s}
+  .bg-st.open .bg-i{transform:rotate(45deg)}
+  .bg-st.open .bg-firm{color:var(--accent)}
+  .fx-ev,.bg-body{display:none;padding:0 20px 18px}
+  .bg-st.open .bg-body{display:block}
+  .bg-body .st-lens{grid-template-columns:1fr;gap:2px}
+  .bg-body .st-lens dd{margin-bottom:10px;font-size:.93rem}
+  .bg-body .st-what{font-size:.93rem}
+  .fx-badge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:2px 7px;margin-bottom:8px}
+  .is-2 .fx-badge{color:var(--bg);background:var(--accent)}
+  .is-1 .fx-badge{color:var(--ink);border:1px solid var(--line-strong)}
+  .fx-ev p{margin:0;font-size:.93rem;line-height:1.6;color:var(--ink)}
+  .fx-ev p + p{margin-top:10px}
+  .is-1 .fx-ev p{color:var(--sub)}
+  .fx-ev a{color:var(--accent);text-decoration:none;font-family:var(--mono);font-size:12px;white-space:nowrap}
+  /* a competency is picked: roles with evidence open, the rest steps back */
+  .m-comp .is-2 .bg-row{box-shadow:inset 4px 0 0 var(--accent)}
+  .m-comp .is-1 .bg-row{box-shadow:inset 4px 0 0 var(--line-strong)}
+  .m-comp .is-2 .fx-ev,.m-comp .is-1 .fx-ev{display:block}
+  .m-comp .is-0:not(.open){opacity:.3}
+  .m-comp .is-0:not(.open) .bg-row{padding:8px 20px}
+  .m-comp .is-0:not(.open) .bg-type,.m-comp .is-0:not(.open) .st-role{display:none}
+  .m-comp .is-0:not(.open) .bg-firm{font-size:.9rem}
+  /* web: instruction sits in the sphere, next to the action */
+  .cw-hint{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;white-space:nowrap;font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--ink);background:color-mix(in srgb,var(--cw-stage) 75%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line-strong);border-radius:999px;padding:7px 15px;opacity:0;transition:opacity .35s;pointer-events:none}
+  .cw-hint.on{opacity:1}
+  .cw-hint::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);animation:cwdot 1.6s ease-in-out infinite}
+  @keyframes cwdot{50%{transform:scale(1.7);opacity:.45}}
+  .cw-ping{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:1.5px solid var(--accent);opacity:0;pointer-events:none}
+  .cw-ov:not(.cw-touched) .cw-ping{animation:cwping 2.6s ease-out infinite}
+  @keyframes cwping{0%{transform:scale(.35);opacity:.75}100%{transform:scale(2.7);opacity:0}}
+  .cw-ov svg{cursor:pointer}
+  .cw-cdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px;animation:cwdot 1.6s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){.cw-ping,.cw-hint::before,.cw-cdot{animation:none!important}}
+  /* web emphasis */
+  .cw-nd.hl{fill:var(--accent)}
+  .cw-tc.hl{fill:var(--accent);font-weight:700}
+  .cw-spoke.hl{stroke:var(--accent);stroke-width:2}
+  .cw-halo{fill:var(--accent);opacity:.25}
+  @media (max-width:1060px){
+    .fx{display:block}
+    .fx-l{display:contents}
+    .fx .cw-stage{position:sticky;top:58px;z-index:5;height:46vh;min-height:320px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+    .cw-detail{margin-bottom:14px}
+    .fx-side{margin-top:14px;scroll-margin-top:calc(46vh + 80px);min-height:0}
+  }
+  @media (max-width:640px){
+    .bg-row{grid-template-columns:1fr 16px;gap:2px 12px;padding:13px 16px}
+    .bg-date,.bg-main{grid-column:1}
+    .bg-i{grid-column:2;grid-row:1 / span 2;align-self:center}
+    .fx-h{padding:16px}
+    .fx-ev,.bg-body{padding:0 16px 16px}
+    .m-comp .is-0:not(.open) .bg-row{padding:7px 16px}
+    .cw-hint{display:none}
   }
 
   /* competency web (Kompetenz-Netz): glass orb + SVG web, namespaced cw- */
@@ -274,9 +435,12 @@
 <header class="site">
   <div class="bar">
     <a class="mark" href="#top">LEONARDO PERKUNIC<span class="dot">.</span></a>
-    <div class="langswitch" role="group" aria-label="Language / Sprache">
-      <button data-set="de" aria-pressed="true">DE</button>
-      <button data-set="en" aria-pressed="false">EN</button>
+    <div class="bar-r">
+      <a class="navlink" href="#about"><span class="de">Kontakt</span><span class="en">Contact</span></a>
+      <div class="langswitch" role="group" aria-label="Language / Sprache">
+        <button data-set="de" aria-pressed="true">DE</button>
+        <button data-set="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </div>
 </header>
@@ -286,113 +450,74 @@
   <!-- HERO -->
   <div class="hero">
     <div class="wrap">
-      <p class="eyebrow">Product Owner · B2B SaaS</p>
+      <div class="hero-grid">
+      <div class="hero-txt">
+      <p class="eyebrow">Senior Product Manager · B2B AI products</p>
       <h1>
-        <span class="de">Ich baue Produkte,<br> <span class="h1-l2">als wäre die Firma meine.</span></span>
+        <span class="de">Ich bau Produkte,<br> <span class="h1-l2">als wär’s meine Firma.</span></span>
         <span class="en">I build products like the company is mine.</span>
       </h1>
       <p class="lede">
-        <span class="de"><span class="ln"><b>Zuerst das Ergebnis</b>, dann das Feature.</span> <span class="ln">Die Tools und Evals dazu bau ich mir selbst.</span></span>
-        <span class="en"><span class="ln"><b>Business outcome first</b>, then the feature.</span> <span class="ln">I build my own tools and evals for it.</span></span>
+        <span class="de"><span class="ln"><b>Zuerst das Ergebnis</b>, dann das Feature.</span> <span class="ln">Ideen teste ich mit selbst gebauten Prototypen, bevor Engineering baut.</span></span>
+        <span class="en"><span class="ln"><b>Business outcome first</b>, then the feature.</span> <span class="ln">I test ideas with prototypes I build myself before engineering starts.</span></span>
       </p>
+      </div>
+      <img class="hero-photo" src="img/leonardo-perkunic.jpg" alt="Leonardo Perkunic" width="560" height="560">
+      </div>
+      <!-- proof strip: results up front, each with its station -->
+      <div class="proof">
+        <div><span class="pf-n">+370&nbsp;%</span><span class="pf-l"><span class="de">ARR, großteils durch zwei globale Rollouts</span><span class="en">ARR, mostly through two global rollouts</span></span><span class="pf-s">Innerspace</span></div>
+        <div><span class="pf-n">23</span><span class="pf-l"><span class="de">Standorte bei zwei Pharmakonzernen ausgerollt</span><span class="en">sites rolled out at two pharma companies</span></span><span class="pf-s">Innerspace</span></div>
+        <div><span class="pf-n">≥&nbsp;80&nbsp;%</span><span class="pf-l"><span class="de">der neuen Kunden ohne Support</span><span class="en">of new customers without support</span></span><span class="pf-s">Chatlyn</span></div>
+        <div><span class="pf-n">−70&nbsp;%</span><span class="pf-l"><span class="de">Cycle Time nach der Umstellung auf agil</span><span class="en">cycle time after the move to agile</span></span><span class="pf-s">Gepardec</span></div>
+      </div>
     </div>
   </div>
-
-  <!-- COMPETENCIES -->
-  <section id="competencies">
-    <div class="wrap">
-      <p class="sec-head"><span class="num">01</span>
-        <span class="de">Kompetenzen</span><span class="en">Competencies</span></p>
-      <div class="cw-stage" id="cw-stage">
-        <canvas id="cw-gl" aria-hidden="true"></canvas>
-        <svg id="cw-svg" role="img" aria-labelledby="cw-svg-t"><title id="cw-svg-t">Kompetenz-Netz</title></svg>
-        <div class="cw-top">
-          <span class="cw-crumb" id="cw-crumb"></span>
-          <span class="cw-btns"><button class="cw-btn" id="cw-tg" type="button"></button><button class="cw-btn cw-info" id="cw-ib" type="button" aria-expanded="false" aria-controls="cw-pop">i</button></span>
-        </div>
-        <div class="cw-pop" id="cw-pop" role="dialog">
-          <div class="de">
-            <div class="cw-k">Klassifizierung</div><p>Die Bereiche und Kompetenzen kommen aus Ravi Mehtas <a href="https://www.ravi-mehta.com/product-manager-skills/" target="_blank" rel="noopener">Product Competency Toolkit</a>, entstanden bei TripAdvisor und eines der meistreferenzierten öffentlichen PM-Kompetenzmodelle: vier Bereiche mit je drei Kompetenzen. Dazu kommt ein fünfter Bereich, Ergänzungen. Das ist, was ich mitbringe, das Modell aber nicht abdeckt.</p>
-            <div class="cw-k">Skala</div><p>Die Ringe zeigen, wie gut eine Kompetenz belegt ist, nicht wie gut ich im Vergleich zu anderen bin. Grundlage sind meine vier Stationen seit 2020.</p>
-            <ol><li>berührt</li><li>an einer Station belegt</li><li>an mehreren Stationen belegt</li><li>an mehreren Stationen, mit sichtbarem Ergebnis</li><li>durchgängig, mit Ergebnis oder Zahl</li></ol>
-            <div class="cw-k">Übersicht und Detail</div><p>Jede Ecke zeigt den Schnitt ihres Bereichs. Im Detail siehst du alle 16 Kompetenzen.</p>
-            <div class="cw-k">Entwicklungsfelder</div><p>Liegt eine Kompetenz unter 5, ist sie ein Entwicklungsfeld: warm markiert, und die Flüssigkeit in der Kugel bewegt sich dort stärker.</p>
-            <div class="cw-k">Belege</div><p>Zu jeder Kompetenz stehen die wichtigsten Belege: die Lage, was ich getan habe, was rausgekommen ist. Reicht dir einer nicht, frag mich.</p>
-          </div>
-          <div class="en">
-            <div class="cw-k">Classification</div><p>The areas and competencies come from Ravi Mehta's <a href="https://www.ravi-mehta.com/product-manager-skills/" target="_blank" rel="noopener">Product Competency Toolkit</a>, built at TripAdvisor and one of the most-referenced public PM competency models: four areas with three competencies each. On top there's a fifth area, Beyond the framework. That's what I bring that the model doesn't cover.</p>
-            <div class="cw-k">Scale</div><p>The rings show how well a competency is evidenced, not how good I am compared to others. It's based on my four roles since 2020.</p>
-            <ol><li>touched</li><li>evidenced at one company</li><li>evidenced at several companies</li><li>at several companies, with visible results</li><li>everywhere, with results or numbers</li></ol>
-            <div class="cw-k">Overview and detail</div><p>Each corner shows the average of its area. The detail view shows all 16 competencies.</p>
-            <div class="cw-k">Development areas</div><p>If a competency is below 5, it's a development area: marked warm, and the liquid in the sphere moves more there.</p>
-            <div class="cw-k">Evidence</div><p>Each competency lists the key evidence: the situation, what I did, what came out of it. If one isn't enough, ask me.</p>
-          </div>
-        </div>
-        <div class="cw-legend"><span id="cw-leg1"></span><span><i></i><span id="cw-leg2"></span></span></div>
-      </div>
-      <div class="cw-detail" id="cw-d"></div>
-    </div>
-  </section>
 
   <!-- HOW I WORK -->
   <section id="how">
     <div class="wrap">
-      <p class="sec-head"><span class="num">02</span>
+      <p class="sec-head"><span class="num">01</span>
         <span class="de">Wie ich arbeite</span><span class="en">How I work</span></p>
 
       <div class="prose de">
-        <p class="accentline">Ich nehme die Ziele einer Firma wörtlich. Das heißt manchmal, gegen den Strom im eigenen Haus zu argumentieren, weil am Ende das Ergebnis zählt und nicht die Bequemlichkeit im Raum.</p>
-        <p class="chain-lead">Beim letzten Produkt hieß das:</p>
-        <div class="chain">
-          <a class="chain-label" href="case-automations.html">Automations-Rebuild · Case lesen →</a>
-          <div class="chain-flow">
-            <span class="node">Feature unbrauchbar</span><span class="arw">→</span>
-            <span class="node">müssen skalieren</span><span class="arw">→</span>
-            <span class="node">product-led sales statt sales-led</span><span class="arw">→</span>
-            <span class="node">Neubau auf Self-Service</span>
+        <p class="accentline">Sag mir, was du erreichen willst. Wie ich dahin komme, überleg ich mir selbst.</p>
+        <p>So arbeite ich am liebsten. Ich bekomme ein Ziel und such mir den Weg. Mein Chef muss sich um das Wie nicht kümmern, er kann sich darauf verlassen, dass am Ende eine gute Lösung steht. Merk ich unterwegs, dass ein Ziel so nicht trägt, sag ich’s früh, auch wenn ich damit gegen den Strom im eigenen Haus argumentiere.</p>
+        <div class="gw">
+          <div class="gw-h"><span>Ziel</span><span>Mein Weg</span></div>
+          <div class="gw-row">
+            <p class="gw-z" data-k="Ziel"><b>Innerspace:</b> ein Produkt, das Pharmakonzerne kaufen. Start bei rund 15 Leuten, ohne Produkt.</p>
+            <p class="gw-w" data-k="Mein Weg">MVP mit dem ersten Pilotkunden, Feedback-Loops alle zwei Wochen, nach 12 Monaten Product/Market Fit.</p>
+          </div>
+          <div class="gw-row">
+            <p class="gw-z" data-k="Ziel"><b>ViewAR:</b> ein festgefahrener Enterprise-Rollout soll laufen.</p>
+            <p class="gw-w" data-k="Mein Weg">Ich hab aufgehört zu fragen, wer wem was schuldet, und selbst nachgeschaut, was es wirklich braucht. <a class="gw-link" href="case-viewar.html">Case lesen →</a></p>
+          </div>
+          <div class="gw-row">
+            <p class="gw-z" data-k="Ziel"><b>Chatlyn:</b> ein AI-natives Produkt bauen.</p>
+            <p class="gw-w" data-k="Mein Weg">Das alte Produkt in den Maintenance Mode gebracht, damit alle Ressourcen ins neue fließen. Als ersten Schritt dahin Automations auf Self-Service umgebaut, und fürs neue Produkt die Datenlogik mit dem Gast im Zentrum festgelegt. <a class="gw-link" href="case-automations.html">Case lesen →</a></p>
           </div>
         </div>
-        <p>Beim selben Produkt gab es keinerlei Prozesse, also hab ich sie von Grund auf aufgebaut. Keine Analytics? Dann eben qualitativ: Hab User-Research selbst gemacht, über die Leute, die den meisten Kundenkontakt haben.</p>
-        <p>Zum Antrieb: Mein CEO hat mich mal gefragt, wie ich so motiviert bleibe. Ich tue das, was mir Spaß macht und worin ich richtig gut bin. Eh klar, dass ich motiviert bin.</p>
       </div>
 
       <div class="prose en">
-        <p class="accentline">I take a company's goals literally. Sometimes that means arguing against the grain inside the company, because in the end what counts is the outcome, not the comfort in the room.</p>
-        <p class="chain-lead">At my last product, that meant:</p>
-        <div class="chain">
-          <a class="chain-label" href="case-automations.html">Automations rebuild · Read the case →</a>
-          <div class="chain-flow">
-            <span class="node">feature unusable</span><span class="arw">→</span>
-            <span class="node">have to scale</span><span class="arw">→</span>
-            <span class="node">product-led sales instead of sales-led</span><span class="arw">→</span>
-            <span class="node">rebuild on self-service</span>
+        <p class="accentline">Tell me what you want to achieve. How I get there is mine to figure out.</p>
+        <p>That’s how I like to work best. I get a goal and find the way there. My boss doesn’t have to think about the how, and can rely on a good solution at the end. If I notice along the way that a goal won’t hold up as set, I say so early, even if that means arguing against the grain inside the company.</p>
+        <div class="gw">
+          <div class="gw-h"><span>Goal</span><span>My way</span></div>
+          <div class="gw-row">
+            <p class="gw-z" data-k="Goal"><b>Innerspace:</b> a product pharma companies buy. Starting at around 15 people, with no product.</p>
+            <p class="gw-w" data-k="My way">MVP with the first pilot customer, feedback loops every two weeks, product/market fit after 12 months.</p>
+          </div>
+          <div class="gw-row">
+            <p class="gw-z" data-k="Goal"><b>ViewAR:</b> get a stalled enterprise rollout moving.</p>
+            <p class="gw-w" data-k="My way">I stopped asking who owed whom and went to see for myself what it actually needed. <a class="gw-link" href="case-viewar.html">Read the case →</a></p>
+          </div>
+          <div class="gw-row">
+            <p class="gw-z" data-k="Goal"><b>Chatlyn:</b> build an AI-native product.</p>
+            <p class="gw-w" data-k="My way">Put the old product into maintenance mode so every resource went into the new one. As a first step, rebuilt Automations on self-service, and set the data logic for the new product with the guest at the center. <a class="gw-link" href="case-automations.html">Read the case →</a></p>
           </div>
         </div>
-        <p>On that same product there were no processes at all, so I built them from scratch. No analytics? So I went qualitative: ran the user research myself, through the people with the most customer contact.</p>
-        <p>My CEO once asked how I stay this motivated. I do what I enjoy and what I'm really good at. No surprise I'm motivated.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHAT I LEARNED -->
-  <section id="learned">
-    <div class="wrap">
-      <p class="sec-head"><span class="num">03</span>
-        <span class="kick">Learning</span>
-        <span class="de">Wann nicht bauen richtig ist</span><span class="en">When not building is the right call</span></p>
-
-      <div class="prose de">
-        <p>Ich hab fast nur in Startups gearbeitet, unter hohem Druck, Dinge asap zu liefern. Das belohnt Machen über Nachdenken. Im Zweifel hat für mich als PM gezählt, was die Führung sagt: „wir müssen X" hieß dann committen und liefern.</p>
-        <p>Manchmal liefen Worte und Taten auseinander. Beim Nachbohren kamen Widersprüche: zurückgenommene Aussagen, andere Daten als gedacht, Uneinigkeit auf Auftraggeberseite, die ich spürte, bevor sie ausgesprochen war. Mein Fehler war, das Vernünftige mitzunehmen und den Widerspruch liegen zu lassen. Ich hab weitergebaut, obwohl das Signal längst da war. Wishful Thinking.</p>
-        <p>Das eigentliche Learning ging aber tiefer. Geschwindigkeit ist nicht immer der richtige Weg, auch nicht im Startup. Manchmal ist das Richtige, nichts zu bauen, bis die Widersprüche aufgelöst sind. Das Falsche zu bauen und später zu korrigieren kostet fast immer mehr, als gar nicht gebaut zu haben.</p>
-        <p>Heute behandle ich den Widerspruch als das Signal. Bei zentralen Initiativen mache ich Halt und fordere ein, dass er aufgelöst wird. Bei zweitrangigen trage ich sie mit einem großen Fragezeichen weiter. Beim Webhook-Feature in meinem letzten Produkt hieß es offiziell, sonst säßen Kunden fest, die unsere neuen Automations nicht nutzen wollen. Ich hab's mit Fragezeichen mitgebaut und danach geprüft, wer es nutzt: ein einziger Kunde. Ich urteile nach dem, was Leute tun, nicht nach dem, was sie sagen. Auch bei mir selbst.</p>
-      </div>
-
-      <div class="prose en">
-        <p>I've worked almost entirely in startups, under high pressure to ship asap. That rewards doing over thinking. As a PM, when in doubt, what leadership said won out: "we need X" meant commit and deliver.</p>
-        <p>Sometimes words and actions drifted apart. When I probed, contradictions surfaced: statements walked back, data different from what we assumed, misalignment on the sponsor side that I sensed before it was spoken. My mistake was to take the sensible part and let the contradiction sit. I kept building, even though the signal was already there. Wishful thinking.</p>
-        <p>The real lesson went deeper, though. Speed isn't always the right path, not even at a startup. Sometimes the right move is to build nothing until the contradictions resolve. Building the wrong thing and correcting it later almost always costs more than not having built at all.</p>
-        <p>Now I treat the contradiction as the signal. On central initiatives I stop and insist it gets resolved. On secondary ones I carry them forward with a big question mark. With a webhook feature at my last product, the official reason was that customers who didn't want our new Automations would otherwise be locked in. I built it with that question mark and checked afterward who used it: a single customer. I judge people by what they do, not what they say. Myself included.</p>
       </div>
     </div>
   </section>
@@ -400,48 +525,93 @@
   <!-- SELECTED WORK -->
   <section id="work">
     <div class="wrap">
-      <p class="sec-head"><span class="num">04</span>
+      <p class="sec-head"><span class="num">02</span>
         <span class="de">Ausgewählte Arbeit</span><span class="en">Selected work</span></p>
+
+      <div class="tiles">
+        <!-- 1: pm-toolkit -->
+        <a class="tile" href="https://github.com/leonardoperk/pm-toolkit" target="_blank" rel="noopener">
+          <div class="t-vis">
+            <div class="t-term" aria-hidden="true">
+              <div class="t-bar"><i></i><i></i><i></i><span>pm-toolkit</span></div>
+              <div class="t-code"><span><b>❯</b> /create-prd</span><span><b>❯</b> /prototype</span><span><b>❯</b> /sprint-documentation-review</span><span><b>❯</b> /generate-release-notes<i class="t-cur"></i></span></div>
+              <div class="t-count">17 commands · 4 subagents · 2 skills</div>
+            </div>
+          </div>
+          <div class="t-body">
+            <div class="idx">01</div>
+            <h3><span class="de">Ein PM-Setup, das in jede Firma mitkommt</span><span class="en">A PM setup I take to every company</span></h3>
+            <p><span class="de">Mein PM-Setup in Claude Code.</span><span class="en">My PM setup in Claude Code.</span></p>
+            <span class="t-go"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path id="gh-mark" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub <span class="arw">↗</span></span>
+          </div>
+        </a>
+        <!-- 2: Docs-classification eval -->
+        <a class="tile" href="eval.html">
+          <div class="t-vis">
+            <div class="t-eval" aria-hidden="true">
+              <div class="t-nums"><div><b>100&nbsp;%</b><span>Recall · 16/16</span></div><div><b>94&nbsp;%</b><span>Precision</span></div></div>
+              <div class="t-chain"><span>Sprint</span><i>→</i><span class="de">Doku-Bedarf</span><span class="en">Doc need</span><i>→</i><span class="de">Vorschlag</span><span class="en">Proposal</span><i>→</i><span class="de">Freigabe</span><span class="en">Approval</span></div>
+            </div>
+          </div>
+          <div class="t-body">
+            <div class="idx">02</div>
+            <h3><span class="de">Doku, die mit der Entwicklung mitwächst</span><span class="en">Docs that keep up with development</span></h3>
+            <p><span class="de">Erkennt nach jedem Sprint, was in die Doku muss.</span><span class="en">Spots after every sprint what needs to go into the docs.</span></p>
+            <span class="t-go"><span class="de">Lesen</span><span class="en">Read</span> <span class="arw">→</span></span>
+          </div>
+        </a>
+        <!-- 3: Built products -->
+        <div class="tile nolink">
+          <div class="t-vis">
+            <div class="t-log" id="t-log" aria-hidden="true">
+              <div class="lg-h"><span>Cable Pushdown</span><span class="lg-r">12–15 reps</span></div>
+              <div class="lg-cols"><span>kg</span><span>reps</span><span></span></div>
+              <div class="lg-body">
+                <div class="lg-rows">
+                  <div class="lg-row"><span class="lg-st"><i>−</i><b>26,25</b><i>+</i></span><span class="lg-st"><i>−</i><b>12</b><i>+</i></span></div>
+                  <div class="lg-row lg-cur"><span class="lg-st"><i>−</i><b>26,25</b><i>+</i></span><span class="lg-st lg-chg"><i class="lg-tap">−</i><b class="lg-v">12</b><i>+</i></span></div>
+                  <div class="lg-row"><span class="lg-st"><i>−</i><b>26,25</b><i>+</i></span><span class="lg-st"><i>−</i><b>12</b><i>+</i></span></div>
+                </div>
+                <div class="lg-rail"><span class="lg-rv"><span class="lg-fill"></span>
+                  <span class="lg-idle"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M9.5 2.5h5M12 2.5V6M18.3 6.7l1.6-1.6"/></svg><span>60 s</span></span>
+                  <span class="lg-run"><b class="lg-t">60</b><span>Stopp</span></span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="t-body">
+            <div class="idx">03</div>
+            <h3><span class="de">Training loggen mit so wenig Taps wie möglich</span><span class="en">Logging a workout in as few taps as possible</span></h3>
+            <p><span class="de">Vorbefüllt aus der letzten Session, ich korrigiere nur, was abweicht.</span><span class="en">Prefilled from the last session, I only fix what changed.</span></p>
+            <div class="t-links">
+              <a class="t-go" href="https://tvrd.app" target="_blank" rel="noopener" id="tvrd-open"><span class="de">Öffnen</span><span class="en">Open</span> <span class="arw">↗</span></a>
+              <a class="t-go" href="https://github.com/leonardoperk/tvrd" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><use href="#gh-mark"/></svg>GitHub <span class="arw">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div class="work">
 
-        <!-- 1: pm-toolkit -->
-        <a class="row" href="https://github.com/leonardoperk/pm-toolkit" target="_blank" rel="noopener">
-          <div class="idx">01</div>
-          <div>
-            <h3>
-              <span class="de">Ein PM-Setup, das in jede Firma mitkommt</span>
-              <span class="en">A PM setup I take to every company</span>
-            </h3>
-            <p class="desc">
-              <span class="de">pm-toolkit, gebaut in Claude Code: Commands, Subagents, Skills und eigene Evals.</span>
-              <span class="en">pm-toolkit, built in Claude Code: commands, subagents, skills and evals.</span>
-            </p>
-            <div class="tags"><span class="tag">Framework</span><span class="tag">Reusable</span></div>
-          </div>
-          <div class="go"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path id="gh-mark" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub <span class="arw">↗</span></div>
-        </a>
-
-        <!-- 2: Automations case study -->
+        <!-- 4: Automations case study -->
         <a class="row" href="case-automations.html">
-          <div class="idx">02</div>
+          <div class="idx">04</div>
           <div>
             <h3>
               <span class="de">Automations für Self-Service neu gebaut</span>
               <span class="en">Rebuilding Automations for self-service</span>
             </h3>
             <p class="desc">
-              <span class="de">Reale, anonymisierte Case-Study. Ein Feature, das kein Kunde allein bedienen konnte, für Self-Service neu gebaut. Danach kamen mindestens 80&nbsp;% der neuen Nutzer ohne Support aus.</span>
-              <span class="en">Real, anonymized case study. A feature no customer could use on their own, rebuilt for self-service. Afterward at least 80% of new customers could use it without support.</span>
+              <span class="de">Reale Case-Study bei Chatlyn. Ein Feature, das kein Kunde allein bedienen konnte, für Self-Service neu gebaut. Danach kamen mindestens 80&nbsp;% der neuen Kunden ohne Support aus.</span>
+              <span class="en">Real case study at Chatlyn. A feature no customer could use on their own, rebuilt for self-service. Afterward at least 80% of new customers could use it without support.</span>
             </p>
             <div class="tags"><span class="tag">Ownership</span><span class="tag">Rebuild</span><span class="tag">Outcome</span></div>
           </div>
           <div class="go"><span class="de">Lesen</span><span class="en">Read</span> <span class="arw">→</span></div>
         </a>
 
-        <!-- 3: ViewAR rollout case study -->
+        <!-- 5: ViewAR rollout case study -->
         <a class="row" href="case-viewar.html">
-          <div class="idx">03</div>
+          <div class="idx">05</div>
           <div>
             <h3>
               <span class="de">Einen festgefahrenen Rollout wieder in Gang gebracht</span>
@@ -455,43 +625,6 @@
           </div>
           <div class="go"><span class="de">Lesen</span><span class="en">Read</span> <span class="arw">→</span></div>
         </a>
-
-        <!-- 4: Docs-classification eval -->
-        <a class="row" href="eval.html">
-          <div class="idx">04</div>
-          <div>
-            <h3>
-              <span class="de">Doku, die mit der Entwicklung mitwächst</span>
-              <span class="en">Docs that keep up with development</span>
-            </h3>
-            <p class="desc">
-              <span class="de">Tool und Eval aus meinem pm-toolkit, bei meiner letzten Firma operativ im Einsatz. Nach jedem Sprint erkennt das Tool, was neu entwickelt wurde und deshalb in die Doku muss, und schlägt mir die Änderung zum Freigeben vor. Damit das nicht nur behauptet ist, hab ich ein Eval gebaut, das misst, wie zuverlässig es die richtigen Stellen erwischt. Testset gehärtet, Recall über zwei Runden gehalten.</span>
-              <span class="en">Tool and eval from my pm-toolkit, used operationally at my last company. After each sprint the tool spots what was newly built and therefore needs documenting, and proposes the change for me to approve. To make that more than a claim, I built an eval that measures how reliably it catches the right spots. Test set hardened, recall held across two rounds.</span>
-            </p>
-            <div class="tags"><span class="tag">Rigor</span><span class="tag">Own tools</span></div>
-          </div>
-          <div class="go"><span class="de">Lesen</span><span class="en">Read</span> <span class="arw">→</span></div>
-        </a>
-
-        <!-- 5: Built products -->
-        <div class="row nolink">
-          <div class="idx">05</div>
-          <div>
-            <h3>
-              <span class="de">Training loggen mit so wenig Taps wie möglich</span>
-              <span class="en">Logging a workout in as few taps as possible</span>
-            </h3>
-            <p class="desc">
-              <span class="de">tvrd, mein Gym-Tracker. Für mich selbst gebaut, ich trainiere sechsmal die Woche damit. Die Werte der letzten Session sind vorbefüllt, ich korrigiere nur, was abweicht.</span>
-              <span class="en">tvrd, my gym tracker. Built for myself, I train with it six times a week. Last session's numbers come prefilled, I only fix what changed.</span>
-            </p>
-            <div class="tags"><span class="tag">Live</span><span class="tag">Mobile only</span></div>
-          </div>
-          <div class="go-stack">
-            <a class="go" href="https://tvrd.app" target="_blank" rel="noopener" id="tvrd-open"><span class="de">Öffnen</span><span class="en">Open</span> <span class="arw">↗</span></a>
-            <a class="go" href="https://github.com/leonardoperk/tvrd" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><use href="#gh-mark"/></svg>GitHub <span class="arw">↗</span></a>
-          </div>
-        </div>
 
         <dialog id="tvrd-howto" aria-labelledby="tvrd-howto-title">
           <p class="dlg-kick">tvrd · <span class="de">So nutzt du es</span><span class="en">How to use it</span></p>
@@ -527,82 +660,188 @@
     </div>
   </section>
 
-  <!-- STATIONS -->
-  <section id="stations">
-    <div class="wrap">
-      <p class="sec-head"><span class="num">05</span>
-        <span class="de">Stationen</span><span class="en">Background</span></p>
-
-      <div class="stations">
-
-        <!-- Chatlyn -->
-        <div class="station">
-          <span class="st-date">Sep 2025 – Apr 2026<span class="st-place">Wien</span></span>
-          <div>
-            <h3>Chatlyn <span class="st-role">Product Owner</span></h3>
-            <p class="st-type"><span class="de">Guest Communication mit Fokus auf Hotels · B2B SaaS · AI-first · 6 Monate befristet, um 1,5 Monate verlängert</span><span class="en">Guest communication focused on hotels · B2B SaaS · AI-first · 6-month fixed term, extended by 1.5 months</span></p>
-            <p class="st-what">
-              <span class="de">Produkt-Pivot auf AI-first eingeleitet: Kern-Infrastruktur, Pricing und PO-Prozesse über 6 Abteilungen von null aufgebaut, Alt-Features für eine saubere Foundation gecuttet.</span>
-              <span class="en">Kicked off the pivot to AI-first: built the core infrastructure, pricing and PO processes across 6 departments from scratch, cut legacy features for a clean foundation.</span>
-            </p>
+  <!-- COMPETENCIES -->
+  <section id="competencies">
+    <div class="wrap fx-wrap">
+      <p class="sec-head"><span class="num">03</span>
+        <span class="de">Kompetenzen &amp; Werdegang</span><span class="en">Competencies &amp; background</span></p>
+      <div class="fx">
+      <div class="fx-l">
+      <div class="cw-stage" id="cw-stage">
+        <canvas id="cw-gl" aria-hidden="true"></canvas>
+        <svg id="cw-svg" role="img" aria-labelledby="cw-svg-t"><title id="cw-svg-t">Kompetenz-Netz</title></svg>
+        <div class="cw-top">
+          <span class="cw-crumb" id="cw-crumb"></span>
+          <span class="cw-btns"><button class="cw-btn" id="cw-tg" type="button"></button><button class="cw-btn cw-info" id="cw-ib" type="button" aria-expanded="false" aria-controls="cw-pop">i</button></span>
+        </div>
+        <div class="cw-pop" id="cw-pop" role="dialog">
+          <div class="de">
+            <div class="cw-k">Klassifizierung</div><p>Die Bereiche und Kompetenzen kommen aus Ravi Mehtas <a href="https://www.ravi-mehta.com/product-manager-skills/" target="_blank" rel="noopener">Product Competency Toolkit</a>, entstanden bei TripAdvisor und eines der meistreferenzierten öffentlichen PM-Kompetenzmodelle: vier Bereiche mit je drei Kompetenzen. Dazu kommt ein fünfter Bereich, Ergänzungen. Das ist, was ich mitbringe, das Modell aber nicht abdeckt.</p>
+            <div class="cw-k">Skala</div><p>Die Ringe zeigen, wie gut eine Kompetenz belegt ist, nicht wie gut ich im Vergleich zu anderen bin. Grundlage sind meine vier Stationen seit 2020.</p>
+            <ol><li>berührt</li><li>an einer Station belegt</li><li>an mehreren Stationen belegt</li><li>an mehreren Stationen, mit sichtbarem Ergebnis</li><li>durchgängig, mit Ergebnis oder Zahl</li></ol>
+            <div class="cw-k">Übersicht und Detail</div><p>Jede Ecke zeigt den Schnitt ihres Bereichs. Im Detail siehst du alle 16 Kompetenzen.</p>
+            <div class="cw-k">Entwicklungsfelder</div><p>Liegt eine Kompetenz unter 5, ist sie ein Entwicklungsfeld: warm markiert, und die Flüssigkeit in der Kugel bewegt sich dort stärker.</p>
+            <div class="cw-k">Belege</div><p>Zu jeder Kompetenz stehen die wichtigsten Belege: die Lage, was ich getan habe, was rausgekommen ist. Reicht dir einer nicht, frag mich.</p>
+          </div>
+          <div class="en">
+            <div class="cw-k">Classification</div><p>The areas and competencies come from Ravi Mehta's <a href="https://www.ravi-mehta.com/product-manager-skills/" target="_blank" rel="noopener">Product Competency Toolkit</a>, built at TripAdvisor and one of the most-referenced public PM competency models: four areas with three competencies each. On top there's a fifth area, Beyond the framework. That's what I bring that the model doesn't cover.</p>
+            <div class="cw-k">Scale</div><p>The rings show how well a competency is evidenced, not how good I am compared to others. It's based on my four roles since 2020.</p>
+            <ol><li>touched</li><li>evidenced at one company</li><li>evidenced at several companies</li><li>at several companies, with visible results</li><li>everywhere, with results or numbers</li></ol>
+            <div class="cw-k">Overview and detail</div><p>Each corner shows the average of its area. The detail view shows all 16 competencies.</p>
+            <div class="cw-k">Development areas</div><p>If a competency is below 5, it's a development area: marked warm, and the liquid in the sphere moves more there.</p>
+            <div class="cw-k">Evidence</div><p>Each competency lists the key evidence: the situation, what I did, what came out of it. If one isn't enough, ask me.</p>
           </div>
         </div>
-
-        <!-- ViewAR -->
-        <div class="station">
-          <span class="st-date">Mär 2025 – Sep 2025<span class="st-place">Wien</span></span>
-          <div>
-            <h3>ViewAR <span class="st-role">Product Owner</span></h3>
-            <p class="st-type"><span class="de">Industrial-AR-Assistent · B2B SaaS · Unternehmen 2025 insolvent</span><span class="en">Industrial AR assistant · B2B SaaS · company insolvent in 2025</span></p>
+        <div class="cw-ping" aria-hidden="true"></div>
+        <div class="cw-hint" id="cw-hint" aria-live="polite"></div>
+        <div class="cw-legend"><span id="cw-leg1"></span><span><i></i><span id="cw-leg2"></span></span></div>
+      </div>
+      <div class="cw-detail" id="cw-d"></div>
+      </div>
+        <aside class="fx-side" id="fx-side">
+          <div class="fx-h" id="fx-h"></div>
+          <!-- Own projects 2026 -->
+          <div class="bg-st" data-st="own">
+            <button class="bg-row" type="button" aria-expanded="false">
+              <span class="bg-date">2026</span>
+              <span class="bg-main"><span class="bg-firm"><span class="de">Eigene Projekte</span><span class="en">Own projects</span></span><span class="bg-type">pm-toolkit · Eval · tvrd · <span class="de">dieses Portfolio</span><span class="en">this portfolio</span></span></span>
+              <span class="bg-i" aria-hidden="true">+</span>
+            </button>
+            <div class="fx-ev"></div>
+            <div class="bg-body">
             <p class="st-what">
-              <span class="de">MVP geformt und den Rollout-Deal über direkte Kundengespräche gesichert; die Ursachen vor Ort identifiziert und den blockierten Rollout wieder in Gang gebracht.</span>
-              <span class="en">Shaped the MVP and secured the rollout deal through direct customer conversations; identified the root causes on-site and got the blocked rollout moving again.</span>
+              <span class="de">pm-toolkit, mein PM-Setup in Claude Code, samt Eval. Dazu tvrd, mein Gym-Tracker, und diese Seite. Alles selbst gebaut.</span>
+              <span class="en">pm-toolkit, my PM setup in Claude Code, with an eval. Plus tvrd, my gym tracker, and this site. All built by me.</span>
             </p>
+            <a class="st-link" href="#work"><span class="de">Ausgewählte Arbeit</span><span class="en">Selected work</span> <span class="arw">↑</span></a>
+          
+            </div>
+          </div>
+          <!-- Chatlyn -->
+          <div class="bg-st" data-st="chatlyn">
+            <button class="bg-row" type="button" aria-expanded="false">
+              <span class="bg-date">Sep 2025 – Apr 2026</span>
+              <span class="bg-main"><span class="bg-firm">Chatlyn <span class="st-role">Product Manager</span></span><span class="bg-type"><span class="de">Guest Communication mit Fokus auf Hotels · B2B SaaS · AI-first · 6 Monate befristet, um 1,5 Monate verlängert</span><span class="en">Guest communication focused on hotels · B2B SaaS · AI-first · 6-month fixed term, extended by 1.5 months</span></span></span>
+              <span class="bg-i" aria-hidden="true">+</span>
+            </button>
+            <div class="fx-ev"></div>
+            <div class="bg-body">
+            <dl class="st-lens">
+              <dt><span class="de">Verstehen</span><span class="en">Discover</span></dt>
+              <dd><span class="de">Ohne Analytics und ohne direkten Kundenkontakt, also qualitativ über Support und CS. Das ganze Produkt darauf geprüft, was für den Maintenance Mode umgebaut werden muss.</span><span class="en">No analytics and no direct customer contact, so qualitative through support and CS. Reviewed the whole product for what had to change so it could run in maintenance mode.</span></dd>
+              <dt><span class="de">Bauen</span><span class="en">Build</span></dt>
+              <dd><span class="de">Automations auf Self-Service umgebaut, Inboxes und CRM vorangetrieben, Prototypen aus Feature Requests selbst gebaut. Fürs neue AI-native Produkt die Datenlogik mit dem Gast im Zentrum festgelegt.</span><span class="en">Rebuilt Automations for self-service and drove the same for Inboxes and the CRM, built prototypes from feature requests myself. For the new AI-native product I defined the data logic with the guest at the center.</span></dd>
+              <dt><span class="de">Ausrollen</span><span class="en">Roll out</span></dt>
+              <dd><span class="de">Mindestens 80&nbsp;% der neuen Kunden richteten Automations ohne Support ein, die Basis für den Wechsel von sales-led zu product-led sales.</span><span class="en">At least 80% of new customers set up Automations without support, the basis for moving from sales-led to product-led sales.</span></dd>
+            </dl>
+          
+            </div>
+          </div>
+          <!-- ViewAR -->
+          <div class="bg-st" data-st="viewar">
+            <button class="bg-row" type="button" aria-expanded="false">
+              <span class="bg-date">Mär 2025 – Sep 2025</span>
+              <span class="bg-main"><span class="bg-firm">ViewAR <span class="st-role">Product Manager</span></span><span class="bg-type"><span class="de">Industrial-AR-Assistent · B2B SaaS · Unternehmen 2025 insolvent</span><span class="en">Industrial AR assistant · B2B SaaS · company insolvent in 2025</span></span></span>
+              <span class="bg-i" aria-hidden="true">+</span>
+            </button>
+            <div class="fx-ev"></div>
+            <div class="bg-body">
+            <dl class="st-lens">
+              <dt><span class="de">Verstehen</span><span class="en">Discover</span></dt>
+              <dd><span class="de">Interviews mit allen relevanten bestehenden und potenziellen Kunden, remote und vor Ort. Daraus die Strategie: Das Produkt lebt mit Workflows.</span><span class="en">Interviews with every relevant existing and potential customer, remote and on site. That set the strategy: the product lives on workflows.</span></dd>
+              <dt><span class="de">Bauen</span><span class="en">Build</span></dt>
+              <dd><span class="de">Workflows für Self-Service zugeschnitten und ausgebaut, UI/UX stark verbessert, die SAP-Integration bewusst nicht gebaut. Selbst gebaut: einen Doku-Workflow mit AI, der aus Marketing- und Sales-Material ein Nutzerdokument macht.</span><span class="en">Cut workflows down for self-service and built them out, heavily improved the UI/UX, deliberately didn't build the SAP integration. Built an AI docs workflow myself that turned marketing and sales material into a user document.</span></dd>
+              <dt><span class="de">Ausrollen</span><span class="en">Roll out</span></dt>
+              <dd><span class="de">Einen festgefahrenen Enterprise-Rollout beim Kunden in der Produktion entblockt, danach Unterschrift mit Aussicht auf mehr.</span><span class="en">Unblocked a stalled enterprise rollout on the customer's production floor, then a signature with more in sight.</span></dd>
+            </dl>
             <a class="st-link" href="case-viewar.html"><span class="de">Case lesen</span><span class="en">Read the case</span> <span class="arw">→</span></a>
+          
+            </div>
           </div>
-        </div>
-
-        <!-- Gepardec -->
-        <div class="station">
-          <span class="st-date">Aug 2022 – Aug 2024<span class="st-place">Wien</span></span>
-          <div>
-            <h3>Gepardec <span class="st-role">Product Owner Coach</span></h3>
-            <p class="st-type"><span class="de">IT-Consulting · ECM-Solution</span><span class="en">IT consulting · ECM solution</span></p>
-            <p class="st-what">
-              <span class="de">Product Owner von null zu voller Eigenständigkeit gecoacht, ein 15-köpfiges Waterfall-Team in zwei agile Teams überführt: Cycle Time −70 %, Throughput +170 %. Produkt gelauncht.</span>
-              <span class="en">Coached product owners from zero to full independence, moved a 15-person waterfall team into two agile teams: cycle time down 70%, throughput up 170%. Launched the product.</span>
-            </p>
+          <!-- Gepardec -->
+          <div class="bg-st" data-st="gepardec">
+            <button class="bg-row" type="button" aria-expanded="false">
+              <span class="bg-date">Aug 2022 – Aug 2024</span>
+              <span class="bg-main"><span class="bg-firm">Gepardec <span class="st-role">Product Owner Coach</span></span><span class="bg-type"><span class="de">IT-Consulting · ECM-Solution</span><span class="en">IT consulting · ECM solution</span></span></span>
+              <span class="bg-i" aria-hidden="true">+</span>
+            </button>
+            <div class="fx-ev"></div>
+            <div class="bg-body">
+            <dl class="st-lens">
+              <dt><span class="de">Verstehen</span><span class="en">Discover</span></dt>
+              <dd><span class="de">Interviews vor Ort mit allen Fachbereichen eines Versicherungskunden. Die regulatorischen Vorgaben mit den Product Ownern in ein priorisiertes Backlog übersetzt.</span><span class="en">On-site interviews with every business department of an insurance client. Turned the regulatory requirements into a prioritized backlog with the product owners.</span></dd>
+              <dt><span class="de">Bauen</span><span class="en">Build</span></dt>
+              <dd><span class="de">Im ersten Jahr alle Produktentscheidungen selbst geführt. Ein 15-köpfiges Waterfall-Team in zwei agile Teams überführt: Cycle Time −70&nbsp;%, Throughput +170&nbsp;%.</span><span class="en">Led every product decision myself in the first year. Moved a 15-person waterfall team into two agile teams: cycle time −70%, throughput +170%.</span></dd>
+              <dt><span class="de">Ausrollen</span><span class="en">Roll out</span></dt>
+              <dd><span class="de">Den Papier-Erstattungsakt durch ein digitales Produkt ersetzt und live gebracht. Die Product Owner bis zur Eigenständigkeit gecoacht.</span><span class="en">Replaced the paper reimbursement file with a digital product and took it live. Coached the product owners until they ran it on their own.</span></dd>
+            </dl>
+          
+            </div>
           </div>
-        </div>
-
-        <!-- Innerspace -->
-        <div class="station">
-          <span class="st-date">Feb 2020 – Feb 2022<span class="st-place">Innsbruck</span></span>
-          <div>
-            <h3>Innerspace <span class="st-role">Product Owner</span></h3>
-            <p class="st-type"><span class="de">Pharma-VR-Simulatoren · B2B SaaS</span><span class="en">Pharma VR simulators · B2B SaaS</span></p>
-            <p class="st-what">
-              <span class="de">MVP-Bau verantwortet und in rund einem Jahr mit NPS 70+ gelauncht; anschließend den globalen Rollout aufgesetzt und durchgeführt.</span>
-              <span class="en">Owned the MVP build and launched it in about a year at NPS 70+; then set up and ran the global rollout.</span>
-            </p>
+          <!-- Innerspace -->
+          <div class="bg-st" data-st="innerspace">
+            <button class="bg-row" type="button" aria-expanded="false">
+              <span class="bg-date">Feb 2020 – Feb 2022</span>
+              <span class="bg-main"><span class="bg-firm">Innerspace <span class="st-role">Product Manager</span></span><span class="bg-type"><span class="de">VR-Training für Pharma-Reinräume, GxP · B2B SaaS · Einstieg bei rund 15 Leuten, ohne Produkt</span><span class="en">VR training for pharma cleanrooms, GxP · B2B SaaS · joined at ~15 people with no product</span></span></span>
+              <span class="bg-i" aria-hidden="true">+</span>
+            </button>
+            <div class="fx-ev"></div>
+            <div class="bg-body">
+            <dl class="st-lens">
+              <dt><span class="de">Verstehen</span><span class="en">Discover</span></dt>
+              <dd><span class="de">Ein Jahr lang alle zwei Wochen Feedback-Loops mit Kunden, unter anderem Playtesting. Product/Market Fit nach 12 Monaten, NPS 70+.</span><span class="en">For a year, feedback loops with customers every two weeks, including playtesting. Product/market fit after 12 months, NPS 70+.</span></dd>
+              <dt><span class="de">Bauen</span><span class="en">Build</span></dt>
+              <dd><span class="de">Strategie verantwortet, daraus sechs Trainingsmodule. Hardware und Software über den ganzen Lifecycle, Entwicklungseffizienz +110&nbsp;%.</span><span class="en">Owned the strategy, which became six training modules. Hardware and software across the whole lifecycle, development efficiency +110%.</span></dd>
+              <dt><span class="de">Ausrollen</span><span class="en">Roll out</span></dt>
+              <dd><span class="de">Rollouts bei zwei globalen Pharmakonzernen über 23 Standorte, die ersten Implementierungen selbst gemacht. ARR-Ziel verantwortet und erreicht: +370&nbsp;%.</span><span class="en">Rollouts at two global pharma companies across 23 sites, did the first implementations myself. Owned and hit the ARR target: +370%.</span></dd>
+            </dl>
+          
+            </div>
           </div>
-        </div>
-
+        </aside>
       </div>
     </div>
   </section>
 
+  <!-- WHAT I LEARNED -->
+  <section id="learned">
+    <div class="wrap">
+      <p class="sec-head"><span class="num">04</span> Learning</p>
+      <button class="lrn-toggle" type="button" aria-expanded="false" aria-controls="learned-body">
+        <span class="lrn-t"><span class="de">Wann nicht bauen richtig ist</span><span class="en">When not building is the right call</span></span>
+        <span class="lrn-i" aria-hidden="true">+</span>
+      </button>
+      <div class="collapse" id="learned-body">
+      <div class="prose de">
+        <p>Ich hab fast nur in Startups gearbeitet, unter hohem Druck, Dinge asap zu liefern. Das belohnt Machen über Nachdenken. Im Zweifel hat für mich als PM gezählt, was die Führung sagt: „wir müssen X" hieß dann committen und liefern.</p>
+        <p>Manchmal liefen Worte und Taten auseinander. Beim Nachbohren kamen Widersprüche: zurückgenommene Aussagen, andere Daten als gedacht, Uneinigkeit auf Auftraggeberseite, die ich spürte, bevor sie ausgesprochen war. Mein Fehler war, das Vernünftige mitzunehmen und den Widerspruch liegen zu lassen. Ich hab weitergebaut, obwohl das Signal längst da war. Wishful Thinking.</p>
+        <p>Das eigentliche Learning ging aber tiefer. Geschwindigkeit ist nicht immer der richtige Weg, auch nicht im Startup. Manchmal ist das Richtige, nichts zu bauen, bis die Widersprüche aufgelöst sind. Das Falsche zu bauen und später zu korrigieren kostet fast immer mehr, als gar nicht gebaut zu haben.</p>
+        <p>Heute behandle ich den Widerspruch als das Signal. Bei zentralen Initiativen mache ich Halt und fordere ein, dass er aufgelöst wird. Bei zweitrangigen trage ich sie mit einem großen Fragezeichen weiter. Beim Webhook-Feature in meinem letzten Produkt hieß es offiziell, sonst säßen Kunden fest, die unsere neuen Automations nicht nutzen wollen. Ich hab's mit Fragezeichen mitgebaut und danach geprüft, wer es nutzt: ein einziger Kunde. Ich urteile nach dem, was Leute tun, nicht nach dem, was sie sagen. Auch bei mir selbst.</p>
+      </div>
+
+      <div class="prose en">
+        <p>I've worked almost entirely in startups, under high pressure to ship asap. That rewards doing over thinking. As a PM, when in doubt, what leadership said won out: "we need X" meant commit and deliver.</p>
+        <p>Sometimes words and actions drifted apart. When I probed, contradictions surfaced: statements walked back, data different from what we assumed, misalignment on the sponsor side that I sensed before it was spoken. My mistake was to take the sensible part and let the contradiction sit. I kept building, even though the signal was already there. Wishful thinking.</p>
+        <p>The real lesson went deeper, though. Speed isn't always the right path, not even at a startup. Sometimes the right move is to build nothing until the contradictions resolve. Building the wrong thing and correcting it later almost always costs more than not having built at all.</p>
+        <p>Now I treat the contradiction as the signal. On central initiatives I stop and insist it gets resolved. On secondary ones I carry them forward with a big question mark. With a webhook feature at my last product, the official reason was that customers who didn't want our new Automations would otherwise be locked in. I built it with that question mark and checked afterward who used it: a single customer. I judge people by what they do, not what they say. Myself included.</p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATIONS -->
+
   <!-- ABOUT / CONTACT -->
   <section id="about" class="about">
     <div class="wrap">
-      <p class="sec-head"><span class="num">06</span>
+      <p class="sec-head"><span class="num">05</span>
         <span class="de">Über mich · Kontakt</span><span class="en">About me · Contact</span></p>
 
       <div class="prose de">
-        <p>Product Owner, Wien. B2B-SaaS. Hier erreichst du mich:</p>
+        <p>Senior Product Manager, Wien. B2B-AI-Produkte. Hier erreichst du mich:</p>
       </div>
       <div class="prose en">
-        <p>Product Owner, Vienna. B2B SaaS. Here's where to reach me:</p>
+        <p>Senior Product Manager, Vienna. B2B AI products. Here's where to reach me:</p>
       </div>
 
       <div class="contact">
@@ -616,8 +855,8 @@
 </main>
 
 <footer class="wrap">
-  <span>© 2026 Leonardo Perkunic</span>
-  <span><span class="de">Wien · Product Owner</span><span class="en">Vienna · Product Owner</span></span>
+  <span>© 2026 Leonardo Perkunic · <span class="de">Gebaut mit Claude Code</span><span class="en">Built with Claude Code</span></span>
+  <span><span class="de">Wien · Senior Product Manager</span><span class="en">Vienna · Senior Product Manager</span></span>
 </footer>
 
 <script>
@@ -639,6 +878,13 @@
     set(saved);
     btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set);});});
 
+    // learning: expand/collapse
+    var mb=document.querySelector('.lrn-toggle'), cb=document.getElementById('learned-body');
+    if(mb && cb){mb.addEventListener('click',function(){
+      var open=cb.classList.toggle('open');
+      mb.setAttribute('aria-expanded',open?'true':'false');
+    });}
+
     // tvrd: show how-to first so visitors don't land on a phone app in a desktop browser
     var dlg=document.getElementById('tvrd-howto');
     var opener=document.getElementById('tvrd-open');
@@ -659,7 +905,7 @@
 /* competency web: glass orb (WebGL) + SVG web. Source of truth for content: leo-lab/cv/pm-profil-spider-web.md */
 (function(){
   var stage=document.getElementById('cw-stage');if(!stage)return;
-  var BEL={"de": [{"name": "Feature Specification", "level": "durchgängig belegt", "main": [{"t": "Gepardec · IT-Consulting, Versicherungskunde", "x": "Der Kunde wollte seinen Erstattungsprozess digitalisieren, bis dahin lief alles über einen Papierakt mit fachlichen Prüfungen. Ich habe die Product Owner dabei unterstützt, die regulatorischen Vorgaben in Epics und Stories zu übersetzen und zu priorisieren. Das Fachliche kannten sie, ich den Analyseprozess. Das digitale Produkt ist live gegangen und hat den Papierakt ersetzt."}, {"t": "Letzte Station · SaaS mit Fokus auf Hotels", "x": "Es gab keinerlei Prozesse. Ich habe PRDs vor dem Bau als festen Schritt über sechs Abteilungen eingeführt und für neue Feature Requests Prototypen direkt aus den Tickets gebaut, angebunden ans Design System. Die Spec stand damit in Tagen statt Wochen."}], "more": "Innerspace (Anforderungen direkt aus den Zwei-Wochen-Loops mit Kunden), ViewAR (PRDs, Epics, Stories).", "notyet": ""}, {"name": "Product Delivery", "level": "durchgängig belegt", "main": [{"t": "Gepardec · IT-Consulting, Versicherungskunde", "x": "Ein 15-köpfiges Team hat im Wasserfall gearbeitet, die Cycle Time lag bei 10 Arbeitstagen. Ich habe es in zwei agile Teams überführt, Evidence-Based Management eingeführt und TDD, CI und automatisierte Deployments angestoßen und umgesetzt. Cycle Time runter auf 3 Arbeitstage (−70 %), Throughput +170 %."}, {"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Ein Produkt mit eigener Hardware, das bei Kunden weltweit laufen muss. Hab es über den ganzen Lifecycle verantwortet, von Hardware-Setup und Versand bis Support und Updates, und den Entwicklungsprozess laufend verbessert. Ergebnis: +110 % Entwicklungseffizienz, gemessen an der Cycle Time."}], "more": "Releases an allen vier Stationen geplant und begleitet.", "notyet": ""}, {"name": "Quality Assurance", "level": "durchgängig belegt", "main": [{"t": "ViewAR und letzte Station", "x": "Neue Versionen hab ich vor jedem Release abgenommen und dafür hands-on mit den Devs durchgespielt. Dabei haben wir des Öfteren Bugs gefunden, die noch gefixt wurden oder dafür gesorgt haben, dass etwas nicht released wurde."}, {"t": "ViewAR · AR-Assistent für die Industrie", "x": "Die AR-Navigation muss beim Kunden auf wenige Zentimeter genau funktionieren, in der Produktionshalle, nicht im Büro. Ich habe mich dafür eingesetzt, so nah wie möglich am User zu testen: gleiche Hardware, gleiche Konfiguration und Version, die räumlichen Gegebenheiten so gut es geht nachgebaut."}], "more": "Innerspace (Abnahme gemeinsam mit dem Kunden), Gepardec (TDD, CI und automatisierte Deployments eingeführt). Prinzip an allen Stationen: Bricht die Kernfunktion, kommt ein Hotfix. Alles andere wird gefixt, sobald der Pain groß genug ist.", "notyet": ""}, {"name": "Fluency with Data", "level": "mehrfach belegt", "main": [{"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Unsere Trainings liefen bei den Kunden vor Ort, und wir wollten wissen, wo User hängen bleiben. Ich habe die Requirements für ein Dashboard festgelegt (WAU, MAU, Abbruchpunkte im Training), umgesetzt hat es das Team. Daran haben wir gesehen, dass viele User an einer Stelle im Modul aussteigen. Ursache war schwierige UX, die haben wir gefixt."}, {"t": "Gepardec · IT-Consulting, Versicherungskunde", "x": "Mit Evidence-Based Management haben wir Cycle Time und Throughput laufend gemessen und die Arbeitsweise daran ausgerichtet."}], "more": "Innerspace (OKRs und KPIs, quantitative Befragungen von Fachexperten), letzte Station (Vorarbeit für Product Analytics, vor meinem Abgang nicht mehr umgesetzt), eigenes Eval (Recall bewusst über Precision gewichtet).", "notyet": "eigene Datenabfragen ohne AI."}, {"name": "Voice of the Customer", "level": "durchgängig belegt", "main": [{"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Am Anfang gab es nur Ideen, kein Produkt. Ein Jahr lang hab ich alle zwei Wochen Feedback-Loops mit den Kunden geführt, unter anderem Playtesting-Sessions, in denen sie direkt gesagt haben, was passt und was nicht. Das ging sofort in die Entwicklung. Nach 12 Monaten hatten wir Product/Market Fit: Die Kunden haben das Training in ihr Learning Management System übernommen, für eine Pflichtzertifizierung. Vertragsverlängerung gab es auch, NPS über 70."}, {"t": "ViewAR · AR-Assistent für die Industrie", "x": "Ich habe Interviews mit allen relevanten bestehenden und potenziellen Kunden geführt, remote und vor Ort. Daraus kam die Entscheidung, welche Features wir cutten, was wir neu bauen und dass das Produkt auf Workflows setzt."}], "more": "Gepardec (Interviews vor Ort mit allen Fachbereichen), Wettbewerbsanalysen bei Innerspace, ViewAR und der letzten Station, letzte Station (ohne Analytics qualitativ über Support und Customer Success).", "notyet": ""}, {"name": "User Experience Design", "level": "durchgängig belegt", "main": [{"t": "Letzte Station · SaaS mit Fokus auf Hotels", "x": "Das Automations-Feature hat der Support bei jedem Kunden von Hand eingerichtet. Wir haben es neu aufgebaut, mit vorausgefüllten, editierbaren Vorlagen, Vorschlägen und Tooltips. Von rund 20 neuen Kunden brauchten danach nur noch 3 bis 4 Support, mindestens 80 % der neuen Kunden kamen allein zurecht."}, {"t": "An allen Stationen mit Design", "x": "Bei UI/UX war ich die Stimme des Kunden. Den Designern hab ich alles mitgegeben, was ich über die User wusste, und ihre Prototypen rigoros durchgetestet, schon ab der ersten Skizze."}], "more": "Innerspace (Usability-Tests, Playtesting, UX-Fix nach Abbruchanalyse), ViewAR (UI/UX der Workflows stark verbessert).", "notyet": ""}, {"name": "Business Outcome Ownership", "level": "mehrfach mit Ergebnis", "main": [{"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Wir haben mit OKRs und KPIs gearbeitet, hauptverantwortlich für das ARR-Ziel war ich. Berichtet hab ich alle zwei Monate an Gründer und Investoren. Ziel erreicht, ARR +370 %, großteils durch zwei globale Rollouts."}, {"t": "ViewAR · AR-Assistent für die Industrie", "x": "Ich habe ein ARR-Ziel getragen, und ohne einen großen Deal war es nicht realistisch. Ich habe das Produkt auf den Kunden ausgerichtet, der Workflows am meisten brauchte, einen globalen Getränkekonzern. Nachdem der Rollout-Blocker gelöst war, hat er unterschrieben, mit Aussicht auf mehr."}], "more": "letzte Station (altes Produkt auf Lifeline gesetzt, um die Bestandskunden zu halten, während alle anderen Ressourcen ins neue AI-first-Produkt gehen).", "notyet": "eigene Business Cases, P&L, Unit Economics."}, {"name": "Product Vision & Roadmapping", "level": "durchgängig belegt", "main": [{"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Als ich angefangen habe, gab es nur Ideen. Die Strategie haben wir im Gründerteam erarbeitet, verantwortet habe ich sie und im ersten Jahr laufend angepasst. Daraus wurde ein Trainingsprogramm aus sechs Modulen, mit dem Reinraum-Operatoren ihre Pflichtzertifizierung machen. Product/Market Fit nach 12 Monaten."}, {"t": "ViewAR · AR-Assistent für die Industrie", "x": "Meine These von Anfang an: Das Produkt lebt und stirbt mit Workflows. Navigation und Schadensmeldungen sind coole Features, getragen wird das Produkt von Workflows. Danach haben wir Kunden ausgesucht und Workflows für Self-Service umgebaut. Ein globaler Getränkekonzern hat unterschrieben und wollte mit uns neue Arten von Workflows bauen."}], "more": "letzte Station (Lifeline-Strategie, neues Fundament fürs AI-first-Produkt vor weiteren Features priorisiert, Vision einer AI, die vorausdenkt und den Gast ins Zentrum stellt), Gepardec (Roadmap mit den Product Ownern). Priorisierung immer aus der Strategie, riskanteste Annahmen zuerst.", "notyet": ""}, {"name": "Strategic Impact", "level": "durchgängig belegt", "main": [{"t": "Letzte Station · SaaS mit Fokus auf Hotels", "x": "Das Unternehmen hat sales-led verkauft, Features wurden beim Kunden von Hand eingerichtet. Ich habe den Wechsel zu product-led sales vorgeschlagen, mit Self-Service als Basis, und mit dem Automations-Umbau den Beweis geliefert. Das Argument hat getragen: Danach wurden alle Inboxen auf Self-Service umgebaut. Dazu das Preismodell von pro User auf pro Zimmer umgestellt, weil pro User unsere AI-Strategie untergraben hätte."}, {"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Kein Kunde hatte VR-Hardware, und unsere Software lief nur damit. Ich habe entschieden, dass die Hardware zum Produkt gehört und die Lizenzpreise das abdecken müssen. Die Kalkulation selbst hat der CFO gemacht."}], "more": "ViewAR (Zielsegment: Kunden, die vor allem Workflows brauchen), Release Notes an allen Stationen, Sales Enablement und Abstimmung mit Marketing bei Innerspace, ViewAR und der letzten Station.", "notyet": ""}, {"name": "Stakeholder Management", "level": "durchgängig belegt", "main": [{"t": "Letzte Station · SaaS mit Fokus auf Hotels", "x": "Erster Product Owner im Unternehmen, sechs Abteilungen, keine gemeinsamen Prozesse und keine Weisungsbefugnis. In zwei Monaten hab ich alle auf einen Prozess gebracht: PRDs vor dem Bau, Decision Log."}, {"t": "ViewAR · AR-Assistent für die Industrie", "x": "Ein Rollout stockte: Sales meldete einen kritischen Bug, Engineering bestritt ihn. Ich bin zum Kunden gefahren, habe das Problem vor Ort reproduziert und Belege mitgebracht, mit denen Engineering arbeiten konnte. Die Ursachen lagen auf beiden Seiten, der Rollout lief weiter.[[viewar]]"}], "more": "Gepardec (zwei Jahre allein beim Kunden, Abstimmung mit allen Fachbereichen), Innerspace (Vertragsverhandlungen mit globalen Pharmakonzernen).", "notyet": ""}, {"name": "Team Leadership", "level": "durchgängig belegt", "main": [{"t": "Gepardec · IT-Consulting, Versicherungskunde", "x": "Zwei Product Owner sollten ihre Rolle selbst übernehmen, das war von Anfang an das Ziel. Ich habe sie gecoacht und die Teams agil aufgestellt. Am Ende haben POs und Teams mich nicht mehr gebraucht."}, {"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Ich habe zwei Personen fachlich und disziplinarisch geführt, Customer Success und Support. Die Person im Customer Success hat später ein eigenes Team aufgebaut."}], "more": "ViewAR (eine Person fachlich geführt, UI/UX), letzte Station (zwei Personen geführt: UI/UX fachlich, die PM für Integrationen fachlich und disziplinarisch), Entwicklungsteams an allen Stationen koordiniert.", "notyet": "mehr als zwei direkte Reports, disziplinarische Führung mehrerer Product Manager, Einstellungen."}, {"name": "Managing Up", "level": "durchgängig belegt", "main": [{"t": "Letzte Station · SaaS mit Fokus auf Hotels", "x": "Ich habe an den Gründer und CEO berichtet. Den Wechsel zu product-led sales und den Vorrang fürs neue Fundament vor weiteren Features hab ich durchgebracht."}, {"t": "Gepardec · IT-Consulting, Versicherungskunde", "x": "Ich habe direkt an die Abteilungsleitung des Kunden berichtet und mich jede Woche mit ihr ausgetauscht: meine Vorschläge gebracht, argumentiert, überzeugt. Unter anderem lief darüber die Umstellung vom Wasserfall auf zwei agile Teams."}], "more": "Innerspace (direkt an den Gründer und alle zwei Monate an ein Steering Committee mit zwei Investoren, dort das ARR-Ziel vertreten und erreicht), ViewAR (an den CEO berichtet, Produkt aufs ARR-Ziel ausgerichtet).", "notyet": ""}, {"name": "Technik & Architektur", "level": "mehrfach mit Ergebnis", "main": [{"t": "Letzte Station · SaaS mit Fokus auf Hotels", "x": "Beim Datenmodell fürs neue AI-Produkt haben wir mit Engineering und CTO lange diskutiert, was fundamental ist. Meine Position: der Gast, Buchungen und Konversationen hängen an ihm. Beim RAG-Setup hab ich mit größeren und kleineren Chunks experimentiert, weil die AI die Knowledge Base nicht immer so genutzt hat, wie wir wollten."}, {"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Unser Produkt war Hardware plus Software: VR-Headset, Infrarot-Sensoren zur Lokalisierung, Gaming-PC. Setup, Test, Versand und Aufbau beim Kunden lagen bei mir, inklusive Einbindung ins Kundennetzwerk und Übergabe der Lernergebnisse an deren Learning Management System."}], "more": "ViewAR (Ursachen eines Rollout-Blockers vor Ort gefunden, in den Scan-Daten und in einem Bug), Gepardec (TDD, CI und automatisierte Deployments eingeführt).", "notyet": "eigene Engineering-Tiefe ohne AI, also Code lesen oder Daten abfragen."}, {"name": "Prozesse & Organisation aufbauen", "level": "durchgängig belegt", "main": [{"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Den PM-Prozess hab ich von Grund auf aufgebaut, die Abläufe rund ums Produkt hands-on: Hardware-Setup, Test, Versand, Aufbau, Support, Wartung. Gestartet sind wir mit XP. Als klar war, dass das für die Zusammenarbeit mit einem Konzern zu wenig Struktur ist, haben wir auf Scrum umgestellt."}, {"t": "ViewAR · AR-Assistent für die Industrie", "x": "Kein Feature ohne Kunden-Input: Build-Measure-Learn hab ich als feste Arbeitsweise verankert. Die Produktdoku hab ich aus Interviews neu aufgebaut und nach jedem abgeschlossenen Ticket aktualisiert."}], "more": "PM-Prozess an allen vier Stationen aufgebaut, letzte Station (sechs Abteilungen auf einen Prozess), Gepardec (vom Wasserfall zu agil, lief nach meinem Abgang ohne mich weiter).", "notyet": ""}, {"name": "Eigene Tools", "level": "durchgängig belegt", "main": [{"t": "Letzte Station · SaaS mit Fokus auf Hotels", "x": "Die Doku hab ich mit AI von null aufgebaut, aus Interviews und allen vorhandenen Daten. Vor dem Release hat das ganze Team den Chatbot gelöchert, die Lücken haben wir eingebaut. Danach lief es laufend weiter: Nach jedem Sprint und bei Fragen, die der Chatbot nicht beantworten konnte, kam ein Prüfticket auf mein Board, wenn die Doku nachgezogen werden musste."}, {"t": "Eigene Projekte", "x": "pm-toolkit: mein PM-Setup in Claude Code mit Commands, Subagents, Skills und einem eigenen Eval[[pmtoolkit]]. tvrd: mein Gym-Tracker, für mich gebaut, ich trainiere sechsmal die Woche damit[[tvrd]]."}], "more": "ViewAR (Marketing-Doku mit AI in ein Nutzerdokument umgebaut), Prototyping-Workflow mit Anbindung ans Design System, vor AI Jira-Automationen, Templates und Dashboards, eigenes Agent-Setup mit Regel-Hierarchie, Guardrails über Hooks und Memory.", "notyet": ""}, {"name": "Einführung beim Kunden", "level": "durchgängig belegt", "main": [{"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Alle Implementierungen lagen bei mir, die ersten hab ich selbst gemacht: Technik in Betrieb nehmen, Trainer einschulen, bis sie allein klarkamen. Globaler Rollout bei einem Pharmakonzern über 14 Standorte von Japan bis Amerika, danach bei einem zweiten. Einziger Ansprechpartner fürs Produkt, auch in den Vertragsverhandlungen auf Englisch."}, {"t": "ViewAR · AR-Assistent für die Industrie", "x": "Implementierungen beim Kunden vor Ort unterstützt, den stockenden Rollout bei einem globalen Getränkekonzern vor Ort wieder in Gang gebracht.[[viewar]]"}], "more": "Gepardec (zwei Jahre als einziger Berater beim Kunden).", "notyet": ""}], "en": [{"name": "Feature Specification", "level": "everywhere, with results", "main": [{"t": "Gepardec · IT consulting, insurance client", "x": "The client wanted to digitize its reimbursement process, which ran on a paper file with expert checks. I helped the product owners translate the regulatory requirements into epics and stories and prioritize them. They knew the domain, I brought the analysis process. The digital product went live and replaced the paper file."}, {"t": "My last company · SaaS focused on hotels", "x": "There were no processes at all. I made PRDs a fixed step before anything got built, across six departments, and for new feature requests I built prototypes straight from the tickets, wired into the design system. Specs were done in days instead of weeks."}], "more": "Innerspace (requirements straight from the biweekly customer loops), ViewAR (PRDs, epics, stories).", "notyet": ""}, {"name": "Product Delivery", "level": "everywhere, with results", "main": [{"t": "Gepardec · IT consulting, insurance client", "x": "A 15-person team worked waterfall, cycle time was 10 working days. I moved it into two agile teams, introduced Evidence-Based Management, and pushed and implemented TDD, CI and automated deployments. Cycle time down to 3 working days (−70%), throughput +170%."}, {"t": "Innerspace · VR training for the pharma industry", "x": "A product with its own hardware that has to run at customer sites worldwide. Owned it across the whole lifecycle, from hardware setup and shipping to support and updates, and kept improving the development process. Result: +110% development efficiency, measured by cycle time."}], "more": "planned and ran releases at all four companies.", "notyet": ""}, {"name": "Quality Assurance", "level": "everywhere, with results", "main": [{"t": "ViewAR and my last company", "x": "I signed off every new version before release, playing it through hands-on with the devs. We often found bugs that got fixed in time or stopped something from being released."}, {"t": "ViewAR · AR assistant for industry", "x": "AR navigation has to work to within a few centimeters at the customer's site, on the production floor, not in the office. I pushed for testing as close to the user as possible: same hardware, same configuration and version, the physical space recreated as well as we could."}], "more": "Innerspace (sign-off together with the customer), Gepardec (introduced TDD, CI and automated deployments). Principle everywhere: if core functionality breaks, it gets a hotfix. Everything else gets fixed once the pain is big enough.", "notyet": ""}, {"name": "Fluency with Data", "level": "repeatedly", "main": [{"t": "Innerspace · VR training for the pharma industry", "x": "Our training ran at customer sites, and we wanted to know where users got stuck. I defined the requirements for a dashboard (WAU, MAU, drop-off points in the training), and the team built it. It showed many users dropping out at one point in a module. The cause was clunky UX, so we fixed it."}, {"t": "Gepardec · IT consulting, insurance client", "x": "With Evidence-Based Management we tracked cycle time and throughput continuously and adjusted how we worked."}], "more": "Innerspace (OKRs and KPIs, quantitative surveys with subject-matter experts), my last company (groundwork for product analytics, not implemented before I left), my own eval (recall deliberately weighted over precision).", "notyet": "querying data myself without AI."}, {"name": "Voice of the Customer", "level": "everywhere, with results", "main": [{"t": "Innerspace · VR training for the pharma industry", "x": "When I started there were only ideas, no product. For a year I ran feedback loops with customers every two weeks, including playtesting sessions where they told us straight what worked and what didn't. It went right into development. After 12 months we had product/market fit: customers took the training into their learning management system for a mandatory certification. There were contract renewals too, NPS above 70."}, {"t": "ViewAR · AR assistant for industry", "x": "I interviewed all relevant existing and potential customers, remote and on site. That's where the decisions came from: which features to cut, what to build new, and that the product bets on workflows."}], "more": "Gepardec (on-site interviews with every business department), competitive analysis at Innerspace, ViewAR and my last company, my last company (qualitative via support and customer success, no analytics).", "notyet": ""}, {"name": "User Experience Design", "level": "everywhere, with results", "main": [{"t": "My last company · SaaS focused on hotels", "x": "Support set up the Automations feature by hand for every customer. We rebuilt it with prefilled, editable templates, suggestions and tooltips. Out of about 20 new customers, only 3 to 4 still needed support, at least 80% of new customers managed on their own."}, {"t": "Everywhere I worked with design", "x": "In UI/UX I was the voice of the customer. I gave designers everything I knew about the users and tested their prototypes hard, starting from the first sketch."}], "more": "Innerspace (usability tests, playtesting, UX fix after drop-off analysis), ViewAR (UI/UX of the workflows heavily improved).", "notyet": ""}, {"name": "Business Outcome Ownership", "level": "repeatedly, with results", "main": [{"t": "Innerspace · VR training for the pharma industry", "x": "We worked with OKRs and KPIs, and I was mainly responsible for the ARR target. Reported every two months to the founder and investors. Target hit, ARR +370%, mostly through two global rollouts."}, {"t": "ViewAR · AR assistant for industry", "x": "I owned an ARR target, and without a big deal it wasn't realistic. I shaped the product around the customer who needed workflows most, a global beverage company. Once the rollout blocker was solved, they signed, with more in sight."}], "more": "my last company (kept the old product in maintenance mode to hold existing customers while everything else went into the new AI-first product).", "notyet": "my own business cases, P&L, unit economics."}, {"name": "Product Vision & Roadmapping", "level": "everywhere, with results", "main": [{"t": "Innerspace · VR training for the pharma industry", "x": "When I started there were only ideas. We worked out the strategy in the founding team, I owned it and kept adapting it during the first year. It became a six-module training program that cleanroom operators use for their mandatory certification. Product/market fit after 12 months."}, {"t": "ViewAR · AR assistant for industry", "x": "My thesis from day one: the product lives and dies with workflows. Navigation and damage reports are cool features, but workflows carry the product. We picked customers accordingly and rebuilt workflows for self-service. A global beverage company signed and wanted to build new kinds of workflows with us."}], "more": "my last company (old product in maintenance mode, new foundation for the AI-first product prioritized over more features, a vision of an AI that thinks ahead and puts the guest at the center), Gepardec (roadmap with the product owners). Prioritization always derived from strategy, riskiest assumptions first.", "notyet": ""}, {"name": "Strategic Impact", "level": "everywhere, with results", "main": [{"t": "My last company · SaaS focused on hotels", "x": "The company was sales-led, and features were set up by hand at each customer. I proposed the move to product-led sales with self-service as the foundation, and the Automations rebuild was the proof. The argument carried: afterward all inboxes were rebuilt for self-service. I also moved pricing from per user to per room, because per-user pricing would have undercut our own AI strategy."}, {"t": "Innerspace · VR training for the pharma industry", "x": "No customer had VR hardware, and our software only ran on it. I decided the hardware is part of the product and the license prices have to cover it. The CFO did the actual pricing math."}], "more": "ViewAR (target segment: customers who mainly need workflows), release notes at every company, sales enablement and alignment with marketing at Innerspace, ViewAR and my last company.", "notyet": ""}, {"name": "Stakeholder Management", "level": "everywhere, with results", "main": [{"t": "My last company · SaaS focused on hotels", "x": "First product owner at the company, six departments, no shared processes and no authority over any of them. Within two months I had everyone on one process: PRDs before building, a decision log."}, {"t": "ViewAR · AR assistant for industry", "x": "A rollout was stuck: sales reported a critical bug, engineering denied it. I drove to the customer, reproduced the problem on site and brought back evidence engineering could work with. The causes were on both sides, and the rollout moved again.[[viewar]]"}], "more": "Gepardec (two years as the only consultant at the client, aligning every business department), Innerspace (contract negotiations with global pharma companies).", "notyet": ""}, {"name": "Team Leadership", "level": "everywhere, with results", "main": [{"t": "Gepardec · IT consulting, insurance client", "x": "Two product owners were supposed to fully own their role. That was the goal from the start. I coached them and set the teams up to work agile. In the end the POs and teams didn't need me anymore."}, {"t": "Innerspace · VR training for the pharma industry", "x": "I led two people, functionally and as their line manager, in customer success and support. The person in customer success later built their own team."}], "more": "ViewAR (one person, functionally, UI/UX), my last company (two people: UI/UX functionally, the integrations PM functionally and as her line manager), coordinated development teams everywhere.", "notyet": "more than two direct reports, line-managing more than one product manager, hiring."}, {"name": "Managing Up", "level": "everywhere, with results", "main": [{"t": "My last company · SaaS focused on hotels", "x": "I reported to the founder and CEO. I got two calls through: the move to product-led sales, and putting the new foundation ahead of more features."}, {"t": "Gepardec · IT consulting, insurance client", "x": "I reported directly to the client's head of department and met with them every week: brought my proposals, argued for them, convinced them. Among other things, that's how the move from waterfall to two agile teams got through."}], "more": "Innerspace (directly to the founder and every two months to a steering committee with two investors, represented the ARR target there and hit it), ViewAR (reported to the CEO, aligned the product with the ARR target).", "notyet": ""}, {"name": "Tech & Architecture", "level": "repeatedly, with results", "main": [{"t": "My last company · SaaS focused on hotels", "x": "For the data model of the new AI product we had long debates with engineering and the CTO about what's fundamental. My position: the guest, with bookings and conversations hanging off them. On the RAG setup I experimented with bigger and smaller chunks, because the AI didn't always use the knowledge base the way we wanted."}, {"t": "Innerspace · VR training for the pharma industry", "x": "Our product was hardware plus software: VR headset, infrared sensors for tracking, gaming PC. Setup, testing, shipping and installation at the customer were on me, including hooking it into the customer's network and passing learning results to their learning management system."}], "more": "ViewAR (found the causes of a rollout blocker on site, in the scan data and in a bug), Gepardec (introduced TDD, CI and automated deployments).", "notyet": "my own engineering depth without AI, meaning reading code or querying data."}, {"name": "Building Processes & Organization", "level": "everywhere, with results", "main": [{"t": "Innerspace · VR training for the pharma industry", "x": "Built the PM process from scratch, and the operations around the product hands-on: hardware setup, testing, shipping, installation, support, maintenance. We started with XP. Once it was clear that was too little structure for working with a large corporate, we switched to Scrum."}, {"t": "ViewAR · AR assistant for industry", "x": "No feature without customer input: I made build-measure-learn the standing way of working. I rebuilt the product docs from interviews and updated them after every closed ticket."}], "more": "built the PM process at all four companies, my last company (six departments on one process), Gepardec (from waterfall to agile, kept running after I left).", "notyet": ""}, {"name": "Building My Own Tools", "level": "everywhere, with results", "main": [{"t": "My last company · SaaS focused on hotels", "x": "I built the docs from scratch with AI, from interviews and all the data we had. Before release the whole team grilled the chatbot, and we filled the gaps. After that it kept running: after every sprint, and for questions the chatbot couldn't answer, a review ticket landed on my board whenever the docs needed updating."}, {"t": "Own projects", "x": "pm-toolkit: my PM setup in Claude Code with commands, subagents, skills and its own eval[[pmtoolkit]]. tvrd: my gym tracker, built for myself, I train with it six times a week[[tvrd]]."}], "more": "ViewAR (turned marketing docs into user docs with AI), prototyping workflow wired into the design system, Jira automations, templates and dashboards (pre-AI), my own agent setup with a rule hierarchy, guardrails via hooks and memory.", "notyet": ""}, {"name": "Customer Rollout", "level": "everywhere, with results", "main": [{"t": "Innerspace · VR training for the pharma industry", "x": "All implementations were on me, and I did the first ones myself: commissioning the tech and training the trainers until they managed on their own. Global rollout at a pharma company across 14 sites from Japan to the Americas, then at a second one. The single point of contact for the product, contract negotiations included."}, {"t": "ViewAR · AR assistant for industry", "x": "Supported implementations on site and got a stalled rollout at a global beverage company moving again.[[viewar]]"}], "more": "Gepardec (two years as the only consultant at the client).", "notyet": ""}]};
+  var BEL={"de": [{"name": "Feature Specification", "level": "durchgängig belegt", "main": [{"t": "Gepardec · IT-Consulting, Versicherungskunde", "x": "Der Kunde wollte seinen Erstattungsprozess digitalisieren, bis dahin lief alles über einen Papierakt mit fachlichen Prüfungen. Ich habe die Product Owner dabei unterstützt, die regulatorischen Vorgaben in Epics und Stories zu übersetzen und zu priorisieren. Das Fachliche kannten sie, ich den Analyseprozess. Das digitale Produkt ist live gegangen und hat den Papierakt ersetzt."}, {"t": "Chatlyn · SaaS mit Fokus auf Hotels", "x": "Es gab keinerlei Prozesse. Ich habe PRDs vor dem Bau als festen Schritt über sechs Abteilungen eingeführt und für neue Feature Requests Prototypen direkt aus den Tickets gebaut, angebunden ans Design System. Die Spec stand damit in Tagen statt Wochen."}], "more": "Innerspace (Anforderungen direkt aus den Zwei-Wochen-Loops mit Kunden), ViewAR (PRDs, Epics, Stories).", "notyet": ""}, {"name": "Product Delivery", "level": "durchgängig belegt", "main": [{"t": "Gepardec · IT-Consulting, Versicherungskunde", "x": "Ein 15-köpfiges Team hat im Wasserfall gearbeitet, die Cycle Time lag bei 10 Arbeitstagen. Ich habe es in zwei agile Teams überführt, Evidence-Based Management eingeführt und TDD, CI und automatisierte Deployments angestoßen und umgesetzt. Cycle Time runter auf 3 Arbeitstage (−70 %), Throughput +170 %."}, {"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Ein Produkt mit eigener Hardware, das bei Kunden weltweit laufen muss. Hab es über den ganzen Lifecycle verantwortet, von Hardware-Setup und Versand bis Support und Updates, und den Entwicklungsprozess laufend verbessert. Ergebnis: +110 % Entwicklungseffizienz, gemessen an der Cycle Time."}], "more": "Releases an allen vier Stationen geplant und begleitet.", "notyet": ""}, {"name": "Quality Assurance", "level": "durchgängig belegt", "main": [{"t": "ViewAR und Chatlyn", "x": "Neue Versionen hab ich vor jedem Release abgenommen und dafür hands-on mit den Devs durchgespielt. Dabei haben wir des Öfteren Bugs gefunden, die noch gefixt wurden oder dafür gesorgt haben, dass etwas nicht released wurde."}, {"t": "ViewAR · AR-Assistent für die Industrie", "x": "Die AR-Navigation muss beim Kunden auf wenige Zentimeter genau funktionieren, in der Produktionshalle, nicht im Büro. Ich habe mich dafür eingesetzt, so nah wie möglich am User zu testen: gleiche Hardware, gleiche Konfiguration und Version, die räumlichen Gegebenheiten so gut es geht nachgebaut."}], "more": "Innerspace (Abnahme gemeinsam mit dem Kunden), Gepardec (TDD, CI und automatisierte Deployments eingeführt). Prinzip an allen Stationen: Bricht die Kernfunktion, kommt ein Hotfix. Alles andere wird gefixt, sobald der Pain groß genug ist.", "notyet": ""}, {"name": "Fluency with Data", "level": "mehrfach belegt", "main": [{"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Unsere Trainings liefen bei den Kunden vor Ort, und wir wollten wissen, wo User hängen bleiben. Ich habe die Requirements für ein Dashboard festgelegt (WAU, MAU, Abbruchpunkte im Training), umgesetzt hat es das Team. Daran haben wir gesehen, dass viele User an einer Stelle im Modul aussteigen. Ursache war schwierige UX, die haben wir gefixt."}, {"t": "Gepardec · IT-Consulting, Versicherungskunde", "x": "Mit Evidence-Based Management haben wir Cycle Time und Throughput laufend gemessen und die Arbeitsweise daran ausgerichtet."}], "more": "Innerspace (OKRs und KPIs, quantitative Befragungen von Fachexperten), Chatlyn (Vorarbeit für Product Analytics, vor meinem Abgang nicht mehr umgesetzt), eigenes Eval (Recall bewusst über Precision gewichtet).", "notyet": "eigene Datenabfragen ohne AI."}, {"name": "Voice of the Customer", "level": "durchgängig belegt", "main": [{"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Am Anfang gab es nur Ideen, kein Produkt. Ein Jahr lang hab ich alle zwei Wochen Feedback-Loops mit den Kunden geführt, unter anderem Playtesting-Sessions, in denen sie direkt gesagt haben, was passt und was nicht. Das ging sofort in die Entwicklung. Nach 12 Monaten hatten wir Product/Market Fit: Die Kunden haben das Training in ihr Learning Management System übernommen, für eine Pflichtzertifizierung. Vertragsverlängerung gab es auch, NPS über 70."}, {"t": "ViewAR · AR-Assistent für die Industrie", "x": "Ich habe Interviews mit allen relevanten bestehenden und potenziellen Kunden geführt, remote und vor Ort. Daraus kam die Entscheidung, welche Features wir cutten, was wir neu bauen und dass das Produkt auf Workflows setzt."}], "more": "Gepardec (Interviews vor Ort mit allen Fachbereichen), Wettbewerbsanalysen bei Innerspace, ViewAR und Chatlyn, Chatlyn (ohne Analytics qualitativ über Support und Customer Success).", "notyet": ""}, {"name": "User Experience Design", "level": "durchgängig belegt", "main": [{"t": "Chatlyn · SaaS mit Fokus auf Hotels", "x": "Das Automations-Feature hat der Support bei jedem Kunden von Hand eingerichtet. Wir haben es neu aufgebaut, mit vorausgefüllten, editierbaren Vorlagen, Vorschlägen und Tooltips. Von rund 20 neuen Kunden brauchten danach nur noch 3 bis 4 Support, mindestens 80 % der neuen Kunden kamen allein zurecht."}, {"t": "An allen Stationen mit Design", "x": "Bei UI/UX war ich die Stimme des Kunden. Den Designern hab ich alles mitgegeben, was ich über die User wusste, und ihre Prototypen rigoros durchgetestet, schon ab der ersten Skizze."}], "more": "Innerspace (Usability-Tests, Playtesting, UX-Fix nach Abbruchanalyse), ViewAR (UI/UX der Workflows stark verbessert).", "notyet": ""}, {"name": "Business Outcome Ownership", "level": "mehrfach mit Ergebnis", "main": [{"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Wir haben mit OKRs und KPIs gearbeitet, hauptverantwortlich für das ARR-Ziel war ich. Berichtet hab ich alle zwei Monate an Gründer und Investoren. Ziel erreicht, ARR +370 %, großteils durch zwei globale Rollouts."}, {"t": "ViewAR · AR-Assistent für die Industrie", "x": "Ich habe ein ARR-Ziel getragen, und ohne einen großen Deal war es nicht realistisch. Ich habe das Produkt auf den Kunden ausgerichtet, der Workflows am meisten brauchte, einen globalen Getränkekonzern. Nachdem der Rollout-Blocker gelöst war, hat er unterschrieben, mit Aussicht auf mehr."}], "more": "Chatlyn (altes Produkt in den Maintenance Mode gebracht, mit Automations auf Self-Service umgebaut und Inboxes und CRM genauso vorangetrieben, damit die Bestandskunden bleiben und alle anderen Ressourcen ins neue AI-native Produkt gehen).", "notyet": "eigene Business Cases, P&L, Unit Economics."}, {"name": "Product Vision & Roadmapping", "level": "durchgängig belegt", "main": [{"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Als ich angefangen habe, gab es nur Ideen. Die Strategie haben wir im Gründerteam erarbeitet, verantwortet habe ich sie und im ersten Jahr laufend angepasst. Daraus wurde ein Trainingsprogramm aus sechs Modulen, mit dem Reinraum-Operatoren ihre Pflichtzertifizierung machen. Product/Market Fit nach 12 Monaten."}, {"t": "ViewAR · AR-Assistent für die Industrie", "x": "Meine These von Anfang an: Das Produkt lebt und stirbt mit Workflows. Navigation und Schadensmeldungen sind coole Features, getragen wird das Produkt von Workflows. Danach haben wir Kunden ausgesucht und Workflows für Self-Service umgebaut. Ein globaler Getränkekonzern hat unterschrieben und wollte mit uns neue Arten von Workflows bauen."}], "more": "Chatlyn (altes Produkt in den Maintenance Mode gebracht, neues Fundament fürs AI-native Produkt vor weiteren Features priorisiert, Datenlogik mit dem Gast im Zentrum, Vision einer AI, die vorausdenkt und Hotel-Mitarbeitende wie Gäste kennt), Gepardec (Roadmap mit den Product Ownern). Priorisierung immer aus der Strategie, riskanteste Annahmen zuerst.", "notyet": ""}, {"name": "Strategic Impact", "level": "durchgängig belegt", "main": [{"t": "Chatlyn · SaaS mit Fokus auf Hotels", "x": "Das Unternehmen hat sales-led verkauft, Features wurden beim Kunden von Hand eingerichtet. Ich habe den Wechsel zu product-led sales vorgeschlagen, mit Self-Service als Basis, und mit dem Automations-Umbau den Beweis geliefert. Das Argument hat getragen: Danach haben wir Inboxes und CRM genauso Richtung Self-Service vorangetrieben. Dazu das Preismodell von pro User auf pro Zimmer umgestellt, weil pro User unsere AI-Strategie untergraben hätte."}, {"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Kein Kunde hatte VR-Hardware, und unsere Software lief nur damit. Ich habe entschieden, dass die Hardware zum Produkt gehört und die Lizenzpreise das abdecken müssen. Die Kalkulation selbst hat der CFO gemacht."}], "more": "ViewAR (Zielsegment: Kunden, die vor allem Workflows brauchen), Release Notes an allen Stationen, Sales Enablement und Abstimmung mit Marketing bei Innerspace, ViewAR und Chatlyn.", "notyet": ""}, {"name": "Stakeholder Management", "level": "durchgängig belegt", "main": [{"t": "Chatlyn · SaaS mit Fokus auf Hotels", "x": "Erster Product Owner im Unternehmen, sechs Abteilungen, keine gemeinsamen Prozesse und keine Weisungsbefugnis. In zwei Monaten hab ich alle auf einen Prozess gebracht: PRDs vor dem Bau, Decision Log."}, {"t": "ViewAR · AR-Assistent für die Industrie", "x": "Ein Rollout stockte: Sales meldete einen kritischen Bug, Engineering bestritt ihn. Ich bin zum Kunden gefahren, habe das Problem vor Ort reproduziert und Belege mitgebracht, mit denen Engineering arbeiten konnte. Die Ursachen lagen auf beiden Seiten, der Rollout lief weiter.[[viewar]]"}], "more": "Gepardec (zwei Jahre allein beim Kunden, Abstimmung mit allen Fachbereichen), Innerspace (Vertragsverhandlungen mit globalen Pharmakonzernen).", "notyet": ""}, {"name": "Team Leadership", "level": "durchgängig belegt", "main": [{"t": "Gepardec · IT-Consulting, Versicherungskunde", "x": "Zwei Product Owner sollten ihre Rolle selbst übernehmen, das war von Anfang an das Ziel. Ich habe sie gecoacht und die Teams agil aufgestellt. Am Ende haben POs und Teams mich nicht mehr gebraucht."}, {"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Ich habe zwei Personen fachlich und disziplinarisch geführt, Customer Success und Support. Die Person im Customer Success hat später ein eigenes Team aufgebaut."}], "more": "ViewAR (eine Person fachlich geführt, UI/UX), Chatlyn (zwei Personen geführt: UI/UX fachlich, die PM für Integrationen fachlich und disziplinarisch), Entwicklungsteams an allen Stationen koordiniert.", "notyet": "mehr als zwei direkte Reports, disziplinarische Führung mehrerer Product Manager, Einstellungen."}, {"name": "Managing Up", "level": "durchgängig belegt", "main": [{"t": "Chatlyn · SaaS mit Fokus auf Hotels", "x": "Ich habe an den Gründer und CEO berichtet. Den Wechsel zu product-led sales und den Vorrang fürs neue Fundament vor weiteren Features hab ich durchgebracht."}, {"t": "Gepardec · IT-Consulting, Versicherungskunde", "x": "Ich habe direkt an die Abteilungsleitung des Kunden berichtet und mich jede Woche mit ihr ausgetauscht: meine Vorschläge gebracht, argumentiert, überzeugt. Unter anderem lief darüber die Umstellung vom Wasserfall auf zwei agile Teams."}], "more": "Innerspace (direkt an den Gründer und alle zwei Monate an ein Steering Committee mit zwei Investoren, dort das ARR-Ziel vertreten und erreicht), ViewAR (an den CEO berichtet, Produkt aufs ARR-Ziel ausgerichtet).", "notyet": ""}, {"name": "Technik & Architektur", "level": "mehrfach mit Ergebnis", "main": [{"t": "Chatlyn · SaaS mit Fokus auf Hotels", "x": "Beim Datenmodell fürs neue AI-Produkt haben wir mit Engineering und CTO lange diskutiert, was fundamental ist. Meine Position: der Gast, Buchungen und Konversationen hängen an ihm. Beim RAG-Setup hab ich mit größeren und kleineren Chunks experimentiert, weil die AI die Knowledge Base nicht immer so genutzt hat, wie wir wollten."}, {"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Unser Produkt war Hardware plus Software: VR-Headset, Infrarot-Sensoren zur Lokalisierung, Gaming-PC. Setup, Test, Versand und Aufbau beim Kunden lagen bei mir, inklusive Einbindung ins Kundennetzwerk und Übergabe der Lernergebnisse an deren Learning Management System."}], "more": "ViewAR (Ursachen eines Rollout-Blockers vor Ort gefunden, in den Scan-Daten und in einem Bug), Gepardec (TDD, CI und automatisierte Deployments eingeführt).", "notyet": "eigene Engineering-Tiefe ohne AI, also Code lesen oder Daten abfragen."}, {"name": "Prozesse & Organisation aufbauen", "level": "durchgängig belegt", "main": [{"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Den PM-Prozess hab ich von Grund auf aufgebaut, die Abläufe rund ums Produkt hands-on: Hardware-Setup, Test, Versand, Aufbau, Support, Wartung. Gestartet sind wir mit XP. Als klar war, dass das für die Zusammenarbeit mit einem Konzern zu wenig Struktur ist, haben wir auf Scrum umgestellt."}, {"t": "ViewAR · AR-Assistent für die Industrie", "x": "Kein Feature ohne Kunden-Input: Build-Measure-Learn hab ich als feste Arbeitsweise verankert. Die Produktdoku hab ich aus Interviews neu aufgebaut und nach jedem abgeschlossenen Ticket aktualisiert."}], "more": "PM-Prozess an allen vier Stationen aufgebaut, Chatlyn (sechs Abteilungen auf einen Prozess), Gepardec (vom Wasserfall zu agil, lief nach meinem Abgang ohne mich weiter).", "notyet": ""}, {"name": "Eigene Tools", "level": "durchgängig belegt", "main": [{"t": "Chatlyn · SaaS mit Fokus auf Hotels", "x": "Die Doku hab ich mit AI von null aufgebaut, aus Interviews und allen vorhandenen Daten. Vor dem Release hat das ganze Team den Chatbot gelöchert, die Lücken haben wir eingebaut. Danach lief es laufend weiter: Nach jedem Sprint und bei Fragen, die der Chatbot nicht beantworten konnte, kam ein Prüfticket auf mein Board, wenn die Doku nachgezogen werden musste."}, {"t": "Eigene Projekte", "x": "pm-toolkit: mein PM-Setup in Claude Code mit Commands, Subagents, Skills und einem eigenen Eval[[pmtoolkit]]. tvrd: mein Gym-Tracker, für mich gebaut, ich trainiere sechsmal die Woche damit[[tvrd]]."}], "more": "ViewAR (Marketing-Doku mit AI in ein Nutzerdokument umgebaut), Prototyping-Workflow mit Anbindung ans Design System, vor AI Jira-Automationen, Templates und Dashboards, eigenes Agent-Setup mit Regel-Hierarchie, Guardrails über Hooks und Memory.", "notyet": ""}, {"name": "Einführung beim Kunden", "level": "durchgängig belegt", "main": [{"t": "Innerspace · VR-Trainings für die Pharmaindustrie", "x": "Alle Implementierungen lagen bei mir, die ersten hab ich selbst gemacht: Technik in Betrieb nehmen, Trainer einschulen, bis sie allein klarkamen. Globaler Rollout bei einem Pharmakonzern über 14 Standorte von Japan bis Amerika, danach bei einem zweiten. Einziger Ansprechpartner fürs Produkt, auch in den Vertragsverhandlungen auf Englisch."}, {"t": "ViewAR · AR-Assistent für die Industrie", "x": "Implementierungen beim Kunden vor Ort unterstützt, den stockenden Rollout bei einem globalen Getränkekonzern vor Ort wieder in Gang gebracht.[[viewar]]"}], "more": "Gepardec (zwei Jahre als einziger Berater beim Kunden).", "notyet": ""}], "en": [{"name": "Feature Specification", "level": "everywhere, with results", "main": [{"t": "Gepardec · IT consulting, insurance client", "x": "The client wanted to digitize its reimbursement process, which ran on a paper file with expert checks. I helped the product owners translate the regulatory requirements into epics and stories and prioritize them. They knew the domain, I brought the analysis process. The digital product went live and replaced the paper file."}, {"t": "Chatlyn · SaaS focused on hotels", "x": "There were no processes at all. I made PRDs a fixed step before anything got built, across six departments, and for new feature requests I built prototypes straight from the tickets, wired into the design system. Specs were done in days instead of weeks."}], "more": "Innerspace (requirements straight from the biweekly customer loops), ViewAR (PRDs, epics, stories).", "notyet": ""}, {"name": "Product Delivery", "level": "everywhere, with results", "main": [{"t": "Gepardec · IT consulting, insurance client", "x": "A 15-person team worked waterfall, cycle time was 10 working days. I moved it into two agile teams, introduced Evidence-Based Management, and pushed and implemented TDD, CI and automated deployments. Cycle time down to 3 working days (−70%), throughput +170%."}, {"t": "Innerspace · VR training for the pharma industry", "x": "A product with its own hardware that has to run at customer sites worldwide. Owned it across the whole lifecycle, from hardware setup and shipping to support and updates, and kept improving the development process. Result: +110% development efficiency, measured by cycle time."}], "more": "planned and ran releases at all four companies.", "notyet": ""}, {"name": "Quality Assurance", "level": "everywhere, with results", "main": [{"t": "ViewAR and Chatlyn", "x": "I signed off every new version before release, playing it through hands-on with the devs. We often found bugs that got fixed in time or stopped something from being released."}, {"t": "ViewAR · AR assistant for industry", "x": "AR navigation has to work to within a few centimeters at the customer's site, on the production floor, not in the office. I pushed for testing as close to the user as possible: same hardware, same configuration and version, the physical space recreated as well as we could."}], "more": "Innerspace (sign-off together with the customer), Gepardec (introduced TDD, CI and automated deployments). Principle everywhere: if core functionality breaks, it gets a hotfix. Everything else gets fixed once the pain is big enough.", "notyet": ""}, {"name": "Fluency with Data", "level": "repeatedly", "main": [{"t": "Innerspace · VR training for the pharma industry", "x": "Our training ran at customer sites, and we wanted to know where users got stuck. I defined the requirements for a dashboard (WAU, MAU, drop-off points in the training), and the team built it. It showed many users dropping out at one point in a module. The cause was clunky UX, so we fixed it."}, {"t": "Gepardec · IT consulting, insurance client", "x": "With Evidence-Based Management we tracked cycle time and throughput continuously and adjusted how we worked."}], "more": "Innerspace (OKRs and KPIs, quantitative surveys with subject-matter experts), Chatlyn (groundwork for product analytics, not implemented before I left), my own eval (recall deliberately weighted over precision).", "notyet": "querying data myself without AI."}, {"name": "Voice of the Customer", "level": "everywhere, with results", "main": [{"t": "Innerspace · VR training for the pharma industry", "x": "When I started there were only ideas, no product. For a year I ran feedback loops with customers every two weeks, including playtesting sessions where they told us straight what worked and what didn't. It went right into development. After 12 months we had product/market fit: customers took the training into their learning management system for a mandatory certification. There were contract renewals too, NPS above 70."}, {"t": "ViewAR · AR assistant for industry", "x": "I interviewed all relevant existing and potential customers, remote and on site. That's where the decisions came from: which features to cut, what to build new, and that the product bets on workflows."}], "more": "Gepardec (on-site interviews with every business department), competitive analysis at Innerspace, ViewAR and Chatlyn, Chatlyn (qualitative via support and customer success, no analytics).", "notyet": ""}, {"name": "User Experience Design", "level": "everywhere, with results", "main": [{"t": "Chatlyn · SaaS focused on hotels", "x": "Support set up the Automations feature by hand for every customer. We rebuilt it with prefilled, editable templates, suggestions and tooltips. Out of about 20 new customers, only 3 to 4 still needed support, at least 80% of new customers managed on their own."}, {"t": "Everywhere I worked with design", "x": "In UI/UX I was the voice of the customer. I gave designers everything I knew about the users and tested their prototypes hard, starting from the first sketch."}], "more": "Innerspace (usability tests, playtesting, UX fix after drop-off analysis), ViewAR (UI/UX of the workflows heavily improved).", "notyet": ""}, {"name": "Business Outcome Ownership", "level": "repeatedly, with results", "main": [{"t": "Innerspace · VR training for the pharma industry", "x": "We worked with OKRs and KPIs, and I was mainly responsible for the ARR target. Reported every two months to the founder and investors. Target hit, ARR +370%, mostly through two global rollouts."}, {"t": "ViewAR · AR assistant for industry", "x": "I owned an ARR target, and without a big deal it wasn't realistic. I shaped the product around the customer who needed workflows most, a global beverage company. Once the rollout blocker was solved, they signed, with more in sight."}], "more": "Chatlyn (got the old product into maintenance mode, rebuilding Automations for self-service and driving the same for Inboxes and the CRM, to hold existing customers while everything else went into the new AI-native product).", "notyet": "my own business cases, P&L, unit economics."}, {"name": "Product Vision & Roadmapping", "level": "everywhere, with results", "main": [{"t": "Innerspace · VR training for the pharma industry", "x": "When I started there were only ideas. We worked out the strategy in the founding team, I owned it and kept adapting it during the first year. It became a six-module training program that cleanroom operators use for their mandatory certification. Product/market fit after 12 months."}, {"t": "ViewAR · AR assistant for industry", "x": "My thesis from day one: the product lives and dies with workflows. Navigation and damage reports are cool features, but workflows carry the product. We picked customers accordingly and rebuilt workflows for self-service. A global beverage company signed and wanted to build new kinds of workflows with us."}], "more": "Chatlyn (old product in maintenance mode, new foundation for the AI-native product prioritized over more features, data logic with the guest at the center, a vision of an AI that thinks ahead and knows both hotel staff and guests), Gepardec (roadmap with the product owners). Prioritization always derived from strategy, riskiest assumptions first.", "notyet": ""}, {"name": "Strategic Impact", "level": "everywhere, with results", "main": [{"t": "Chatlyn · SaaS focused on hotels", "x": "The company was sales-led, and features were set up by hand at each customer. I proposed the move to product-led sales with self-service as the foundation, and the Automations rebuild was the proof. The argument carried: afterward we drove the same for Inboxes and the CRM. I also moved pricing from per user to per room, because per-user pricing would have undercut our own AI strategy."}, {"t": "Innerspace · VR training for the pharma industry", "x": "No customer had VR hardware, and our software only ran on it. I decided the hardware is part of the product and the license prices have to cover it. The CFO did the actual pricing math."}], "more": "ViewAR (target segment: customers who mainly need workflows), release notes at every company, sales enablement and alignment with marketing at Innerspace, ViewAR and Chatlyn.", "notyet": ""}, {"name": "Stakeholder Management", "level": "everywhere, with results", "main": [{"t": "Chatlyn · SaaS focused on hotels", "x": "First product owner at the company, six departments, no shared processes and no authority over any of them. Within two months I had everyone on one process: PRDs before building, a decision log."}, {"t": "ViewAR · AR assistant for industry", "x": "A rollout was stuck: sales reported a critical bug, engineering denied it. I drove to the customer, reproduced the problem on site and brought back evidence engineering could work with. The causes were on both sides, and the rollout moved again.[[viewar]]"}], "more": "Gepardec (two years as the only consultant at the client, aligning every business department), Innerspace (contract negotiations with global pharma companies).", "notyet": ""}, {"name": "Team Leadership", "level": "everywhere, with results", "main": [{"t": "Gepardec · IT consulting, insurance client", "x": "Two product owners were supposed to fully own their role. That was the goal from the start. I coached them and set the teams up to work agile. In the end the POs and teams didn't need me anymore."}, {"t": "Innerspace · VR training for the pharma industry", "x": "I led two people, functionally and as their line manager, in customer success and support. The person in customer success later built their own team."}], "more": "ViewAR (one person, functionally, UI/UX), Chatlyn (two people: UI/UX functionally, the integrations PM functionally and as her line manager), coordinated development teams everywhere.", "notyet": "more than two direct reports, line-managing more than one product manager, hiring."}, {"name": "Managing Up", "level": "everywhere, with results", "main": [{"t": "Chatlyn · SaaS focused on hotels", "x": "I reported to the founder and CEO. I got two calls through: the move to product-led sales, and putting the new foundation ahead of more features."}, {"t": "Gepardec · IT consulting, insurance client", "x": "I reported directly to the client's head of department and met with them every week: brought my proposals, argued for them, convinced them. Among other things, that's how the move from waterfall to two agile teams got through."}], "more": "Innerspace (directly to the founder and every two months to a steering committee with two investors, represented the ARR target there and hit it), ViewAR (reported to the CEO, aligned the product with the ARR target).", "notyet": ""}, {"name": "Tech & Architecture", "level": "repeatedly, with results", "main": [{"t": "Chatlyn · SaaS focused on hotels", "x": "For the data model of the new AI product we had long debates with engineering and the CTO about what's fundamental. My position: the guest, with bookings and conversations hanging off them. On the RAG setup I experimented with bigger and smaller chunks, because the AI didn't always use the knowledge base the way we wanted."}, {"t": "Innerspace · VR training for the pharma industry", "x": "Our product was hardware plus software: VR headset, infrared sensors for tracking, gaming PC. Setup, testing, shipping and installation at the customer were on me, including hooking it into the customer's network and passing learning results to their learning management system."}], "more": "ViewAR (found the causes of a rollout blocker on site, in the scan data and in a bug), Gepardec (introduced TDD, CI and automated deployments).", "notyet": "my own engineering depth without AI, meaning reading code or querying data."}, {"name": "Building Processes & Organization", "level": "everywhere, with results", "main": [{"t": "Innerspace · VR training for the pharma industry", "x": "Built the PM process from scratch, and the operations around the product hands-on: hardware setup, testing, shipping, installation, support, maintenance. We started with XP. Once it was clear that was too little structure for working with a large corporate, we switched to Scrum."}, {"t": "ViewAR · AR assistant for industry", "x": "No feature without customer input: I made build-measure-learn the standing way of working. I rebuilt the product docs from interviews and updated them after every closed ticket."}], "more": "built the PM process at all four companies, Chatlyn (six departments on one process), Gepardec (from waterfall to agile, kept running after I left).", "notyet": ""}, {"name": "Building My Own Tools", "level": "everywhere, with results", "main": [{"t": "Chatlyn · SaaS focused on hotels", "x": "I built the docs from scratch with AI, from interviews and all the data we had. Before release the whole team grilled the chatbot, and we filled the gaps. After that it kept running: after every sprint, and for questions the chatbot couldn't answer, a review ticket landed on my board whenever the docs needed updating."}, {"t": "Own projects", "x": "pm-toolkit: my PM setup in Claude Code with commands, subagents, skills and its own eval[[pmtoolkit]]. tvrd: my gym tracker, built for myself, I train with it six times a week[[tvrd]]."}], "more": "ViewAR (turned marketing docs into user docs with AI), prototyping workflow wired into the design system, Jira automations, templates and dashboards (pre-AI), my own agent setup with a rule hierarchy, guardrails via hooks and memory.", "notyet": ""}, {"name": "Customer Rollout", "level": "everywhere, with results", "main": [{"t": "Innerspace · VR training for the pharma industry", "x": "All implementations were on me, and I did the first ones myself: commissioning the tech and training the trainers until they managed on their own. Global rollout at a pharma company across 14 sites from Japan to the Americas, then at a second one. The single point of contact for the product, contract negotiations included."}, {"t": "ViewAR · AR assistant for industry", "x": "Supported implementations on site and got a stalled rollout at a global beverage company moving again.[[viewar]]"}], "more": "Gepardec (two years as the only consultant at the client).", "notyet": ""}]};
   var T={
     de:{crumb0:'Bereich anklicken',all:'Alle Bereiche',pick:'Kompetenz anklicken',tgAll:'Alle 16 Kompetenzen',tgAllS:'Alle 16',tgBack:'Zurück',info:'Wie die Grafik aufgebaut ist',
       leg1:'Ringe 1–5 · berührt · einmal · mehrfach · mit Ergebnis · durchgängig',leg2:'Entwicklungsfeld',dev:'Entwicklungsfeld',full:'durchgängig',
@@ -736,6 +982,7 @@
   var spokes=C.map(function(){return E('line',{'class':'cw-spoke'},gGrid)});
   var bounds=A.map(function(){return E('line',{'class':'cw-bnd'},gSec)});
   var poly=E('polygon',{'class':'cw-poly'},gPoly);
+  var halos=C.map(function(){return E('circle',{r:0,'class':'cw-halo'},gNode)});
   var nodes=C.map(function(){return E('circle',{r:3},gNode)});
   var areaLabs=A.map(function(a,ai){var g=E('g',{'class':'cw-lab'},gLab);var t1=E('text',{'font-size':11,'letter-spacing':'.12em','class':'cw-t1','font-weight':500},g);
     var t2=E('text',{'font-size':10.5,'class':a.min<5?'cw-t2 dev':'cw-t2'},g);var t3=E('text',{'font-size':10.5,'class':'cw-t2 dev'},g);g.addEventListener('click',function(){go(1,ai)});return{g:g,t1:t1,t2:t2,t3:t3}});
@@ -754,14 +1001,15 @@
   function texts(){var L=T[lang()];dirty=true;
     $('cw-ib').setAttribute('aria-label',L.info);$('cw-svg-t').textContent=L.svg;$('cw-leg1').textContent=L.leg1;$('cw-leg2').textContent=L.leg2;
     $('cw-tg').textContent=zt?L.tgBack:(narrow()?L.tgAllS:L.tgAll);
-    $('cw-crumb').innerHTML=zt?(sel<0?L.all:'<b>'+esc(L.areas[sel])+'</b>')+' · '+L.pick:L.crumb0;
+    $('cw-crumb').innerHTML=picked>=0?'<b>'+esc(BEL[lang()][picked].name)+'</b> · '+(lang()==='en'?'where it is backed up':'wo belegt'):zt?(sel<0?L.all:'<b>'+esc(L.areas[sel])+'</b>')+' · '+L.pick:L.crumb0;
     var nr=narrow();areaLabs.forEach(function(o,ai){var a=A[ai];o.t1.textContent=L.areas[ai].toUpperCase();o.t1.setAttribute('font-size',nr?10:11);
       o.t2.setAttribute('class',a.min<5?'cw-t2 dev':'cw-t2');o.t2.textContent=nr?(a.min<5?a.weak.map(cname).join(', '):''):(a.min<5?L.dev:L.full);
       o.t3.textContent=nr?'':(a.min<5?a.weak.map(cname).join(', '):'')});
     compLabs.forEach(function(o,i){o.t.textContent=cname(C[i])});
     zoneLabs.forEach(function(o,ai){o.t.textContent=L.areas[ai].toUpperCase()});
-    detail();}
+    detail();renderSide();hint();}
   function detail(){var L=T[lang()],d=$('cw-d');
+    if(!(zt&&narrow()&&picked<0)){d.innerHTML='';return}
     if(picked>=0){var c=C[picked],b=BEL[lang()][picked];
       var body=b.main.map(function(m){return '<div class="cw-bl"><div class="cw-st">'+esc(m.t)+'</div><p>'+links(m.x)+'</p></div>'}).join('');
       if(b.more||b.notyet)body+='<div class="cw-more">'+(b.more?'<div class="cw-ml">'+L.more+'</div><div class="cw-mt">'+esc(b.more)+'</div>':'')+(b.notyet?'<div class="cw-ml dev">'+L.notyet+'</div><div class="cw-mt">'+esc(b.notyet)+'</div>':'')+'</div>';
@@ -772,8 +1020,8 @@
       d.innerHTML=h+'</div>';d.querySelectorAll('.cw-list button').forEach(function(btn){btn.addEventListener('click',function(){pick(+btn.getAttribute('data-i'))})});return}
     if(sel>=0){var a=A[sel];d.innerHTML='<div class="cw-k">'+L.area+'</div><h3>'+esc(L.areas[sel])+'</h3><p>'+(a.min<5?L.areaDev+a.weak.map(cname).join(', ')+'. ':L.areaFull)+L.areaPick+'</p>';return}
     d.innerHTML='<p>'+L.d0+'</p>'}
-  function go(target,ai){zt=target;sel=ai===undefined?-1:ai;picked=-1;texts()}
-  function pick(i){picked=i;sel=C[i].a;texts();if(narrow())$('cw-d').scrollIntoView({behavior:'smooth',block:'start'})}
+  function go(target,ai){if(target)touch();zt=target;sel=ai===undefined?-1:ai;picked=-1;texts()}
+  function pick(i){touch();if(picked===i){picked=-1;texts();return}picked=i;sel=-1;zt=1;texts();if(stage.getBoundingClientRect().width<700)$('fx-side').scrollIntoView({behavior:'smooth',block:'start'})}
   $('cw-tg').addEventListener('click',function(){go(zt?0:1)});
   var ib=$('cw-ib'),pop=$('cw-pop');var setPop=function(o){pop.classList.toggle('open',o);ib.setAttribute('aria-expanded',o?'true':'false')};
   ib.addEventListener('click',function(e){e.stopPropagation();setPop(!pop.classList.contains('open'))});
@@ -806,27 +1054,109 @@
     svg.style.transform='scale('+(1+.006*pulse).toFixed(5)+')';poly.setAttribute('fill-opacity',(.07+.04*pulse).toFixed(3));
     if(!dirty)return;dirty=false;
     var sp=C.map(function(c){var ar=A[c.a];return{ang:la(ar.ang,c.ang,k),v:ar.mean+(c.v-ar.mean)*k,c:c}});
-    var P=function(a,r){return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]};
+    var P=function(a,r){return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]},foc=k>.5&&picked>=0;
     rings.forEach(function(rg,i){rg.setAttribute('points',sp.map(function(s){return P(s.ang,R*(i+1)/5).join(',')}).join(' '))});
-    spokes.forEach(function(l,i){var e=P(sp[i].ang,R);l.setAttribute('x1',cx);l.setAttribute('y1',cy);l.setAttribute('x2',e[0]);l.setAttribute('y2',e[1]);l.setAttribute('opacity',.3+.7*k)});
+    spokes.forEach(function(l,i){var e=P(sp[i].ang,R),on=sp[i].c.i===picked;l.setAttribute('x1',cx);l.setAttribute('y1',cy);l.setAttribute('x2',e[0]);l.setAttribute('y2',e[1]);
+      l.setAttribute('class',foc&&on?'cw-spoke hl':'cw-spoke');l.setAttribute('opacity',foc?(on?1:.08):.3+.7*k)});
     A.forEach(function(_,ai){var first=0;for(var q=0;q<N;q++)if(sp[q].c.a===ai){first=q;break}var prev=(first-1+N)%N,b=la(sp[prev].ang,sp[first].ang,.5),e=P(b,R*1.04),l=bounds[ai];
       l.setAttribute('x1',cx);l.setAttribute('y1',cy);l.setAttribute('x2',e[0]);l.setAttribute('y2',e[1]);l.setAttribute('opacity',k)});
-    var pts=sp.map(function(s){return P(s.ang,R*s.v/5)});poly.setAttribute('points',pts.map(function(p){return p.join(',')}).join(' '));
+    var pts=sp.map(function(s){return P(s.ang,R*s.v/5)});poly.setAttribute('points',pts.map(function(p){return p.join(',')}).join(' '));poly.style.opacity=foc?.12:'';
     nodes.forEach(function(n,i){var s=sp[i],dev=k<.5?A[s.c.a].min<5:s.c.v<5,first=C.findIndex(function(x){return x.a===s.c.a})===i;
       n.setAttribute('cx',pts[i][0]);n.setAttribute('cy',pts[i][1]);n.setAttribute('class',dev?'cw-nd dev':'cw-nd');n.setAttribute('r',dev?3.6:2.8);
-      n.setAttribute('opacity',k<.5?(first?1:0):(sel<0||s.c.a===sel?1:.35))});
-    var oO=Math.max(0,1-k*2),oZ=nar?0:Math.max(0,k*2-1);
+      n.setAttribute('opacity',k<.5?(first?1:0):(sel<0||s.c.a===sel?1:.35));
+      var hb=halos[i];hb.setAttribute('cx',pts[i][0]);hb.setAttribute('cy',pts[i][1]);hb.setAttribute('r',0);
+      if(foc){var on=s.c.i===picked;n.setAttribute('class',on?'cw-nd hl':dev?'cw-nd dev':'cw-nd');n.setAttribute('r',on?6:2);n.setAttribute('opacity',on?1:.12);if(on)hb.setAttribute('r',14)}});
+    var oO=Math.max(0,1-k*2),oZ=(nar&&!foc)?0:Math.max(0,k*2-1);
     var anchor=function(el,a,r){var xy=P(a,r),c=Math.cos(a),an=Math.abs(c)<.25?'middle':c>0?'start':'end';el.setAttribute('text-anchor',an);el.setAttribute('x',xy[0]);return xy[1]};
     A.forEach(function(a,ai){var L=areaLabs[ai],y=anchor(L.t1,a.ang,R+(nar?16:24));anchor(L.t2,a.ang,R+(nar?16:24));anchor(L.t3,a.ang,R+(nar?16:24));
       var off=Math.sin(a.ang)>.5?10:Math.sin(a.ang)<-.5?-14:-4;L.t1.setAttribute('y',y+off);L.t2.setAttribute('y',y+off+(nar?14:16));L.t3.setAttribute('y',y+off+30);
       L.g.setAttribute('opacity',oO);L.g.style.pointerEvents=oO>.3?'auto':'none';L.g.setAttribute('transform','');
       if(oO>0){var bb=L.g.getBBox(),dx=0;if(bb.x<8)dx=8-bb.x;else if(bb.x+bb.width>w-8)dx=w-8-bb.x-bb.width;if(dx)L.g.setAttribute('transform','translate('+dx+',0)')}});
-    sp.forEach(function(s,i){var L=compLabs[i],y=anchor(L.t,s.ang,R+12);L.t.setAttribute('y',y+4);L.g.setAttribute('opacity',oZ*(sel<0||s.c.a===sel?1:.4));L.g.style.pointerEvents=oZ>.3?'auto':'none'});
-    A.forEach(function(a,ai){var L=zoneLabs[ai],xy=P(a.ang,R*.62);L.t.setAttribute('x',xy[0]);L.t.setAttribute('y',xy[1]+3);L.g.setAttribute('opacity',oZ*(sel<0||ai===sel?1:.45));L.g.style.pointerEvents=oZ>.3?'auto':'none'});
+    sp.forEach(function(s,i){var L=compLabs[i],y=anchor(L.t,s.ang,R+12),on=s.c.i===picked,base=s.c.v<5?'cw-tc dev':'cw-tc';L.t.setAttribute('y',y+4);
+      L.t.setAttribute('class',foc&&on?base+' hl':base);L.t.setAttribute('font-size',foc&&on?(nar?11.5:13):nar?10:11);
+      L.g.setAttribute('opacity',oZ*(foc?(on?1:(nar?0:.15)):(sel<0||s.c.a===sel?1:.4)));L.g.style.pointerEvents=oZ>.3?'auto':'none';
+      L.g.setAttribute('transform','');if(oZ>0){var bb=L.g.getBBox(),dx=0;if(bb.x<6)dx=6-bb.x;else if(bb.x+bb.width>w-6)dx=w-6-bb.x-bb.width;if(dx)L.g.setAttribute('transform','translate('+dx+',0)')}});
+    A.forEach(function(a,ai){var L=zoneLabs[ai],xy=P(a.ang,R*.62);L.t.setAttribute('x',xy[0]);L.t.setAttribute('y',xy[1]+3);L.g.setAttribute('opacity',oZ*(foc?.18:(sel<0||ai===sel?1:.45)));L.g.style.pointerEvents=oZ>.3?'auto':'none'});
   }
+
+  // ---------- background: evidence per role for the picked competency ----------
+  var ALLRX=/allen (vier )?Stationen|all four companies|every company|[Ee]verywhere/;
+  var SRX={own:/Eigene Projekte|Own projects|eigene[sn]? (Eval|Agent-Setup)|my own (eval|agent setup)/,chatlyn:/Chatlyn/,viewar:/ViewAR/,gepardec:/Gepardec/,innerspace:/Innerspace/};
+  // clauses with positions; end=true if the clause closes a sentence
+  function cpos(t){var out=[],d=0,st=0;for(var q=0;q<t.length;q++){var ch=t[q];if(ch==='(')d++;else if(ch===')')d--;else if(d===0&&(ch===','||(ch==='.'&&(q===t.length-1||t[q+1]===' ')))){out.push({s:st,e:q,t:t.slice(st,q).trim(),end:ch==='.'});st=q+1}}if(st<t.length&&t.slice(st).trim())out.push({s:st,e:t.length,t:t.slice(st).trim(),end:true});return out}
+  // what a role contributes to "more": "Role (…)" first, else the clause that names it, else an "all roles" clause
+  function snip(more,k){if(!more)return[];var out=[],g=new RegExp(SRX[k].source,'g'),m;
+    while((m=g.exec(more))){var e=m.index+m[0].length;
+      if(more.slice(e,e+2)===' ('){var d=0;for(var q=e+1;q<more.length;q++){if(more[q]==='(')d++;if(more[q]===')'){d--;if(!d){var x=more.slice(e+2,q);out.push(k==='own'?m[0]+': '+x:x);break}}}}
+      else{var CL=cpos(more),ci=0;for(var j=0;j<CL.length;j++)if(m.index>=CL[j].s&&m.index<CL[j].e){ci=j;break}
+        var s0=ci;while(s0>0&&!CL[s0-1].end&&CL[s0-1].t.indexOf('(')<0&&CL[s0-1].t.indexOf(':')<0&&!ALLRX.test(CL[s0-1].t))s0--;
+        out.push(CL.slice(s0,ci+1).map(function(c){return c.t}).join(', '))}}
+    if(!out.length&&k!=='own'&&ALLRX.test(more)){var sent=more.split(/\.\s/).filter(function(x){return ALLRX.test(x)})[0],cl=cpos(sent);
+      for(var j2=0;j2<cl.length;j2++)if(ALLRX.test(cl[j2].t)){out.push(/:/.test(cl[j2].t)?sent:cl[j2].t);break}}
+    return out.filter(function(x,i){return out.indexOf(x)===i})}
+  function ev(i,k){var b=BEL[lang()][i],all=k!=='own';
+    var mains=b.main.filter(function(m){return SRX[k].test(m.t)||(all&&ALLRX.test(m.t))});
+    if(mains.length)return{v:2,items:mains};
+    var x=snip(b.more,k);return x.length?{v:1,x:x}:{v:0}}
+  function cap(x){x=x.replace(/\.$/,'');return x.charAt(0).toUpperCase()+x.slice(1)+'.'}
+  var touched=false,stacked=matchMedia('(max-width:1060px)');
+  function touch(){if(!touched){touched=true;stage.classList.add('cw-touched')}}
+  function hint(){var en=lang()==='en',h=$('cw-hint');if(!h)return;stage.classList.toggle('cw-ov',!zt);
+    if(picked>=0){h.classList.remove('on');return}
+    if(narrow()){h.classList.remove('on');$('cw-crumb').innerHTML='<span class="cw-cdot"></span>'+(zt?(en?'Tap a competency: evidence below':'Kompetenz tippen: Belege darunter'):(en?'Tap the web: 16 competencies':'Ins Netz tippen: 16 Kompetenzen'));return}
+    h.textContent=zt?(en?'Click a competency: the evidence is '+(stacked.matches?'below':'on the right'):'Kompetenz anklicken: Die Belege stehen '+(stacked.matches?'darunter':'rechts'))
+      :(en?'Click the web: all 16 competencies':'Ins Netz klicken: alle 16 Kompetenzen');
+    h.classList.add('on')}
+  svg.addEventListener('click',function(){if(zt===0){touch();go(1)}});
+  $('cw-tg').addEventListener('click',touch);
+  // once, when the web first comes into view: it opens a little and closes again, to show it can open
+  if(!reduce&&'IntersectionObserver' in window){var peek=new IntersectionObserver(function(es){if(es[0].intersectionRatio<.55||touched)return;peek.disconnect();
+    setTimeout(function(){if(touched||zt!==0)return;zt=.72;setTimeout(function(){if(!touched&&zt===.72)zt=0},1400)},700)},{threshold:[.55]});peek.observe(stage)}
+  function renderSide(){var side=$('fx-side');if(!side)return;var en=lang()==='en',h=$('fx-h'),L=T[lang()];
+    side.classList.toggle('m-comp',picked>=0);
+    var rs=side.querySelectorAll('.bg-st');
+    rs.forEach(function(r){r.classList.remove('is-0','is-1','is-2');r.querySelector('.fx-ev').innerHTML=''});
+    if(picked>=0){var c=C[picked],b=BEL[lang()][picked];
+      h.innerHTML='<div class="cw-k">'+esc(L.areas[c.a])+'</div><h3>'+esc(b.name)+'<span class="cw-lvl'+(c.v<5?' dev':'')+'">'+L.lv[c.v]+'</span></h3>'
+        +(b.notyet?'<p class="fx-ny"><b>'+L.notyet+'</b>'+esc(b.notyet)+'</p>':'')
+        +'<button class="fx-reset" type="button" id="fx-reset">'+(en?'× Back to the full background':'× Zurück zum ganzen Werdegang')+'</button>';
+      rs.forEach(function(r){var e=ev(picked,r.getAttribute('data-st'));r.classList.add('is-'+e.v);
+        if(e.v===2)r.querySelector('.fx-ev').innerHTML='<span class="fx-badge">'+(en?'main evidence':'Hauptbeleg')+'</span>'+e.items.map(function(m){return '<p>'+links(m.x)+'</p>'}).join('');
+        else if(e.v===1)r.querySelector('.fx-ev').innerHTML='<span class="fx-badge">'+(en?'further evidence':'weiterer Beleg')+'</span>'+e.x.map(function(x){return '<p>'+esc(cap(x))+'</p>'}).join('')});
+      $('fx-reset').addEventListener('click',function(){picked=-1;texts()});
+    }else{
+      h.innerHTML='<div class="cw-k">'+(en?'Background':'Werdegang')+'</div><p>'+(en?'Click a role for what I did there.':'Station anklicken für das, was ich dort gemacht habe.')+'</p>';
+    }
+  }
+  document.querySelectorAll('.fx-side .bg-row').forEach(function(btn){btn.addEventListener('click',function(){
+    var st=btn.parentNode,open=st.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false')})});
+  renderSide();
+
   requestAnimationFrame(frame);
 })();
 </script>
 
+<script>
+/* tvrd tile: correct one value, start the rest timer, stop it. Same as in the app, accent of this page. */
+(function(){var c=document.getElementById('t-log');if(!c)return;var v=c.querySelector('.lg-v'),t=c.querySelector('.lg-t'),rail=c.querySelector('.lg-rail');
+  var T=60,run=null,on=false,q=[];
+  function st(k,b){c.classList.toggle(k,b)}
+  function later(f,ms){q.push(setTimeout(f,ms))}
+  function setP(n){t.textContent=n;rail.style.setProperty('--p',n/T)}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.textContent='10';st('s-chg',true);st('s-run',true);setP(52);return}
+  function cycle(){if(!on)return;q=[];
+    later(function(){st('s-tap',true)},1000);
+    later(function(){st('s-tap',false);v.textContent='10';st('s-chg',true)},1250);
+    later(function(){st('s-press',true)},2600);
+    later(function(){st('s-press',false);setP(T);st('s-run',true);var n=T;run=setInterval(function(){n--;setP(n)},1000)},2800);
+    later(function(){st('s-press',true)},9800);
+    later(function(){st('s-press',false);clearInterval(run);st('s-run',false);setP(T)},10000);
+    later(function(){v.textContent='12';st('s-chg',false)},11600);
+    later(cycle,12800)}
+  function halt(){on=false;q.forEach(clearTimeout);clearInterval(run);['s-tap','s-press','s-run','s-chg'].forEach(function(k){st(k,false)});v.textContent='12';setP(T)}
+  new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!on){on=true;cycle()}}else halt()},{threshold:.4}).observe(c);
+})();
+</script>
 </body>
+
 </html>

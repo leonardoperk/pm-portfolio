@@ -11,4 +11,4 @@ Bilingual (DE/EN, Umschalter), Dark-Mode über `prefers-color-scheme`.
 - `case-viewar.html`: einen festgefahrenen Enterprise-Rollout wieder in Gang gebracht
 - `eval.html`: ein Eval für die Klassifikation von Doku-relevanten Änderungen
 
-Product Owner, B2B SaaS, Wien. Kontakt: leo.per@me.com
+Senior Product Manager, B2B AI products, Wien. Kontakt: leo.per@me.com
