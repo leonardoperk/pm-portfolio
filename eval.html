@@ -123,7 +123,7 @@
     <h2><span class="n">03</span>What I built</h2>
     <ul>
       <li>A reference set of <strong>29 stories across two sprints</strong>, describing a category-standard messaging product. Fictional, so it's shareable.</li>
-      <li><strong>Hand-labeled ground truth:</strong> each story marked needs-docs yes/no against a product-truth definition, held in a separate answer key the classifier never sees.</li>
+      <li><strong>Human-confirmed ground truth:</strong> each story's needs-docs label was proposed with AI, then checked and set by me against a product-truth definition, held in a separate answer key the classifier never sees.</li>
       <li>A <strong>runner</strong> that applies the skill's real classification rules with a single blind agent, then scores the confusion matrix, precision, recall, and a diagnosis of every error.</li>
     </ul>
     <p>The set leans on enhancements to existing features on purpose, the exact case a naive "new feature only" classifier drops.</p>
@@ -154,7 +154,7 @@
     <h2><span class="n">07</span>What I deliberately left as future work</h2>
     <ul>
       <li><strong>Stage 2, output quality.</strong> This eval covers routing, which stories need docs. The skill also drafts the doc text, and judging that is a separate, softer eval with no single right answer. Sketched, not built.</li>
-      <li><strong>v3, scenario ambiguity.</strong> v2 hardened the phrasing; the scenarios are still one clean change per ticket. Real sprints bring compound and vague tickets, and that's where recall would finally bend.</li>
+      <li><strong>Scenario ambiguity.</strong> v2 hardened the phrasing; the scenarios are still one clean change per ticket. Real sprints bring compound and vague tickets, and that's where recall would finally bend.</li>
     </ul>
 
   </div>
