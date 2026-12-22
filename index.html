@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leonardo Perkunic · Senior Product Manager</title>
-<meta name="description" content="Leonardo Perkunic · Senior Product Manager, B2B AI products. Problem verstehen, dann das Feature.">
+<meta name="description" content="Leonardo Perkunic · Senior Product Manager, B2B AI products. Erst das Problem. Dann das System, das Produkte baut.">
 <link rel="canonical" href="https://pm-portfolio-bay-delta.vercel.app/">
 <!-- Open Graph / LinkedIn -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leonardo Perkunic">
 <meta property="og:title" content="Leonardo Perkunic · Senior Product Manager, B2B AI products">
-<meta property="og:description" content="Cases, ein selbstgebautes Eval und eigene Tools. Problem verstehen, dann das Feature. Senior Product Manager, B2B AI products.">
+<meta property="og:description" content="Cases, ein selbstgebautes Eval und eigene Tools. Erst das Problem. Dann das System, das Produkte baut. Senior Product Manager, B2B AI products.">
 <meta property="og:url" content="https://pm-portfolio-bay-delta.vercel.app/">
 <meta property="og:image" content="https://pm-portfolio-bay-delta.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Leonardo Perkunic · Senior Product Manager, B2B AI products. Problem verstehen, dann das Feature.">
+<meta property="og:image:alt" content="Leonardo Perkunic · Senior Product Manager, B2B AI products. Erst das Problem. Dann das System, das Produkte baut.">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Leonardo Perkunic · Senior Product Manager, B2B AI products">
-<meta name="twitter:description" content="Cases, ein selbstgebautes Eval und eigene Tools. Problem verstehen, dann das Feature. Senior Product Manager, B2B AI products.">
+<meta name="twitter:description" content="Cases, ein selbstgebautes Eval und eigene Tools. Erst das Problem. Dann das System, das Produkte baut. Senior Product Manager, B2B AI products.">
 <meta name="twitter:image" content="https://pm-portfolio-bay-delta.vercel.app/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,7 +95,7 @@
     text-transform:uppercase;color:var(--sub);margin:0 0 22px;display:flex;align-items:center;gap:10px}
   .eyebrow::before{content:"";width:26px;height:1px;background:var(--accent)}
   h1{font-family:var(--display);font-weight:600;letter-spacing:-.02em;
-    font-size:clamp(2.2rem,5.4vw,3.5rem);line-height:1.06;margin:0 0 24px;max-width:18ch}
+    font-size:clamp(2.2rem,5.4vw,3.5rem);line-height:1.06;margin:0 0 24px;max-width:20ch}
   .lede{font-size:clamp(1.05rem,2vw,1.22rem);color:var(--sub);max-width:60ch;margin:0}
   .lede b{color:var(--ink);font-weight:600}
   .lede .ln{display:block} /* jeder Satz eine eigene Zeile */
@@ -148,6 +148,31 @@
   .prose p:last-child{margin-bottom:0}
   .prose .accentline{
     border-left:2px solid var(--accent);padding-left:18px;color:var(--ink)}
+
+  /* how I work: visual systems loop panel */
+  .sys-panel{margin-top:28px;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);padding:20px 22px}
+  .sys-head{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+  .sys-grid{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr);align-items:stretch}
+  .sys-card{border:1px solid var(--line-strong);border-radius:8px;background:var(--bg);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+  .sys-k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .sys-t{font-family:var(--display);font-size:1.02rem;font-weight:600;color:var(--ink);line-height:1.25;margin:0}
+  .sys-list{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:.88rem;color:var(--sub);line-height:1.45}
+  .sys-list li{padding-left:12px;position:relative}
+  .sys-list li::before{content:"·";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .sys-arw{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:14px;color:var(--accent)}
+  .sys-loop{position:relative;margin:8px 0 0;display:flex;flex-direction:column;align-items:center}
+  .sys-loop-bar{position:relative;width:calc((100% - 52px) * 2 / 3 + 52px);height:16px;border-left:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);border-right:1.5px solid var(--accent);border-radius:0 0 8px 8px}
+  .sys-up{position:absolute;left:-5.75px;top:-2px;width:10px;height:6px;color:var(--accent)}
+  .sys-loop-lbl{position:relative;margin-top:-9px;background:var(--panel);padding:0 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--accent);line-height:1.4}
+  .sys-foot{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:.93rem;color:var(--sub);line-height:1.55;max-width:none}
+  @media (max-width:780px){
+    .sys-panel{padding:16px}
+    .sys-grid{grid-template-columns:1fr;gap:6px}
+    .sys-arw{transform:rotate(90deg);height:20px}
+    .sys-loop-bar{display:none}
+    .sys-loop{margin-top:12px}
+    .sys-loop-lbl{margin-top:0;border:1px solid var(--line-strong);border-radius:999px;padding:4px 12px;background:var(--bg)}
+  }
 
   /* selected work 01 to 03: tiles, the visual carries what the text used to */
   .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
@@ -466,12 +491,12 @@
       <div class="hero-txt">
       <p class="eyebrow">Senior Product Manager · B2B AI products</p>
       <h1>
-        <span class="de">Problem verstehen,<br> <span class="h1-l2">dann das Feature.</span></span>
-        <span class="en">Understand the problem,<br> then the feature.</span>
+        <span class="de">Erst das Problem.<br> <span class="h1-l2">Dann das System, das Produkte baut.</span></span>
+        <span class="en">First the problem.<br> <span class="h1-l2">Then the system that builds products.</span></span>
       </h1>
       <p class="lede">
-        <span class="de"><span class="ln">Ideen teste ich mit Prototypen, spezifizier sie sauber fürs Engineering oder shippe Features mit AI und Specs selbst bis in Production.</span></span>
-        <span class="en"><span class="ln">I test ideas with prototypes, write specs ready for engineering, or ship features myself to production with AI.</span></span>
+        <span class="de"><span class="ln">Ich arbeite seit jeher in Systemen: Prototypen testen, Specs und Prüfschichten sauber aufsetzen, dann ans Engineering übergeben oder mit AI selbst shippen.</span></span>
+        <span class="en"><span class="ln">I’ve always worked in systems: validate with prototypes, set up clean specs and checks, then hand off to engineering or ship myself with AI.</span></span>
       </p>
       </div>
       <img class="hero-photo" src="img/leonardo-perkunic.jpg" alt="Leonardo Perkunic" width="560" height="560">
@@ -652,12 +677,72 @@
 
       <div class="prose de">
         <p class="accentline">Sag mir, was du erreichen willst. Wie ich dahin komme, überleg ich mir selbst.</p>
-        <p>So arbeite ich am besten. Ich bekomme ein Ziel und such mir den Weg. Mein Chef muss sich um das Wie nicht kümmern. Merk ich unterwegs, dass ein Ziel so nicht trägt, sag ich’s früh, auch wenn ich damit gegen den Strom im eigenen Haus argumentiere.</p>
+        <p>Ich bekomme ein Ziel und suche den Weg. Trägt ein Ziel unterwegs nicht, sag ich’s früh, auch gegen den Strom.</p>
       </div>
 
       <div class="prose en">
         <p class="accentline">Tell me what you want to achieve. How I get there is mine to figure out.</p>
-        <p>That’s how I work best. I get a goal and find the way there. My boss doesn’t have to think about the how. If I notice along the way that a goal won’t hold up as set, I say so early, even if that means arguing against the grain inside the company.</p>
+        <p>I get a goal and find the way there. If a goal won’t hold up along the way, I say so early, even against the grain.</p>
+      </div>
+
+      <div class="sys-panel">
+        <p class="sys-head"><span class="de">Modus Operandi · Schon vor AI</span><span class="en">Modus Operandi · Even before AI</span></p>
+        <div class="sys-grid">
+          <div class="sys-card">
+            <span class="sys-k"><span class="de">01 · Vor dem Bau</span><span class="en">01 · Before building</span></span>
+            <h3 class="sys-t"><span class="de">Kontext &amp; Grenzen</span><span class="en">Context &amp; boundaries</span></h3>
+            <ul class="sys-list de">
+              <li>Regeln explizit machen</li>
+              <li>Annahmen vorab glattziehen</li>
+              <li>Klare Specs vor dem Start</li>
+            </ul>
+            <ul class="sys-list en">
+              <li>Make rules explicit</li>
+              <li>Surface assumptions early</li>
+              <li>Tight specs before building</li>
+            </ul>
+          </div>
+          <div class="sys-arw" aria-hidden="true">→</div>
+          <div class="sys-card">
+            <span class="sys-k"><span class="de">02 · Im Kontext</span><span class="en">02 · In context</span></span>
+            <h3 class="sys-t"><span class="de">Produkt-Kanten</span><span class="en">Product edges</span></h3>
+            <ul class="sys-list de">
+              <li>Datenmodell &amp; Schnittstellen</li>
+              <li>Doku &amp; Support mitdenken</li>
+              <li>Kosten &amp; Tests im Blick</li>
+            </ul>
+            <ul class="sys-list en">
+              <li>Data model &amp; interfaces</li>
+              <li>Docs &amp; support included</li>
+              <li>Cost &amp; tests in view</li>
+            </ul>
+          </div>
+          <div class="sys-arw" aria-hidden="true">→</div>
+          <div class="sys-card">
+            <span class="sys-k"><span class="de">03 · Nach dem Bau</span><span class="en">03 · After building</span></span>
+            <h3 class="sys-t"><span class="de">Messen &amp; Prüfen</span><span class="en">Verify &amp; measure</span></h3>
+            <ul class="sys-list de">
+              <li>Deterministische Checks</li>
+              <li>Evals statt Bauchgefühl</li>
+              <li>Prüfen vor Production</li>
+            </ul>
+            <ul class="sys-list en">
+              <li>Deterministic checks</li>
+              <li>Evals over gut feel</li>
+              <li>Verify before production</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sys-loop" aria-hidden="true">
+          <div class="sys-loop-bar">
+            <svg class="sys-up" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5L5 1L9 5"/></svg>
+          </div>
+          <span class="sys-loop-lbl"><span class="de">↺ Rückkopplung ins System</span><span class="en">↺ Feedback into the system</span></span>
+        </div>
+        <p class="sys-foot">
+          <span class="de">Genau so arbeite ich selbst mit AI. Deshalb fiel der Umstieg leicht, und genau dabei bin ich im Team der Ansprechpartner: von Einzel-Prompts zu verlässlichen Abläufen.</span>
+          <span class="en">That’s how I work with AI myself. It’s why the shift came naturally, and it’s where I help teams move from one-off prompts to reliable workflows.</span>
+        </p>
       </div>
     </div>
   </section>
