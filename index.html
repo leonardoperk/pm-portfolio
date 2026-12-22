@@ -36,6 +36,7 @@
     --line-strong:#c2c0b7;
     --accent:#2f3bff;
     --accent-soft:rgba(47,59,255,.08);
+    --warm-soft:rgba(184,116,46,.09);
     --max:940px;
     --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -51,6 +52,7 @@
       --line-strong:#37362f;
       --accent:#7183ff;
       --accent-soft:rgba(113,131,255,.12);
+      --warm-soft:rgba(217,164,108,.12);
     }
   }
   *{box-sizing:border-box}
@@ -149,29 +151,117 @@
   .prose .accentline{
     border-left:2px solid var(--accent);padding-left:18px;color:var(--ink)}
 
-  /* how I work: visual systems loop panel */
-  .sys-panel{margin-top:28px;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);padding:20px 22px}
-  .sys-head{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
-  .sys-grid{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr);align-items:stretch}
-  .sys-card{border:1px solid var(--line-strong);border-radius:8px;background:var(--bg);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
-  .sys-k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-  .sys-t{font-family:var(--display);font-size:1.02rem;font-weight:600;color:var(--ink);line-height:1.25;margin:0}
-  .sys-list{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:.88rem;color:var(--sub);line-height:1.45}
-  .sys-list li{padding-left:12px;position:relative}
-  .sys-list li::before{content:"·";position:absolute;left:0;color:var(--accent);font-weight:700}
-  .sys-arw{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:14px;color:var(--accent)}
-  .sys-loop{position:relative;margin:8px 0 0;display:flex;flex-direction:column;align-items:center}
-  .sys-loop-bar{position:relative;width:calc((100% - 52px) * 2 / 3 + 52px);height:16px;border-left:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);border-right:1.5px solid var(--accent);border-radius:0 0 8px 8px}
-  .sys-up{position:absolute;left:-5.75px;top:-2px;width:10px;height:6px;color:var(--accent)}
-  .sys-loop-lbl{position:relative;margin-top:-9px;background:var(--panel);padding:0 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--accent);line-height:1.4}
-  .sys-foot{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:.93rem;color:var(--sub);line-height:1.55;max-width:none}
+  /* how I work: two-column peer-level board (From you | From me) */
+  .hiw-board{margin-top:28px;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);overflow:hidden}
+  .hiw-head{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.32fr);border-bottom:1px solid var(--line-strong);background:var(--bg);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+  .hiw-head>div{padding:11px 24px;color:var(--sub)}
+  .hiw-head>div:last-child{border-left:1px solid var(--line);color:var(--accent)}
+  .hiw-row{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.32fr)}
+  .hiw-row+.hiw-row{border-top:1px solid var(--line-strong)}
+  .hiw-in{padding:26px 24px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+  .hiw-out{padding:22px 24px;border-left:1px solid var(--line);background:color-mix(in srgb,var(--bg) 52%,var(--panel));display:flex;flex-direction:column;justify-content:center;gap:10px}
+  .hiw-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .hiw-in h3{font-family:var(--display);font-size:1.28rem;font-weight:600;letter-spacing:-.015em;line-height:1.22;margin:0;color:var(--ink)}
+  .hiw-in p{margin:0;font-size:.94rem;color:var(--sub);line-height:1.52}
+  .hiw-m-lbl{display:none;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+  .hiw-stage{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+  .hiw-svg{display:block;width:100%;height:auto}
+  .hiw-stage-cap{margin:0;font-family:var(--mono);font-size:10.5px;color:var(--sub);text-align:right}
+  .hiw-layers{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+  .hiw-lbtn{appearance:none;text-align:left;width:100%;font-family:var(--mono);font-size:11px;color:var(--sub);background:var(--bg);border:1px solid var(--line-strong);border-radius:7px;padding:8px 11px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:border-color .18s,color .18s,background .18s,box-shadow .18s}
+  .hiw-lbtn b{font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--ink);letter-spacing:-.01em}
+  .hiw-lbtn .hiw-lnum{color:var(--sub);font-size:10.5px;flex:none}
+  .hiw-lbtn[data-layer="system"] .hiw-lnum,
+  .hiw-lbtn[data-stage="outcome"] .hiw-lnum{color:var(--accent)}
+  .hiw-lbtn[data-stage="cut"] .hiw-lnum{color:var(--warm)}
+  .hiw-lbtn:hover,.hiw-lbtn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent);background:var(--panel)}
+  .hiw-lbtn[data-layer="system"]:hover,.hiw-lbtn[data-layer="system"][aria-pressed="true"],
+  .hiw-lbtn[data-stage="outcome"]:hover,.hiw-lbtn[data-stage="outcome"][aria-pressed="true"]{background:var(--accent-soft)}
+  .hiw-lbtn[data-stage="cut"]:hover,.hiw-lbtn[data-stage="cut"][aria-pressed="true"]{border-color:var(--warm);box-shadow:inset 3px 0 0 var(--warm);background:var(--warm-soft)}
+  .nav-grid{fill:none;stroke:var(--line);stroke-width:.7;opacity:.65}
+  .nav-zone{fill:none;stroke:var(--line-strong);stroke-width:1;stroke-dasharray:3 4;opacity:.7}
+  .nav-col-lbl{font-family:var(--mono);font-size:9.2px;font-weight:500;letter-spacing:.09em;fill:var(--sub);text-anchor:middle}
+  .nav-col-lbl.accent{fill:var(--accent);font-weight:600}
+  .nav-anchor-ring{fill:var(--bg);stroke:var(--line-strong);stroke-width:1.3}
+  .nav-anchor-dot{fill:var(--ink)}
+  .nav-anchor-line{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+  .nav-junction{fill:var(--panel);stroke:var(--ink);stroke-width:1.6}
+  .nav-junction-core{fill:var(--ink)}
+  .nav-track-alt{fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:4 4;stroke-linecap:round}
+  .nav-track-main-pre{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+  .nav-cp{fill:var(--panel);stroke:var(--ink);stroke-width:1.7}
+  .nav-ghost{fill:none;stroke:var(--line-strong);stroke-width:1.2;stroke-dasharray:2 4;opacity:.26}
+  .nav-cut-badge{fill:var(--panel);stroke:var(--warm);stroke-width:1.5}
+  .nav-cut-x{fill:none;stroke:var(--warm);stroke-width:1.6;stroke-linecap:round}
+  .nav-cut-lbl{font-family:var(--mono);font-size:8.6px;font-weight:600;letter-spacing:.08em;fill:var(--warm)}
+  .nav-track-live{fill:none;stroke:var(--accent);stroke-width:2.3;stroke-linecap:round}
+  .nav-arrow{fill:none;stroke:var(--accent);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+  .nav-ms{fill:var(--panel);stroke:var(--accent);stroke-width:2}
+  .nav-out-box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+  .nav-out-check{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .nav-out-ring{fill:var(--panel);stroke:var(--accent);stroke-width:1.3}
+  .nav-out-lbl{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.12em;fill:var(--accent);text-anchor:middle}
+  .nav-stage{cursor:pointer;transition:opacity .24s ease}
+  .nav-stage:focus-visible{outline:none}
+  .hiw-row1[data-active="structure"] .nav-stage:not([data-stage="structure"]),
+  .hiw-row1[data-active="cut"] .nav-stage:not([data-stage="cut"]),
+  .hiw-row1[data-active="outcome"] .nav-stage:not([data-stage="outcome"]){opacity:.24}
+  .hiw-row1[data-active="structure"] .nav-stage[data-stage="structure"] .nav-track-alt{stroke:var(--ink)}
+  .hiw-row1[data-active="cut"] .nav-stage[data-stage="cut"] .nav-ghost{opacity:.42}
+  .hiw-row1[data-active="outcome"] .nav-stage[data-stage="outcome"] .nav-out-box{stroke-width:2.1}
+  .iso-plane{cursor:pointer;transition:transform .28s ease,opacity .25s ease}
+  .iso-plane:focus-visible{outline:none}
+  .iso-beams{transition:opacity .25s ease}
+  .hiw-row2[data-active="products"] .iso-plane:not([data-layer="products"]),
+  .hiw-row2[data-active="ai"] .iso-plane:not([data-layer="ai"]),
+  .hiw-row2[data-active="system"] .iso-plane:not([data-layer="system"]){opacity:.32}
+  .hiw-row2[data-active="products"] .iso-plane[data-layer="products"],
+  .hiw-row2[data-active="ai"] .iso-plane[data-layer="ai"],
+  .hiw-row2[data-active="system"] .iso-plane[data-layer="system"]{transform:translateY(-6px)}
+  .iso-lbl{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.09em;fill:var(--ink)}
+  .iso-lbl-sys{fill:var(--accent)}
+  .iso-lbl-muted{fill:var(--sub)}
+  .iso-sub{font-family:var(--mono);font-size:8.4px;font-weight:400;letter-spacing:.09em;fill:var(--sub);opacity:.82}
+  .iso-sub-sys{fill:var(--accent);opacity:.9}
+  .iso-head-lbl{font-family:var(--mono);font-size:9.6px;font-weight:500;letter-spacing:.09em;fill:var(--ink);text-anchor:middle}
+  .iso-head-lbl.accent{fill:var(--accent);font-weight:600}
+  .iso-head-arrow{fill:none;stroke:var(--line-strong);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .iso-head-arrow.accent{stroke:var(--accent)}
+  .iso-slab-top{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8}
+  .iso-slab-l{fill:color-mix(in srgb,var(--accent) 22%,var(--panel));stroke:var(--accent);stroke-width:1.35;stroke-linejoin:round}
+  .iso-slab-r{fill:color-mix(in srgb,var(--accent) 40%,var(--panel));stroke:var(--accent);stroke-width:1.35;stroke-linejoin:round}
+  .iso-sys-grid{fill:none;stroke:var(--accent);stroke-width:1.15;opacity:.45}
+  .iso-sys-node{fill:var(--accent)}
+  .iso-sys-core{fill:var(--panel);stroke:var(--accent);stroke-width:1.8}
+  .iso-beam-b{fill:none;stroke:var(--accent);stroke-width:1.3;stroke-dasharray:3 3;opacity:.72}
+  .iso-beam-b-arr{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+  .iso-beam-a{fill:none;stroke:var(--accent);stroke-width:1.35;opacity:.78}
+  .iso-beam-a-arr{fill:none;stroke:var(--accent);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+  .iso-bracket{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+  .iso-bracket-drive{fill:none;stroke:var(--accent);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+  .iso-brk-lbl{font-family:var(--mono);font-size:8.6px;font-weight:500;letter-spacing:.08em;fill:var(--sub)}
+  .iso-brk-lbl.accent{fill:var(--accent);font-weight:600}
+  .iso-ai-plate{fill:color-mix(in srgb,var(--ink) 5%,var(--panel));stroke:var(--ink);stroke-width:1.45}
+  .iso-ai-grid{fill:none;stroke:var(--ink);stroke-width:.85;opacity:.18}
+  .iso-ai-dot{fill:var(--accent)}
+  .iso-ai-ring{fill:none;stroke:var(--accent);stroke-width:1;opacity:.65}
+  .iso-prod-plate{fill:var(--panel);stroke:var(--line-strong);stroke-width:1.4}
+  .iso-cb-top{fill:var(--panel);stroke:var(--ink);stroke-width:1.25;stroke-linejoin:round}
+  .iso-cb-l{fill:color-mix(in srgb,var(--ink) 16%,var(--panel));stroke:var(--ink);stroke-width:1.25;stroke-linejoin:round}
+  .iso-cb-r{fill:color-mix(in srgb,var(--ink) 30%,var(--panel));stroke:var(--ink);stroke-width:1.25;stroke-linejoin:round}
+  .iso-ca-top{fill:color-mix(in srgb,var(--accent) 22%,var(--panel));stroke:var(--accent);stroke-width:1.25;stroke-linejoin:round}
+  .iso-ca-l{fill:color-mix(in srgb,var(--accent) 52%,var(--panel));stroke:var(--accent);stroke-width:1.25;stroke-linejoin:round}
+  .iso-ca-r{fill:var(--accent);stroke:var(--accent);stroke-width:1.25;stroke-linejoin:round}
   @media (max-width:780px){
-    .sys-panel{padding:16px}
-    .sys-grid{grid-template-columns:1fr;gap:6px}
-    .sys-arw{transform:rotate(90deg);height:20px}
-    .sys-loop-bar{display:none}
-    .sys-loop{margin-top:12px}
-    .sys-loop-lbl{margin-top:0;border:1px solid var(--line-strong);border-radius:999px;padding:4px 12px;background:var(--bg)}
+    .hiw-head{display:none}
+    .hiw-row{grid-template-columns:1fr}
+    .hiw-in{padding:20px 18px 14px}
+    .hiw-out{border-left:0;border-top:1px dashed var(--line-strong);padding:14px 18px 20px}
+    .hiw-m-lbl{display:block}
+    .hiw-stage-cap{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .nav-stage,.iso-plane,.iso-beams,.hiw-lbtn{transition:none!important;transform:none!important}
   }
 
   /* selected work 01 to 03: tiles, the visual carries what the text used to */
@@ -675,74 +765,243 @@
       <p class="sec-head"><span class="num">02</span>
         <span class="de">Wie ich arbeite</span><span class="en">How I work</span></p>
 
-      <div class="prose de">
-        <p class="accentline">Sag mir, was du erreichen willst. Wie ich dahin komme, überleg ich mir selbst.</p>
-        <p>Ich bekomme ein Ziel und suche den Weg. Trägt ein Ziel unterwegs nicht, sag ich’s früh, auch gegen den Strom.</p>
-      </div>
-
-      <div class="prose en">
-        <p class="accentline">Tell me what you want to achieve. How I get there is mine to figure out.</p>
-        <p>I get a goal and find the way there. If a goal won’t hold up along the way, I say so early, even against the grain.</p>
-      </div>
-
-      <div class="sys-panel">
-        <p class="sys-head"><span class="de">Modus Operandi · Schon vor AI</span><span class="en">Modus Operandi · Even before AI</span></p>
-        <div class="sys-grid">
-          <div class="sys-card">
-            <span class="sys-k"><span class="de">01 · Vor dem Bau</span><span class="en">01 · Before building</span></span>
-            <h3 class="sys-t"><span class="de">Kontext &amp; Grenzen</span><span class="en">Context &amp; boundaries</span></h3>
-            <ul class="sys-list de">
-              <li>Regeln explizit machen</li>
-              <li>Annahmen vorab glattziehen</li>
-              <li>Klare Specs vor dem Start</li>
-            </ul>
-            <ul class="sys-list en">
-              <li>Make rules explicit</li>
-              <li>Surface assumptions early</li>
-              <li>Tight specs before building</li>
-            </ul>
-          </div>
-          <div class="sys-arw" aria-hidden="true">→</div>
-          <div class="sys-card">
-            <span class="sys-k"><span class="de">02 · Im Kontext</span><span class="en">02 · In context</span></span>
-            <h3 class="sys-t"><span class="de">Produkt-Kanten</span><span class="en">Product edges</span></h3>
-            <ul class="sys-list de">
-              <li>Datenmodell &amp; Schnittstellen</li>
-              <li>Doku &amp; Support mitdenken</li>
-              <li>Kosten &amp; Tests im Blick</li>
-            </ul>
-            <ul class="sys-list en">
-              <li>Data model &amp; interfaces</li>
-              <li>Docs &amp; support included</li>
-              <li>Cost &amp; tests in view</li>
-            </ul>
-          </div>
-          <div class="sys-arw" aria-hidden="true">→</div>
-          <div class="sys-card">
-            <span class="sys-k"><span class="de">03 · Nach dem Bau</span><span class="en">03 · After building</span></span>
-            <h3 class="sys-t"><span class="de">Messen &amp; Prüfen</span><span class="en">Verify &amp; measure</span></h3>
-            <ul class="sys-list de">
-              <li>Deterministische Checks</li>
-              <li>Evals statt Bauchgefühl</li>
-              <li>Prüfen vor Production</li>
-            </ul>
-            <ul class="sys-list en">
-              <li>Deterministic checks</li>
-              <li>Evals over gut feel</li>
-              <li>Verify before production</li>
-            </ul>
-          </div>
-        </div>
-        <div class="sys-loop" aria-hidden="true">
-          <div class="sys-loop-bar">
-            <svg class="sys-up" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5L5 1L9 5"/></svg>
-          </div>
-          <span class="sys-loop-lbl"><span class="de">↺ Rückkopplung ins System</span><span class="en">↺ Feedback into the system</span></span>
-        </div>
-        <p class="sys-foot">
-          <span class="de">Genau so arbeite ich selbst mit AI. Deshalb fiel der Umstieg leicht, und genau dabei bin ich im Team der Ansprechpartner: von Einzel-Prompts zu verlässlichen Abläufen.</span>
-          <span class="en">That’s how I work with AI myself. It’s why the shift came naturally, and it’s where I help teams move from one-off prompts to reliable workflows.</span>
+      <div class="prose">
+        <p class="accentline">
+          <span class="de">Sag mir, was du erreichen willst. Wie ich dahin komme, überleg ich mir selbst.</span>
+          <span class="en">Tell me what you want to achieve. How I get there is mine to figure out.</span>
         </p>
+      </div>
+
+      <div class="hiw-board">
+        <div class="hiw-head">
+          <div><span class="de">Von dir</span><span class="en">From you</span></div>
+          <div><span class="de">Von mir</span><span class="en">From me</span></div>
+        </div>
+
+        <!-- ROW 1: Goal & direction -> Architectural navigation blueprint -->
+        <div class="hiw-row hiw-row1" id="hiw-row1" data-active="all">
+          <div class="hiw-in">
+            <span class="hiw-k"><span class="de">01 · Ziel &amp; Richtung</span><span class="en">01 · Goal &amp; direction</span></span>
+            <h3><span class="de">Du setzt das Ziel.</span><span class="en">You set the goal.</span></h3>
+            <p>
+              <span class="de">Du musst dich ums Wie nicht kümmern. Ich strukturiere den Weg selbst, korrigiere früh, wenn etwas nicht trägt, und halte dich nur dort im Loop, wo echte Entscheidungen anstehen.</span>
+              <span class="en">You don’t have to manage the how. I structure the path myself, course-correct early when something doesn’t hold, and pull you in only where real decisions sit.</span>
+            </p>
+            <div class="hiw-layers" role="group" aria-label="Schritte / Steps">
+              <button type="button" class="hiw-lbtn" data-stage="structure" aria-pressed="false">
+                <b><span class="de">Weg selbst strukturieren</span><span class="en">Structure the path myself</span></b>
+                <span class="hiw-lnum">01</span>
+              </button>
+              <button type="button" class="hiw-lbtn" data-stage="cut" aria-pressed="false">
+                <b><span class="de">Irrwege früh kappen</span><span class="en">Cut dead ends early</span></b>
+                <span class="hiw-lnum">02</span>
+              </button>
+              <button type="button" class="hiw-lbtn" data-stage="outcome" aria-pressed="false">
+                <b><span class="de">Verlässlich bis live tragen</span><span class="en">Carry reliably to live</span></b>
+                <span class="hiw-lnum">03</span>
+              </button>
+            </div>
+          </div>
+          <div class="hiw-out">
+            <span class="hiw-m-lbl"><span class="de">↓ Von mir · Der Weg ins Ergebnis</span><span class="en">↓ From me · The path to outcome</span></span>
+            <div class="hiw-stage" style="padding:8px">
+              <svg class="hiw-svg" viewBox="0 0 476 268" role="img" aria-label="Entscheidungsfeld: Ein Ziel öffnet drei Wege, zwei Irrwege werden früh gekappt, ein belastbarer Pfad geht bis live">
+                <!-- Blueprint grid & zone dividers -->
+                <path class="nav-grid" d="M0 54H476M0 95H476M0 136H476M0 177H476M0 218H476M46 38V254M120 38V254M206 38V254M286 38V254M352 38V254M410 38V254"/>
+                <path class="nav-zone" d="M86 38V254M352 38V254"/>
+
+                <!-- Top zone labels -->
+                <text class="nav-col-lbl" x="46" y="26"><tspan class="de">ZIEL</tspan><tspan class="en">GOAL</tspan></text>
+                <text class="nav-col-lbl" x="162" y="26"><tspan class="de">01 · STRUKTUR</tspan><tspan class="en">01 · STRUCTURE</tspan></text>
+                <text class="nav-col-lbl" x="276" y="26"><tspan class="de">02 · KORREKTUR</tspan><tspan class="en">02 · PRUNING</tspan></text>
+                <text class="nav-col-lbl accent" x="410" y="26"><tspan class="de">03 · ERGEBNIS</tspan><tspan class="en">03 · OUTCOME</tspan></text>
+
+                <!-- Permanent input anchor (from you) -->
+                <g aria-hidden="true">
+                  <circle class="nav-anchor-ring" cx="46" cy="136" r="11"/>
+                  <circle class="nav-anchor-dot" cx="46" cy="136" r="5"/>
+                  <path class="nav-anchor-line" d="M57 136H112"/>
+                </g>
+
+                <!-- Stage 01: Structure -->
+                <g class="nav-stage" data-stage="structure" tabindex="0">
+                  <rect x="96" y="54" width="122" height="164" fill="transparent"/>
+                  <path class="nav-track-alt" d="M120 136 C152 136, 160 78, 204 78 L232 78"/>
+                  <path class="nav-track-alt" d="M120 136 C152 136, 160 192, 210 192 L266 192"/>
+                  <path class="nav-track-main-pre" d="M120 136 L206 136"/>
+                  <polygon class="nav-junction" points="120,127 129,136 120,145 111,136"/>
+                  <circle class="nav-junction-core" cx="120" cy="136" r="2.6"/>
+                  <circle class="nav-cp" cx="206" cy="136" r="4.5"/>
+                </g>
+
+                <!-- Stage 02: Early cuts / pruning -->
+                <g class="nav-stage" data-stage="cut" tabindex="0">
+                  <rect x="224" y="48" width="118" height="184" fill="transparent"/>
+                  <path class="nav-ghost" d="M256 78 L324 78"/>
+                  <circle class="nav-cut-badge" cx="244" cy="78" r="10"/>
+                  <path class="nav-cut-x" d="M240 74 L248 82 M248 74 L240 82"/>
+                  <text class="nav-cut-lbl" x="261" y="65" text-anchor="start"><tspan class="de">GEKAPPT</tspan><tspan class="en">CUT</tspan></text>
+                  <path class="nav-ghost" d="M290 192 L334 192"/>
+                  <circle class="nav-cut-badge" cx="278" cy="192" r="10"/>
+                  <path class="nav-cut-x" d="M274 188 L282 196 M282 188 L274 196"/>
+                  <text class="nav-cut-lbl" x="278" y="218" text-anchor="middle"><tspan class="de">TRÄGT NICHT</tspan><tspan class="en">WON’T HOLD</tspan></text>
+                </g>
+
+                <!-- Stage 03: Reliable delivery to live -->
+                <g class="nav-stage" data-stage="outcome" tabindex="0">
+                  <rect x="206" y="96" width="256" height="80" fill="transparent"/>
+                  <path class="nav-track-live" d="M210.5 136 L357 136"/>
+                  <circle class="nav-ms" cx="286" cy="136" r="4.8"/>
+                  <path class="nav-arrow" d="M350 130.5 L358 136 L350 141.5"/>
+                  <rect class="nav-out-box" x="366" y="102" width="88" height="68" rx="8"/>
+                  <circle class="nav-out-ring" cx="410" cy="127" r="12.5"/>
+                  <path class="nav-out-check" d="M404.5 127.2 L408.5 131.2 L416 123"/>
+                  <text class="nav-out-lbl" x="410" y="156">LIVE</text>
+                </g>
+              </svg>
+            </div>
+            <p class="hiw-stage-cap"><span class="de">Schritt links oder in der Grafik antippen</span><span class="en">Select a step on the left or in the diagram</span></p>
+          </div>
+        </div>
+
+        <!-- ROW 2: AI product -> System underneath (isometric, system-led) -->
+        <div class="hiw-row hiw-row2" id="hiw-row2" data-active="all">
+          <div class="hiw-in">
+            <span class="hiw-k"><span class="de">02 · AI im Produkt</span><span class="en">02 · AI in the product</span></span>
+            <h3><span class="de">Du willst ein AI-Produkt.</span><span class="en">You want an AI product.</span></h3>
+            <p>
+              <span class="de">Tools und Methoden veralten schnell. Was bleibt, ist wie jemand denkt. Ich baue das System dahinter, schon vor AI. Mit AI vervielfacht sich genau dieser Hebel.</span>
+              <span class="en">Tools and frameworks age fast. What stays is how someone thinks. I build the system behind it, even before AI. With AI, that leverage multiplies.</span>
+            </p>
+            <div class="hiw-layers" role="group" aria-label="Ebenen / Layers">
+              <button type="button" class="hiw-lbtn" data-layer="products" aria-pressed="false">
+                <b><span class="de">Gute Produkte, wiederholbar</span><span class="en">Good products, repeatedly</span></b>
+                <span class="hiw-lnum">03</span>
+              </button>
+              <button type="button" class="hiw-lbtn" data-layer="ai" aria-pressed="false">
+                <b><span class="de">AI als Verstärker</span><span class="en">AI as amplifier</span></b>
+                <span class="hiw-lnum">02</span>
+              </button>
+              <button type="button" class="hiw-lbtn" data-layer="system" aria-pressed="false">
+                <b><span class="de">System-Fundament (schon immer)</span><span class="en">System foundation (always)</span></b>
+                <span class="hiw-lnum">01</span>
+              </button>
+            </div>
+          </div>
+          <div class="hiw-out">
+            <span class="hiw-m-lbl"><span class="de">↓ Von mir · Das System, das Produkte baut</span><span class="en">↓ From me · The system that builds products</span></span>
+            <div class="hiw-stage" style="padding:8px 8px 4px">
+              <svg class="hiw-svg" viewBox="0 0 504 380" role="img" aria-label="Pipeline von unten nach oben: System-Fundament mit AI als Verstärker liefert wiederholbare Produkte">
+                <!-- Top flow header bar (matches Row 1) -->
+                <path class="nav-grid" d="M0 38H504"/>
+                <text class="iso-head-lbl accent" x="96" y="24"><tspan class="de">01 · SYSTEM</tspan><tspan class="en">01 · SYSTEM</tspan></text>
+                <path class="iso-head-arrow accent" d="M164 21 H175 M171.5 17.5 L175.5 21 L171.5 24.5"/>
+                <text class="iso-head-lbl" x="254" y="24"><tspan class="de">02 · MIT AI</tspan><tspan class="en">02 · WITH AI</tspan></text>
+                <path class="iso-head-arrow accent" d="M328 21 H339 M335.5 17.5 L339.5 21 L335.5 24.5"/>
+                <text class="iso-head-lbl accent" x="416" y="24"><tspan class="de">03 · PRODUKTE</tspan><tspan class="en">03 · PRODUCTS</tspan></text>
+
+                <!-- 01: System foundation -->
+                <g class="iso-plane" data-layer="system" tabindex="0">
+                  <text class="iso-lbl iso-lbl-sys" x="14" y="299"><tspan class="de">01 · SYSTEM</tspan><tspan class="en">01 · SYSTEM</tspan></text>
+                  <text class="iso-sub iso-sub-sys" x="14" y="313"><tspan class="de">FUNDAMENT</tspan><tspan class="en">FOUNDATION</tspan></text>
+                  <polygon class="iso-slab-l" points="128,296 272,352 272,364 128,308"/>
+                  <polygon class="iso-slab-r" points="416,296 272,352 272,364 416,308"/>
+                  <polygon class="iso-slab-top" points="272,240 416,296 272,352 128,296"/>
+                  <line class="iso-sys-grid" x1="200" y1="268" x2="344" y2="324"/>
+                  <line class="iso-sys-grid" x1="344" y1="268" x2="200" y2="324"/>
+                  <polygon class="iso-sys-grid" points="272,267 346,296 272,325 198,296"/>
+                  <circle class="iso-sys-node" cx="272" cy="267" r="3.6"/>
+                  <circle class="iso-sys-node" cx="214" cy="296" r="3.6"/>
+                  <circle class="iso-sys-node" cx="330" cy="296" r="3.6"/>
+                  <circle class="iso-sys-node" cx="272" cy="325" r="3.6"/>
+                  <circle class="iso-sys-core" cx="272" cy="296" r="5"/>
+                </g>
+
+                <g class="iso-beams" aria-hidden="true">
+                  <line class="iso-beam-b" x1="272" y1="267" x2="272" y2="177"/>
+                  <line class="iso-beam-b" x1="214" y1="296" x2="214" y2="206"/>
+                  <line class="iso-beam-b" x1="330" y1="296" x2="330" y2="206"/>
+                  <line class="iso-beam-b" x1="272" y1="325" x2="272" y2="235"/>
+                  <path class="iso-beam-b-arr" d="M268.8 191.5 L272 186.5 L275.2 191.5"/>
+                  <path class="iso-beam-b-arr" d="M210.8 220.5 L214 215.5 L217.2 220.5"/>
+                  <path class="iso-beam-b-arr" d="M326.8 220.5 L330 215.5 L333.2 220.5"/>
+                  <path class="iso-beam-b-arr" d="M268.8 249.5 L272 244.5 L275.2 249.5"/>
+                </g>
+
+                <!-- 02: AI amplifier -->
+                <g class="iso-plane" data-layer="ai" tabindex="0">
+                  <text class="iso-lbl iso-lbl-muted" x="14" y="209"><tspan class="de">02 · MIT AI</tspan><tspan class="en">02 · WITH AI</tspan></text>
+                  <text class="iso-sub" x="14" y="223"><tspan class="de">VERSTÄRKER</tspan><tspan class="en">AMPLIFIER</tspan></text>
+                  <polygon class="iso-ai-plate" points="272,150 416,206 272,262 128,206"/>
+                  <line class="iso-ai-grid" x1="200" y1="178" x2="344" y2="234"/>
+                  <line class="iso-ai-grid" x1="344" y1="178" x2="200" y2="234"/>
+                  <line class="iso-ai-grid" x1="164" y1="192" x2="308" y2="248"/>
+                  <line class="iso-ai-grid" x1="236" y1="164" x2="380" y2="220"/>
+                  <polygon class="iso-ai-ring" points="272,169 292,177 272,185 252,177"/>
+                  <polygon class="iso-ai-ring" points="214,198 234,206 214,214 194,206"/>
+                  <polygon class="iso-ai-ring" points="330,198 350,206 330,214 310,206"/>
+                  <polygon class="iso-ai-ring" points="272,227 292,235 272,243 252,235"/>
+                  <circle class="iso-ai-dot" cx="272" cy="177" r="3.4"/>
+                  <circle class="iso-ai-dot" cx="214" cy="206" r="3.4"/>
+                  <circle class="iso-ai-dot" cx="330" cy="206" r="3.4"/>
+                  <circle class="iso-ai-dot" cx="272" cy="235" r="3.4"/>
+                </g>
+
+                <g class="iso-beams" aria-hidden="true">
+                  <line class="iso-beam-a" x1="272" y1="177" x2="254" y2="93"/>
+                  <line class="iso-beam-a" x1="272" y1="177" x2="290" y2="107"/>
+                  <line class="iso-beam-a" x1="214" y1="206" x2="218" y2="107"/>
+                  <line class="iso-beam-a" x1="214" y1="206" x2="254" y2="121"/>
+                  <line class="iso-beam-a" x1="330" y1="206" x2="326" y2="121"/>
+                  <line class="iso-beam-a" x1="272" y1="235" x2="290" y2="135"/>
+                  <path class="iso-beam-a-arr" d="M212.5 167.0 L215.7 162.2 L218.9 167.2"/>
+                  <path class="iso-beam-a-arr" d="M226.4 166.1 L231.2 163.0 L232.2 168.8"/>
+                  <path class="iso-beam-a-arr" d="M324.8 167.2 L327.8 162.2 L331.2 166.9"/>
+                  <path class="iso-beam-a-arr" d="M276.6 187.4 L280.6 182.8 L282.8 188.5"/>
+                </g>
+
+                <!-- 03: Repeatable products -->
+                <g class="iso-plane" data-layer="products" tabindex="0">
+                  <text class="iso-lbl" x="14" y="117"><tspan class="de">03 · PRODUKTE</tspan><tspan class="en">03 · PRODUCTS</tspan></text>
+                  <text class="iso-sub" x="14" y="131"><tspan class="de">WIEDERHOLBAR</tspan><tspan class="en">REPEATABLE</tspan></text>
+                  <polygon class="iso-prod-plate" points="272,58 416,114 272,170 128,114"/>
+                  <!-- baseline cubes -->
+                  <polygon class="iso-cb-l" points="241,80 254,85.5 254,98.5 241,93"/>
+                  <polygon class="iso-cb-r" points="267,80 254,85.5 254,98.5 267,93"/>
+                  <polygon class="iso-cb-top" points="254,74.5 267,80 254,85.5 241,80"/>
+                  <polygon class="iso-cb-l" points="205,94 218,99.5 218,112.5 205,107"/>
+                  <polygon class="iso-cb-r" points="231,94 218,99.5 218,112.5 231,107"/>
+                  <polygon class="iso-cb-top" points="218,88.5 231,94 218,99.5 205,94"/>
+                  <!-- AI-multiplied cubes -->
+                  <polygon class="iso-ca-l" points="277,94 290,99.5 290,112.5 277,107"/>
+                  <polygon class="iso-ca-r" points="303,94 290,99.5 290,112.5 303,107"/>
+                  <polygon class="iso-ca-top" points="290,88.5 303,94 290,99.5 277,94"/>
+                  <polygon class="iso-ca-l" points="241,108 254,113.5 254,126.5 241,121"/>
+                  <polygon class="iso-ca-r" points="267,108 254,113.5 254,126.5 267,121"/>
+                  <polygon class="iso-ca-top" points="254,102.5 267,108 254,113.5 241,108"/>
+                  <polygon class="iso-ca-l" points="313,108 326,113.5 326,126.5 313,121"/>
+                  <polygon class="iso-ca-r" points="339,108 326,113.5 326,126.5 339,121"/>
+                  <polygon class="iso-ca-top" points="326,102.5 339,108 326,113.5 313,108"/>
+                  <polygon class="iso-ca-l" points="277,122 290,127.5 290,140.5 277,135"/>
+                  <polygon class="iso-ca-r" points="303,122 290,127.5 290,140.5 303,135"/>
+                  <polygon class="iso-ca-top" points="290,116.5 303,122 290,127.5 277,122"/>
+                </g>
+
+                <!-- Right-side System + AI -> Live bracket -->
+                <g aria-hidden="true">
+                  <path class="iso-bracket" d="M422 296 H432 V206 H422"/>
+                  <path class="iso-bracket-drive" d="M432 206 V114 H423"/>
+                  <path class="iso-bracket-drive" d="M428.5 160 L432 154 L435.5 160"/>
+                  <path class="iso-bracket-drive" d="M428.5 110.2 L422.5 114 L428.5 117.8"/>
+                  <text class="iso-brk-lbl accent" x="442" y="246" text-anchor="start">SYSTEM</text>
+                  <text class="iso-brk-lbl" x="442" y="259" text-anchor="start"><tspan class="de">MIT AI</tspan><tspan class="en">WITH AI</tspan></text>
+                  <text class="iso-brk-lbl accent" x="442" y="117" text-anchor="start">LIVE</text>
+                </g>
+              </svg>
+            </div>
+            <p class="hiw-stage-cap"><span class="de">Ebene links oder in der Grafik antippen</span><span class="en">Select a layer on the left or in the diagram</span></p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1242,6 +1501,45 @@
     later(cycle,12800)}
   function halt(){on=false;q.forEach(clearTimeout);clearInterval(run);['s-tap','s-press','s-run','s-chg'].forEach(function(k){st(k,false)});v.textContent='12';setP(T)}
   new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!on){on=true;cycle()}}else halt()},{threshold:.4}).observe(c);
+})();
+</script>
+
+<script>
+/* Section 02 (Wie ich arbeite): synchronized highlight for both blueprints */
+(function(){
+  function bindSyncRow(rowId, nodeSelector, dataAttr){
+    var row = document.getElementById(rowId);
+    if(!row) return;
+    var btns = row.querySelectorAll('.hiw-lbtn');
+    var nodes = row.querySelectorAll(nodeSelector);
+    var locked = null;
+
+    function apply(val){
+      row.setAttribute('data-active', val || 'all');
+      btns.forEach(function(b){
+        b.setAttribute('aria-pressed', b.getAttribute(dataAttr) === val ? 'true' : 'false');
+      });
+    }
+    function toggle(val){ locked = (locked === val) ? null : val; apply(locked); }
+
+    btns.forEach(function(b){
+      var val = b.getAttribute(dataAttr);
+      b.addEventListener('click', function(){ toggle(val); });
+      b.addEventListener('mouseenter', function(){ if(!locked) apply(val); });
+      b.addEventListener('mouseleave', function(){ if(!locked) apply(null); });
+    });
+    nodes.forEach(function(el){
+      var val = el.getAttribute(dataAttr);
+      el.addEventListener('click', function(){ toggle(val); });
+      el.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(val); }
+      });
+      el.addEventListener('mouseenter', function(){ if(!locked) apply(val); });
+      el.addEventListener('mouseleave', function(){ if(!locked) apply(null); });
+    });
+  }
+  bindSyncRow('hiw-row1', '.nav-stage', 'data-stage');
+  bindSyncRow('hiw-row2', '.iso-plane', 'data-layer');
 })();
 </script>
 </body>
