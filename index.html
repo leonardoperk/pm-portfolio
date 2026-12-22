@@ -149,19 +149,6 @@
   .prose .accentline{
     border-left:2px solid var(--accent);padding-left:18px;color:var(--ink)}
 
-  /* how I work: goal and my way */
-  .gw{margin:30px 0 0;max-width:820px;border-top:1px solid var(--line-strong)}
-  .gw-h,.gw-row{display:grid;grid-template-columns:1fr 1.35fr;gap:28px}
-  .gw-h{padding:12px 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-  .gw-row{padding:16px 0;border-top:1px solid var(--line)}
-  .prose .gw p{margin:0;max-width:none;font-size:.96rem}
-  .gw-z b{font-weight:600}
-  .gw-link{display:inline-block;margin-left:4px;font-family:var(--mono);font-size:12px;color:var(--accent);text-decoration:none;white-space:nowrap}
-  .gw-link:hover{text-decoration:underline;text-underline-offset:3px}
-  @media (max-width:640px){.gw-h{display:none}.gw-row{grid-template-columns:1fr;gap:8px}
-    .prose .gw p::before{content:attr(data-k);display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}}
-
-
   /* selected work 01 to 03: tiles, the visual carries what the text used to */
   .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
   .tile{display:flex;flex-direction:column;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s}
@@ -450,6 +437,10 @@
     .cw-detail{padding:18px}
   }
 </style>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -662,41 +653,11 @@
       <div class="prose de">
         <p class="accentline">Sag mir, was du erreichen willst. Wie ich dahin komme, überleg ich mir selbst.</p>
         <p>So arbeite ich am besten. Ich bekomme ein Ziel und such mir den Weg. Mein Chef muss sich um das Wie nicht kümmern. Merk ich unterwegs, dass ein Ziel so nicht trägt, sag ich’s früh, auch wenn ich damit gegen den Strom im eigenen Haus argumentiere.</p>
-        <div class="gw">
-          <div class="gw-h"><span>Ziel</span><span>Mein Ansatz</span></div>
-          <div class="gw-row">
-            <p class="gw-z" data-k="Ziel"><b>Innerspace:</b> ein Produkt, das Pharmakonzerne kaufen. Start bei rund 15 Leuten, ohne Produkt.</p>
-            <p class="gw-w" data-k="Mein Ansatz">MVP mit dem ersten Pilotkunden, Feedback-Loops alle zwei Wochen, nach 12 Monaten Product/Market Fit.</p>
-          </div>
-          <div class="gw-row">
-            <p class="gw-z" data-k="Ziel"><b>ViewAR:</b> ein festgefahrener Enterprise-Rollout soll laufen.</p>
-            <p class="gw-w" data-k="Mein Ansatz">Aus eigener Initiative direkt zum Kunden gefahren und das Problem vor Ort angeschaut. Das gehört als PM manchmal dazu. <a class="gw-link" href="case-viewar.html">Case lesen →</a></p>
-          </div>
-          <div class="gw-row">
-            <p class="gw-z" data-k="Ziel"><b>Chatlyn:</b> ein AI-natives Produkt bauen.</p>
-            <p class="gw-w" data-k="Mein Ansatz">Das alte Produkt in den Maintenance Mode gebracht, damit alle Ressourcen ins neue fließen. Als ersten Schritt dahin Automations auf Self-Service umgebaut, und fürs neue Produkt die Datenlogik mit dem Gast im Zentrum festgelegt. <a class="gw-link" href="case-automations.html">Case lesen →</a></p>
-          </div>
-        </div>
       </div>
 
       <div class="prose en">
         <p class="accentline">Tell me what you want to achieve. How I get there is mine to figure out.</p>
         <p>That’s how I work best. I get a goal and find the way there. My boss doesn’t have to think about the how. If I notice along the way that a goal won’t hold up as set, I say so early, even if that means arguing against the grain inside the company.</p>
-        <div class="gw">
-          <div class="gw-h"><span>Goal</span><span>My approach</span></div>
-          <div class="gw-row">
-            <p class="gw-z" data-k="Goal"><b>Innerspace:</b> a product pharma companies buy. Starting at around 15 people, with no product.</p>
-            <p class="gw-w" data-k="My approach">MVP with the first pilot customer, feedback loops every two weeks, product/market fit after 12 months.</p>
-          </div>
-          <div class="gw-row">
-            <p class="gw-z" data-k="Goal"><b>ViewAR:</b> get a stalled enterprise rollout moving.</p>
-            <p class="gw-w" data-k="My approach">Drove to the customer on my own initiative and looked at the problem on site. Sometimes that’s part of the PM job. <a class="gw-link" href="case-viewar.html">Read the case →</a></p>
-          </div>
-          <div class="gw-row">
-            <p class="gw-z" data-k="Goal"><b>Chatlyn:</b> build an AI-native product.</p>
-            <p class="gw-w" data-k="My approach">Put the old product into maintenance mode so every resource went into the new one. As a first step, rebuilt Automations on self-service, and set the data logic for the new product with the guest at the center. <a class="gw-link" href="case-automations.html">Read the case →</a></p>
-          </div>
-        </div>
       </div>
     </div>
   </section>
