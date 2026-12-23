@@ -384,14 +384,39 @@
   .st-lens dd{margin:0;font-size:.96rem;color:var(--ink)}
   @media (max-width:640px){.st-lens{grid-template-columns:1fr;gap:2px}.st-lens dd{margin-bottom:10px}}
 
-  /* learning: collapsed with preview */
-  .lrn-toggle{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;max-width:820px;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line-strong);border-radius:12px;padding:22px 26px;cursor:pointer;transition:border-color .15s}
-  .lrn-toggle:hover{border-color:var(--accent)}
+  /* learning: chart always visible, text collapsed */
+  .lrn-card{border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);overflow:hidden;transition:border-color .15s}
+  .lrn-card:hover{border-color:var(--accent)}
+  .lrn-toggle{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:22px 26px;cursor:pointer}
+  .lrn-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
   .lrn-t{font-family:var(--display);font-size:clamp(1.45rem,3.2vw,2rem);font-weight:600;letter-spacing:-.01em;line-height:1.15}
   .lrn-i{flex:none;font-family:var(--mono);font-size:22px;color:var(--accent);transition:transform .2s}
   .lrn-toggle[aria-expanded="true"] .lrn-i{transform:rotate(45deg)}
-  .collapse{display:none;margin-top:28px}
+  .collapse{display:none;padding:28px 26px 30px;border-top:1px solid var(--line-strong)}
   .collapse.open{display:block}
+  .lrn-fig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-strong);background:color-mix(in srgb,var(--bg) 52%,var(--panel))}
+  .lrn-p{padding:16px 18px 14px}
+  .lrn-p+.lrn-p{border-left:1px solid var(--line)}
+  .lrn-pk{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
+  .lrn-p.ok .lrn-pk{color:var(--accent)}
+  .lrn-p svg{display:block;width:100%;height:auto}
+  .lf-l{font-family:var(--mono);font-size:9.6px;font-weight:500;letter-spacing:.06em;fill:var(--sub);text-anchor:middle}
+  .lf-l.w{fill:var(--warm);font-weight:600}
+  .lf-l.a{fill:var(--accent);font-weight:600}
+  .lf-warm{fill:none;stroke:var(--warm);stroke-width:1.8;stroke-linecap:round}
+  .lf-ink{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+  .lf-acc{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
+  .lf-buf{fill:var(--panel);stroke:var(--line-strong);stroke-width:1.3;stroke-dasharray:4 4}
+  .lf-man{fill:var(--ink)}
+  .lf-box{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+  .lf-spec{fill:var(--panel);stroke:var(--accent);stroke-width:1.5}
+  .lf-bad{fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5}
+  .lf-good{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+  @media (max-width:780px){
+    .lrn-fig{grid-template-columns:1fr}
+    .lrn-p+.lrn-p{border-left:0;border-top:1px solid var(--line)}
+    .lrn-p svg{max-width:330px;margin:0 auto}
+  }
 
   /* about / contact */
   .about .prose{margin-bottom:26px}
@@ -1153,24 +1178,82 @@
   <section id="learned">
     <div class="wrap">
       <p class="sec-head"><span class="num">04</span> Learning</p>
-      <button class="lrn-toggle" type="button" aria-expanded="false" aria-controls="learned-body">
-        <span class="lrn-t"><span class="de">Wann nicht bauen richtig ist</span><span class="en">When not building is the right call</span></span>
-        <span class="lrn-i" aria-hidden="true">+</span>
-      </button>
-      <div class="collapse" id="learned-body">
-      <div class="prose de">
-        <p>Ich hab fast nur in Startups gearbeitet, unter hohem Druck, Dinge asap zu liefern. Das belohnt Machen über Nachdenken. Im Zweifel hat für mich als PM gezählt, was die Führung sagt: „wir müssen X" hieß dann committen und liefern.</p>
-        <p>Manchmal liefen Worte und Taten auseinander. Beim Nachbohren kamen Widersprüche: zurückgenommene Aussagen, andere Daten als gedacht, Uneinigkeit auf Auftraggeberseite, die ich spürte, bevor sie ausgesprochen war. Mein Fehler war, das Vernünftige mitzunehmen und den Widerspruch liegen zu lassen. Ich hab weitergebaut, obwohl das Signal längst da war. Wishful Thinking.</p>
-        <p>Das eigentliche Learning ging aber tiefer. Geschwindigkeit ist nicht immer der richtige Weg, auch nicht im Startup. Manchmal ist das Richtige, nichts zu bauen, bis die Widersprüche aufgelöst sind. Das Falsche zu bauen und später zu korrigieren kostet fast immer mehr, als gar nicht gebaut zu haben.</p>
-        <p>Heute behandle ich den Widerspruch als das Signal. Bei zentralen Initiativen mache ich Halt und fordere ein, dass er aufgelöst wird. Bei zweitrangigen trage ich sie mit einem großen Fragezeichen weiter. Beim Webhook-Feature in meinem letzten Produkt hieß es offiziell, sonst säßen Kunden fest, die unsere neuen Automations nicht nutzen wollen. Ich hab's mit Fragezeichen mitgebaut und danach geprüft, wer es nutzt: ein einziger Kunde. Ich urteile nach dem, was Leute tun, nicht nach dem, was sie sagen. Auch bei mir selbst.</p>
-      </div>
+      <div class="lrn-card">
+        <button class="lrn-toggle" type="button" aria-expanded="false" aria-controls="learned-body">
+          <span class="lrn-t"><span class="de">Der Teppich ist weg</span><span class="en">The rug is gone</span></span>
+          <span class="lrn-i" aria-hidden="true">+</span>
+        </button>
 
-      <div class="prose en">
-        <p>I've worked almost entirely in startups, under high pressure to ship asap. That rewards doing over thinking. As a PM, when in doubt, what leadership said won out: "we need X" meant commit and deliver.</p>
-        <p>Sometimes words and actions drifted apart. When I probed, contradictions surfaced: statements walked back, data different from what we assumed, misalignment on the sponsor side that I sensed before it was spoken. My mistake was to take the sensible part and let the contradiction sit. I kept building, even though the signal was already there. Wishful thinking.</p>
-        <p>The real lesson went deeper, though. Speed isn't always the right path, not even at a startup. Sometimes the right move is to build nothing until the contradictions resolve. Building the wrong thing and correcting it later almost always costs more than not having built at all.</p>
-        <p>Now I treat the contradiction as the signal. On central initiatives I stop and insist it gets resolved. On secondary ones I carry them forward with a big question mark. With a webhook feature at my last product, the official reason was that customers who didn't want our new Automations would otherwise be locked in. I built it with that question mark and checked afterward who used it: a single customer. I judge people by what they do, not what they say. Myself included.</p>
-      </div>
+        <!-- Chart: buffer of people -> contradiction multiplies -> resolved in the spec -->
+        <div class="lrn-fig">
+          <div class="lrn-p">
+            <p class="lrn-pk"><span class="de">Früher</span><span class="en">Before</span></p>
+            <svg viewBox="0 0 264 140" role="img" aria-label="Früher: Menschen gleichen den Widerspruch zwischen Plan und Produkt aus / Before: people absorb the contradiction between plan and product">
+              <path class="lf-warm" d="M50 66H92"/>
+              <circle class="nav-cut-badge" cx="38" cy="66" r="11"/>
+              <path class="nav-cut-x" d="M34 62L42 70M42 62L34 70"/>
+              <rect class="lf-buf" x="94" y="34" width="76" height="64" rx="9"/>
+              <g class="lf-man">
+                <circle cx="112" cy="59" r="4.6"/><path d="M104 76a8 8 0 0 1 16 0z"/>
+                <circle cx="132" cy="59" r="4.6"/><path d="M124 76a8 8 0 0 1 16 0z"/>
+                <circle cx="152" cy="59" r="4.6"/><path d="M144 76a8 8 0 0 1 16 0z"/>
+              </g>
+              <path class="lf-ink" d="M171 66H204M198 61L204 66L198 71"/>
+              <rect class="lf-box" x="210" y="49" width="34" height="34" rx="6"/>
+              <text class="lf-l w" x="42" y="134"><tspan class="de">WIDERSPRUCH</tspan><tspan class="en">CONTRADICTION</tspan></text>
+              <text class="lf-l" x="132" y="134"><tspan class="de">PUFFER</tspan><tspan class="en">BUFFER</tspan></text>
+              <text class="lf-l" x="227" y="134"><tspan class="de">PRODUKT</tspan><tspan class="en">PRODUCT</tspan></text>
+            </svg>
+          </div>
+          <div class="lrn-p">
+            <p class="lrn-pk"><span class="de">Mit AI, ungeklärt</span><span class="en">With AI, unresolved</span></p>
+            <svg viewBox="0 0 264 140" role="img" aria-label="Mit AI, ungeklärt: Mehrere Features bauen auf demselben Widerspruch auf / With AI, unresolved: several features build on the same contradiction">
+              <path class="lf-warm" d="M50 66H204M96 66C130 66 136 28 170 28H204M96 66C130 66 136 104 170 104H204M198 61L204 66L198 71M198 23L204 28L198 33M198 99L204 104L198 109"/>
+              <circle class="nav-cut-badge" cx="38" cy="66" r="11"/>
+              <path class="nav-cut-x" d="M34 62L42 70M42 62L34 70"/>
+              <rect class="lf-bad" x="212" y="14" width="28" height="28" rx="6"/>
+              <rect class="lf-bad" x="212" y="52" width="28" height="28" rx="6"/>
+              <rect class="lf-bad" x="212" y="90" width="28" height="28" rx="6"/>
+              <text class="lf-l w" x="42" y="134"><tspan class="de">WIDERSPRUCH</tspan><tspan class="en">CONTRADICTION</tspan></text>
+              <text class="lf-l w" x="226" y="134">FEATURES</text>
+            </svg>
+          </div>
+          <div class="lrn-p ok">
+            <p class="lrn-pk"><span class="de">Mit AI, vorher geklärt</span><span class="en">With AI, resolved first</span></p>
+            <svg viewBox="0 0 264 140" role="img" aria-label="Mit AI, vorher geklärt: Der Widerspruch wird in der Spec gelöst, die Features stehen auf einer Entscheidung / With AI, resolved first: the contradiction is settled in the spec, the features stand on a decision">
+              <path class="lf-warm" d="M50 66H74"/>
+              <path class="lf-acc" d="M118 66H204M122 66C146 66 146 28 172 28H204M122 66C146 66 146 104 172 104H204M198 61L204 66L198 71M198 23L204 28L198 33M198 99L204 104L198 109"/>
+              <circle class="nav-cut-badge" cx="38" cy="66" r="11"/>
+              <path class="nav-cut-x" d="M34 62L42 70M42 62L34 70"/>
+              <rect class="lf-spec" x="76" y="45" width="42" height="42" rx="8"/>
+              <path class="nav-out-check" d="M88 66.5L94.5 73L107 59.5"/>
+              <rect class="lf-good" x="212" y="14" width="28" height="28" rx="6"/>
+              <rect class="lf-good" x="212" y="52" width="28" height="28" rx="6"/>
+              <rect class="lf-good" x="212" y="90" width="28" height="28" rx="6"/>
+              <text class="lf-l w" x="42" y="134"><tspan class="de">WIDERSPRUCH</tspan><tspan class="en">CONTRADICTION</tspan></text>
+              <text class="lf-l a" x="97" y="36">SPEC</text>
+              <text class="lf-l a" x="226" y="134">FEATURES</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="collapse" id="learned-body">
+          <div class="prose de">
+            <p>Zwei Anforderungen widersprechen sich, alle im Raum merken es, gebaut wird trotzdem. Das ging, weil zwischen Plan und Produkt Menschen saßen. Entwickler haben nachgefragt, der Support hat Workarounds gefunden, und der PM hat den Rest mitgetragen und später ausgebügelt. Hab ich auch gemacht.</p>
+            <p>Systemdenken war da oft unbequem. Wer das Ganze im Blick hatte, war schnell der, der aufhält.</p>
+            <p>AI nimmt den Puffer raus. Sie fragt selten von sich aus nach, sie baut. Aus einem ungeklärten Widerspruch werden so in kurzer Zeit mehrere Features, die alle auf ihm stehen.</p>
+            <p>Spec-Driven Development setzt genau dort an. Bevor Code entsteht, muss feststehen, was gebaut wird. Viele implizite Akzeptanzkriterien kommen damit auf den Tisch, bevor jemand sie falsch errät. Der Blick aufs Ganze rückt an den Anfang, früher kam er oft erst mit der Zeit dazu.</p>
+            <p>Für PMs verschiebt sich damit der Hebel. Wer einen Widerspruch klären lässt, solange er nur ein Satz in einer Spec ist, beeinflusst alles, was die Firma darauf aufbaut. An dieser Stelle kostet er ein unangenehmes Gespräch. Danach kostet er ein Produkt.</p>
+          </div>
+
+          <div class="prose en">
+            <p>Two requirements contradict each other, everyone in the room notices, and it gets built anyway. That worked because there were people between plan and product. Engineers asked questions, support found workarounds, and the PM carried the rest along and ironed it out later. I did that too.</p>
+            <p>Systems thinking was often uncomfortable back then. If you saw the whole picture, you quickly became the one holding things up.</p>
+            <p>AI takes that buffer out. It rarely asks on its own, it builds. One unresolved contradiction quickly turns into several features, all standing on it.</p>
+            <p>Spec-Driven Development starts right there. Before any code gets written, it has to be clear what's being built. That puts many implicit acceptance criteria on the table before someone guesses them wrong. The view of the whole moves to the start. It used to come in later, over time.</p>
+            <p>For PMs, that shifts the leverage. If you get a contradiction resolved while it's still one sentence in a spec, you influence everything the company builds on it. At that point it costs an uncomfortable conversation. After that, it costs a product.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
