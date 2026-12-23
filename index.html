@@ -387,15 +387,18 @@
   /* learning: chart always visible, text collapsed */
   .lrn-card{border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);overflow:hidden;transition:border-color .15s}
   .lrn-card:hover{border-color:var(--accent)}
-  .lrn-toggle{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:22px 26px;cursor:pointer}
+  .lrn-toggle{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:22px;cursor:pointer}
   .lrn-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
   .lrn-t{font-family:var(--display);font-size:clamp(1.45rem,3.2vw,2rem);font-weight:600;letter-spacing:-.01em;line-height:1.15}
   .lrn-i{flex:none;font-family:var(--mono);font-size:22px;color:var(--accent);transition:transform .2s}
   .lrn-toggle[aria-expanded="true"] .lrn-i{transform:rotate(45deg)}
-  .collapse{display:none;padding:28px 26px 30px;border-top:1px solid var(--line-strong)}
-  .collapse.open{display:block}
+  /* text sits with its picture, same type as tiles and the how-I-work board */
+  .lrn-tx{display:none;margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
+  .lrn-fig.open .lrn-tx{display:block}
+  .lrn-tx p{margin:0 0 12px;font-size:.94rem;color:var(--sub);line-height:1.52}
+  .lrn-tx p:last-child{margin-bottom:4px}
   .lrn-fig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-strong);background:color-mix(in srgb,var(--bg) 52%,var(--panel))}
-  .lrn-p{padding:16px 18px 14px}
+  .lrn-p{padding:16px 22px 18px}
   .lrn-p+.lrn-p{border-left:1px solid var(--line)}
   .lrn-pk{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
   .lrn-p.ok .lrn-pk{color:var(--accent)}
@@ -1185,7 +1188,7 @@
         </button>
 
         <!-- Chart: buffer of people -> contradiction multiplies -> resolved in the spec -->
-        <div class="lrn-fig">
+        <div class="lrn-fig" id="learned-body">
           <div class="lrn-p">
             <p class="lrn-pk"><span class="de">Früher</span><span class="en">Before</span></p>
             <svg viewBox="0 0 264 140" role="img" aria-label="Früher: Menschen gleichen den Widerspruch zwischen Plan und Produkt aus / Before: people absorb the contradiction between plan and product">
@@ -1204,6 +1207,10 @@
               <text class="lf-l" x="132" y="134"><tspan class="de">PUFFER</tspan><tspan class="en">BUFFER</tspan></text>
               <text class="lf-l" x="227" y="134"><tspan class="de">PRODUKT</tspan><tspan class="en">PRODUCT</tspan></text>
             </svg>
+            <div class="lrn-tx">
+              <p><span class="de">Zwei Anforderungen widersprechen sich, alle im Raum merken es, gebaut wird trotzdem. Das ging, weil zwischen Plan und Produkt Menschen saßen. Entwickler haben nachgefragt, der Support hat Workarounds gefunden, und der PM hat den Rest mitgetragen und später ausgebügelt. Hab ich auch gemacht.</span><span class="en">Two requirements contradict each other, everyone in the room notices, and it gets built anyway. That worked because there were people between plan and product. Engineers asked questions, support found workarounds, and the PM carried the rest along and ironed it out later. I did that too.</span></p>
+              <p><span class="de">Systemdenken war da oft unbequem. Wer das Ganze im Blick hatte, war schnell der, der aufhält.</span><span class="en">Systems thinking was often uncomfortable back then. If you saw the whole picture, you quickly became the one holding things up.</span></p>
+            </div>
           </div>
           <div class="lrn-p">
             <p class="lrn-pk"><span class="de">Mit AI, ungeklärt</span><span class="en">With AI, unresolved</span></p>
@@ -1217,6 +1224,9 @@
               <text class="lf-l w" x="42" y="134"><tspan class="de">WIDERSPRUCH</tspan><tspan class="en">CONTRADICTION</tspan></text>
               <text class="lf-l w" x="226" y="134">FEATURES</text>
             </svg>
+            <div class="lrn-tx">
+              <p><span class="de">AI nimmt den Puffer raus. Sie fragt selten von sich aus nach, sie baut. Aus einem ungeklärten Widerspruch werden so in kurzer Zeit mehrere Features, die alle auf ihm stehen.</span><span class="en">AI takes that buffer out. It rarely asks on its own, it builds. One unresolved contradiction quickly turns into several features, all standing on it.</span></p>
+            </div>
           </div>
           <div class="lrn-p ok">
             <p class="lrn-pk"><span class="de">Mit AI, vorher geklärt</span><span class="en">With AI, resolved first</span></p>
@@ -1234,26 +1244,13 @@
               <text class="lf-l a" x="97" y="36">SPEC</text>
               <text class="lf-l a" x="226" y="134">FEATURES</text>
             </svg>
+            <div class="lrn-tx">
+              <p><span class="de">Spec-Driven Development setzt genau dort an. Bevor Code entsteht, muss feststehen, was gebaut wird. Viele implizite Akzeptanzkriterien kommen damit auf den Tisch, bevor jemand sie falsch errät. Der Blick aufs Ganze rückt an den Anfang, früher kam er oft erst mit der Zeit dazu.</span><span class="en">Spec-Driven Development starts right there. Before any code gets written, it has to be clear what's being built. That puts many implicit acceptance criteria on the table before someone guesses them wrong. The view of the whole moves to the start. It used to come in later, over time.</span></p>
+              <p><span class="de">Für PMs verschiebt sich damit der Hebel. Wer einen Widerspruch klären lässt, solange er nur ein Satz in einer Spec ist, beeinflusst alles, was die Firma darauf aufbaut. An dieser Stelle kostet er ein unangenehmes Gespräch. Danach kostet er ein Produkt.</span><span class="en">For PMs, that shifts the leverage. If you get a contradiction resolved while it's still one sentence in a spec, you influence everything the company builds on it. At that point it costs an uncomfortable conversation. After that, it costs a product.</span></p>
+            </div>
           </div>
         </div>
 
-        <div class="collapse" id="learned-body">
-          <div class="prose de">
-            <p>Zwei Anforderungen widersprechen sich, alle im Raum merken es, gebaut wird trotzdem. Das ging, weil zwischen Plan und Produkt Menschen saßen. Entwickler haben nachgefragt, der Support hat Workarounds gefunden, und der PM hat den Rest mitgetragen und später ausgebügelt. Hab ich auch gemacht.</p>
-            <p>Systemdenken war da oft unbequem. Wer das Ganze im Blick hatte, war schnell der, der aufhält.</p>
-            <p>AI nimmt den Puffer raus. Sie fragt selten von sich aus nach, sie baut. Aus einem ungeklärten Widerspruch werden so in kurzer Zeit mehrere Features, die alle auf ihm stehen.</p>
-            <p>Spec-Driven Development setzt genau dort an. Bevor Code entsteht, muss feststehen, was gebaut wird. Viele implizite Akzeptanzkriterien kommen damit auf den Tisch, bevor jemand sie falsch errät. Der Blick aufs Ganze rückt an den Anfang, früher kam er oft erst mit der Zeit dazu.</p>
-            <p>Für PMs verschiebt sich damit der Hebel. Wer einen Widerspruch klären lässt, solange er nur ein Satz in einer Spec ist, beeinflusst alles, was die Firma darauf aufbaut. An dieser Stelle kostet er ein unangenehmes Gespräch. Danach kostet er ein Produkt.</p>
-          </div>
-
-          <div class="prose en">
-            <p>Two requirements contradict each other, everyone in the room notices, and it gets built anyway. That worked because there were people between plan and product. Engineers asked questions, support found workarounds, and the PM carried the rest along and ironed it out later. I did that too.</p>
-            <p>Systems thinking was often uncomfortable back then. If you saw the whole picture, you quickly became the one holding things up.</p>
-            <p>AI takes that buffer out. It rarely asks on its own, it builds. One unresolved contradiction quickly turns into several features, all standing on it.</p>
-            <p>Spec-Driven Development starts right there. Before any code gets written, it has to be clear what's being built. That puts many implicit acceptance criteria on the table before someone guesses them wrong. The view of the whole moves to the start. It used to come in later, over time.</p>
-            <p>For PMs, that shifts the leverage. If you get a contradiction resolved while it's still one sentence in a spec, you influence everything the company builds on it. At that point it costs an uncomfortable conversation. After that, it costs a product.</p>
-          </div>
-        </div>
       </div>
     </div>
   </section>
